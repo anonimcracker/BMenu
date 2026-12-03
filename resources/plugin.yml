@@ -1,0 +1,16 @@
+name: BMenu
+version: '2.3'
+main: t.me.bruhstudio.bruhfunmenu.BruhFunMenu
+api-version: '1.16'
+depend:
+- BruhFunSettings
+- BLib
+- PlaceholderAPI
+permissions:
+  bruhfunmenu.*:
+    default: op
+authors:
+- Lapsha
+website: https://t.me/bruhstudio
+provides:
+- BruhFunMenu

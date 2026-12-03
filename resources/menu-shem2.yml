@@ -1,0 +1,247 @@
+extends:
+  - ./file.yml
+  - ../file.yml
+  - /file.yml
+
+include: [
+  "./file.yml",
+  "../file.yml",
+  "/file.yml",
+]
+modern_commands: &modern_commands
+  - if: '100 == 100'
+    do: 'do'
+    else: "else"
+  - console: 'say okak'
+
+  - if: '{rand_bool} == true'
+    do:
+      if: '{rand_bool} == true'
+      do:
+        if: '{rand_bool} == true'
+        do: '<gold>4'
+        else: '<black>3'
+      else: '<green>2'
+    else: '<red>1'
+
+  - oneOf:
+      - if: '%bcases_keys_count_of_type_default% < 1'
+        do: '&cУ Вас не достаточно ключей!'
+      - if: '{playing} == true'
+        do:
+          - '[MESSAGE] &cКто-то уже открывает этот кейс!'
+          - '[CLOSE]'
+      - do:
+          - '[TAKE_KEY] default'
+          - '[PLAY] $random default'
+          - '[CLOSE]'
+
+legacy_commands: &legacy_commands
+  commands: *modern_commands
+  deny_commands: *modern_commands
+  requirements:
+    - check: '100 + 100 * 100 == 15'
+      commands: *modern_commands
+      deny_commands: *modern_commands
+    - check: '100.5 + 100.5 == 201'
+    - check: 'has super.permission'
+    - check: '!has super.permission'
+    - check: 'string has str'
+    - check: 'string !has str'
+    - check: 'string HAS str'
+    - check: 'string !HAS str'
+    - check: 'string == string'
+    - check: 'string != string'
+    - check: 'nearby world 10 10 10 100'
+      commands:
+        - '[message] string != string'
+        - '[break]'
+        - '[close]'
+
+
+click_cooldown: 100
+
+commands-list:
+  example-1:
+    weight: 1.0
+    commands: *modern_commands
+  example-2:
+    weight: 1.0
+    commands: *modern_commands
+
+menu-events:
+  on_open: *modern_commands
+  on_reopen: *modern_commands
+  on_close: *modern_commands
+
+id: <namespace>:<id>
+
+provider: <namespace>:<id>
+type: chest
+size: 27
+title: '&7Menu title'
+only-open-from:
+  - <namespace>:<id>
+args:
+  PARAM_1: 'value'
+  PARAM_2: 'value'
+  PARAM_3: 'value'
+
+items:
+  itemID: &self
+    lore:
+      - lore
+    name: name
+    amount: 10
+    damage: 20
+    material: stone
+    model_data: 10
+    model_data:
+      floats: [ ]
+      flags: [ ]
+      strings: [ ]
+      colors: [ ]
+    potion: strong_slowness
+    potion_contents:
+      type: duration amplifier
+      night_vision: 240 1
+    color: '#aarrggbb'
+    enchantments:
+      enchantment: lvl
+      infinity: 0
+    unbreakable: true
+    container:
+      slot: { }
+      0:
+        material: stone
+      1: *self
+    item_flags:
+      - hide_additional_tooltip
+    all_flags: true
+    trim:
+      material: iron
+      pattern: coast
+    hide_tooltip: true
+    enchantment_glint_override: true
+    max_stack_size: 99
+    glider: true
+    tooltip_style: minecraft:idk
+    attributes:
+      - name: example
+        attribute: 'max_health'
+        amount: 2.0
+        operation: add_number
+        slot: body
+    priority: 0
+    slot: 10
+    slot:
+      - '10'
+      - '11'
+      - '12-20'
+    slot: 10-15,20-25,53
+    local_args:
+      example: 'value'
+    args:
+      PARAM_1: 'value'
+      PARAM_2: 'value'
+      PARAM_3: 'value'
+    on_view:  *legacy_commands
+    on_left_click: *legacy_commands
+    on_right_click: *modern_commands
+    on_shift_left_click: *modern_commands
+    on_shift_right_click: *modern_commands
+    on_middle_click: *modern_commands
+    on_drop_click: *modern_commands
+    on_click: *modern_commands
+    on_number_key_0_click: *modern_commands
+    on_number_key_1_click: *modern_commands
+    on_number_key_2_click: *modern_commands
+    on_number_key_3_click: *modern_commands
+    on_number_key_4_click: *modern_commands
+    on_number_key_5_click: *modern_commands
+    on_number_key_6_click: *modern_commands
+    on_number_key_7_click: *modern_commands
+    on_number_key_8_click: *modern_commands
+    on_swap_offhand_click: *modern_commands
+    on_control_drop_click: *modern_commands
+    tick_speed: 20
+    on_tick: *modern_commands
+    oneOf:
+      - material: diamond
+      - material: gold_block
+      - *self
+
+
+animation: &anim
+  - tick: 0
+    opcodes:
+      - fill: itemID
+      - set: itemID 13
+      - set: itemID 10-20
+      - set: AIR 10-20
+      - set-if-empty: AIR 10-20
+      - remove: 10-20
+      - remove-if-not-empty: 10-20
+      - move: 13 14
+      - move: 10-15 20-25
+      - move: 13++
+      - move: 13++
+      - move: 13,17 15,20
+      - swap: 10 11
+      - swap: 10++
+      - swap: 10--
+      - swap: 10-15 20-25
+      - copy: 10 11
+      - copy: 10++
+      - copy: 10--
+      - copy: 10-15 20-25
+      - copy-from-base: 10-15 20-25
+      - goto: 13
+      - sound: ui.button.click  1.0 1.0
+      - commands: *modern_commands
+      - title: title
+      - copy-from-base: 10-10 10-10
+      - set-if-empty: item 10-10
+animations:
+  default: *anim
+  other: *anim
+
+commands:
+  - '&7Просто сообщение'
+  - message: '&7Тоже сообщение'
+  - sound: <sound> <?volume> <?pitch>
+  - title_all: '<"Title\nSubTitle"> <?fadeIn> <?stay> <?fadeOut>'
+  - set_title: '&7Title'
+  - title: '<"Title\nSubTitle"> <?fadeIn> <?stay> <?fadeOut>'
+  - action_bar_all: '<msg>'
+  - action_bar: '<msg>'
+  - broadcast: '<msg>'
+  - console: 'op %player_name%'
+  - player: 'msg _By1337_ привет?'
+  - chat: '/rtp'
+  - open: '<menu:id> <?commands>'
+  - close: ''
+  - back: '<?commands>'
+  - back_or_close: '<?commands>'
+  - back_to_or_close: '<menu:id> <?commands>'
+  - back_or_open: '<menu:id> <?commands>'
+  - connect: '<server>'
+  - givemoney: '<count>'
+  - takemoney: '<count>'
+  - update: ''
+  - update_slots: '<slots>'
+  - die: ''
+  - die_slots: '<slots>'
+  - layer: '<layer> set <item> <slots>'
+  - layer: '<layer> remove <slots>'
+  - layer: '<layer> move <layer2> <from> <to>'
+  - layer: '<layer> copy <layer2> <from> <to>'
+  - layer: '<layer> clear'
+  - set_animation: '<animation>'
+  - animation_tick: ''
+  - animation_force_end: ''
+  - set_param: '<arg> <value>'
+  - import_params: '<item>'
+  - run: '<id>'
+  - run_rand: ''
+  - delay: '<delay> <cmd>'

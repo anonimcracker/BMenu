@@ -1,0 +1,37 @@
+hot-reload: false
+
+# true — ресурспак обязателен на сервере, все игроки видят rp-меню (no-rp только если нет rp-файла)
+assume-resource-pack: true
+
+open_commands:
+  bruhfunmenu_seller:
+    aliases:
+      - bseller
+    menu: example:seller
+    permission: ~
+  bruhfunmenu_kick:
+    menu: example:kick
+    tab-completer:
+      PLAYER:
+        type: player
+        exx: [ ]
+
+tab-completer:
+  PLAYER:
+    type: player
+  INT:
+    type: int
+  BOOL:
+    type: bool
+  CHOICE:
+    type: choice
+    items:
+      - 'hub'
+      - 'shop'
+      - 'что-то'
+  DOUBLE:
+    type: double
+  LONG:
+    type: long
+  STRING:
+    type: string

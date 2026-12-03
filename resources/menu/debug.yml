@@ -1,0 +1,508 @@
+example:
+  modern:
+    if:
+      - if: '%vault_eco_balance_fixed% >= ${PRICE}'
+    else:
+      - message: '&cУ Вас не достаточно баланса!'
+      - set_item_to_layer: '{clicked_slot} 0 not_enough_money'
+  legacy:
+    requirements:
+      - check: '%vault_eco_balance_fixed% >= ${PRICE}'
+    deny_commands:
+      - message: '&cУ Вас не достаточно баланса!'
+      - set_item_to_layer: '{clicked_slot} 0 not_enough_money'
+  legacy2:
+    requirements:
+      check:
+        type: math
+        expression: '100 + 100 == 10 * (5 * 4)'
+        deny_commands: [ ]
+        commands: [ ]
+    deny_commands: [ ]
+legacy_test:
+  on_left_click:
+    requirements:
+      - check: '{playing} == true'
+        commands: 'do {playing}'
+        deny_commands: 'else {playing}'
+    commands: 'do on_left_click'
+    deny_commands: 'else on_left_click'
+  on_reght_click:
+    requirements:
+      check:
+        type: math
+        expression: '100 + 100 == 10 * (5 * 4)'
+        deny_commands: [ ]
+        commands: [ ]
+      check-1:
+        type: string equals
+        input: 'str'
+        output: 'str'
+        commands:
+          - '[MESSAGE] str == str'
+          - '[BREAK]'
+    deny_commands: [ ]
+  on_reght_click2:
+    requirements:
+      check:
+        type: math
+        expression: '100 + 100 == 10 * (5 * 4)'
+        deny_commands: [ ]
+        commands: [ ]
+      check-1:
+        type: string equals
+        input: 'str'
+        output: 'str'
+        commands:
+          - '[MESSAGE] str == str'
+          - '[BREAK]'
+          - '[CLOSE]'
+      check-2:
+        type: string equals ignorecase
+        input: 'str'
+        output: 'STR'
+      check-3:
+        type: string contains
+        input: 'str_str_str'
+        output: 'str'
+      check-4:
+        type: regex matches
+        regex: '^(str)\d+'
+        input: 'str88ing'
+      check-5:
+        type: has permission
+        permission: 'admin.use'
+      deny_commands: [ ]
+
+
+
+
+
+id: debug:main
+provider: default
+type: chest
+size: 54
+title: "123"
+
+args:
+  REBUILD_TEST: 0
+  DAMAGE_TEST: 0
+  TEST:
+    - 122
+
+е64:
+  - oneOf:
+      - if: '%bcases_keys_count_of_type_default% < 1'
+        do: '&cУ Вас не достаточно ключей!'
+      - if: '{playing} == true'
+        do:
+          - '[MESSAGE] &cКто-то уже открывает этот кейс!'
+          - '[CLOSE]'
+      - do:
+          - '[TAKE_KEY] default'
+          - '[PLAY] $random default'
+          - '[CLOSE]'
+
+v1:
+  if: '100 == 100'
+  if-all:
+    - '100 == 100'
+    - '200 == 200'
+  if-one:
+    - '100 == 100'
+    - '200 == 100'
+
+menu-events:
+  on_refresh:
+    commands: '[clear_layer] 0'
+
+items-custom-section:
+  one-line-lore:
+    slot: 0
+    material: dirt
+    lore: '&7one line lore'
+
+  test2:
+    slot: 10
+    oneOf:
+      - material: gold_nugget
+        name: '&cУ Вас меньше 100 монет'
+        on_view: '%vault_eco_balance_fixed% < 100'
+      - material: gold_ingot
+        name: '&cУ Вас меньше 1000 монет'
+        on_view: '%vault_eco_balance_fixed% < 1000'
+      - material: gold_block
+        name: '&cУ Вас больше 1000 монет'
+
+  test:
+    oneOf:
+      test:
+        slot: 10
+        material: gold_nugget
+        name: '&cУ Вас меньше 100 монет'
+        on_view:
+          requirements: '%vault_eco_balance_fixed% < 100'
+      test2:
+        slot: 10
+        material: gold_ingot
+        name: '&cУ Вас меньше 1000 монет'
+        on_view:
+          requirements:
+            - check: '%vault_eco_balance_fixed% < 1000'
+      test3:
+        slot: 10
+        material: gold_block
+        name: '&cУ Вас больше 1000 монет'
+
+test2:
+  slot: 51
+  oneOf:
+    - material: gold_nugget
+      name: '&cУ Вас меньше 100 монет'
+      on_view: '%vault_eco_balance_fixed% < 100'
+    - material: gold_ingot
+      name: '&cУ Вас меньше 1000 монет'
+      on_view: '%vault_eco_balance_fixed% < 1000'
+    - material: gold_block
+      name: '&cУ Вас больше 1000 монет'
+
+
+clicks:
+  on_click:
+    - 'msg'
+    - if: '100 == 100'
+      do:
+        - '100 == 100'
+      else:
+        - '100 != 100'
+    - if: '%vault_eco_balance% > 1000'
+      do:
+        console: 'eco take %player_name% 1000'
+    - if: '99 == 99'
+      do:
+        if: '88 == 88'
+        do: 'Вложенный if'
+  on_left_click:
+    - oneOf:
+        - if: '%vault_eco_balance% < 1000'
+          do: 'У Вас не достаточно монет!'
+        - if: '%player_name% == _By1337_'
+          do: 'Вы не _By1337_'
+        - do:
+            - 'Вы _By1337_ с 1000 монет!'
+  on_view:
+    - if: '%vault_eco_balance% > 1000'
+      else: 'Ты слишком бедный, чтобы видеть этот предмет('
+  on_right_click:
+    - if-all:
+        - '%vault_eco_balance% > 1000'
+        - '%player_name% == _By1337%'
+      do: 'Все условия верны'
+    - if-one:
+        - '%vault_eco_balance% > 1000'
+        - '100 < -1'
+      do: 'Как минимум одно условие верно!'
+
+items:
+  shulker:
+    slot: 53
+    material: shulker_box
+    name: "test"
+    container:
+      0:
+        material: diamond
+      1:
+        material: diamond
+      2:
+        material: diamond
+    on_click:
+      - open:
+          menu: menu
+          param: 123
+      - back:
+          param: 123
+      - back_or_open:
+          menu: menu
+          param: 123
+
+      - input_chat:
+          param: 'chat_result'
+          on_pass:
+            - if: '{chat_result} > 0 && {chat_result} < 2kk'
+              do:
+                - '&aInput: {chat_result}'
+                - reopen: ''
+              else:
+                - '&cNan!'
+          on_failed:
+            - '&cNan'
+      - close: ''
+  on_view1:
+    slot: 49
+    material: diamond_block
+    name: diamond_block
+    on_click:
+      - if: '{rand_bool} == true'
+        do:
+          if: '{rand_bool} == true'
+          do:
+            if: '{rand_bool} == true'
+            do: '<gold>4'
+            else: '<black>3'
+          else: '<green>2'
+        else: '<red>1'
+
+  on_view:
+    slot: 50
+    material: diamond
+    name: 'on_view test'
+    on_left_click: '<red>One line!'
+    on_right_click: |
+      <green>Line 1
+      <green>Line 2
+      <green>Line 3
+      <green>Line 4
+    on_drop_click:
+      - console: 'say on_drop_click'
+      - |
+        <red>msg line 1
+        <red>msg line 2
+        <red>msg line 3
+    on_click:
+      commands:
+        - console: 'say 123'
+        - |
+          <red>msg line 1
+          msg line 2
+          <yellow>msg line 3
+        - console: 'say 321'
+        - message: |
+            <red>line 1
+            <green>line 2
+            <black>line 3
+
+  oneOf_example:
+    slot: 51
+    oneOf:
+      - material: gold_nugget
+        name: '&cУ Вас меньше 100 монет'
+        on_view: '%vault_eco_balance_fixed% < 100'
+      - material: gold_ingot
+        name: '&cУ Вас меньше 1000 монет'
+        on_view: '%vault_eco_balance_fixed% < 1000'
+      - material: gold_block
+        name: '&cУ Вас больше 1000 монет'
+
+
+  one-line-lore:
+    slot: 0
+    material: di
+    lore: '&7one line lore'
+
+  args-in-args:
+    slot: 1
+    amount: "1"
+    material: dirt
+    args:
+      TEST: '10'
+      TEST1: 'math[${TEST} + 10]'
+      TEST2: '${TEST} + ${TEST} = ${TEST1}'
+    lore:
+      - '&7TEST = ${TEST} (10)'
+      - '&7TEST1 = ${TEST1} (20)'
+      - '&7TEST2 = ${TEST2} (10 + 10 = 20)'
+
+  multi-line-args:
+    slot: 2
+    material: dirt
+    args:
+      LORE:
+        - 'line 1'
+        - 'line 2'
+        - 'line 3'
+    lore: '${LORE}'
+
+
+
+  static-test:
+    slot: 3
+    material: dirt
+    lore:
+      - 'is static line'
+      - 'is not static line %placeholder%'
+      - 'is not static line {placeholder}'
+      - '&7Do Click'
+    on_click:
+      commands:
+        - console: 'op &player_name%'
+        - message: '&aDone'
+        - update: ''
+
+
+  rebuild1:
+    slot: 4
+    name: '&7rebuild 1'
+    material: dirt
+    lore:
+      - '&c REBUILD_TEST is ${REBUILD_TEST}'
+    on_click:
+      commands:
+        - '[set_param] REBUILD_TEST math[${REBUILD_TEST} + 1]'
+        - '[update]'
+    ticking: false
+    on_tick:
+      commands: '[rebuild]'
+
+
+  rebuild2:
+    slot: 5
+    name: '&7rebuild 2'
+    material: dirt
+    lore: '&c REBUILD_TEST is ${REBUILD_TEST}'
+
+    on_click:
+      commands:
+        - '[set_param] REBUILD_TEST math[${REBUILD_TEST} + 1]'
+        - '[update]'
+
+  damage-test:
+    slot: 6
+    material: diamond_pickaxe
+    name: "&7Damage test"
+    damage: "${DAMAGE_TEST}"
+    lore:
+      - '&r '
+      - '&7 test ${DAMAGE_TEST}'
+      - '&r '
+    on_click:
+      commands:
+        - '[set_param] DAMAGE_TEST math[${DAMAGE_TEST} + 20]'
+        - '[rebuild_slots] 6,7'
+
+  damage-test2:
+    slot: 7
+    material: diamond_pickaxe
+    name: "&7Damage test"
+    damage: "${DAMAGE_TEST}"
+    lore:
+      - '&r '
+      - '&7 test'
+      - '&r '
+
+  ticking-test:
+    slot: 8
+    ticking: true
+    material: netherite_pickaxe
+    tick_speed: 5
+    name: "&7Damage test"
+    damage: "${DAMAGE_TEST}"
+    lore:
+      - '&r '
+      - '&7 damage is ${DAMAGE_TEST}'
+      - '&r '
+
+  damager-click:
+    material: bedrock
+    slot: 9
+    name: "&aДамагер тест"
+    on_click:
+      commands:
+        - '[set_item_to_layer] 9 0 damager'
+
+  click_me:
+    material: knowledge_book
+    slot: 20
+    name: "&aНажми меня!"
+    on_click:
+      commands:
+        - '[set_item_to_layer] 20 0 banned-item'
+
+
+
+
+  banned-item:
+    args:
+      TIME: '5'
+    material: barrier
+    name: '&cКд math[${TIME} - ${tick}] сек...'
+    tick_speed: 20
+    on_tick:
+      requirements:
+        - check: '${tick} == ${TIME}'
+          commands: '[die]'
+      deny_commands: '[update]'
+
+  damager:
+    material: diamond_pickaxe
+    name: '&7Дамагер'
+    tick_speed: 1
+    damage: 'math[${tick} * 16]'
+    on_tick:
+      requirements:
+        - check: '${tick} == 97'
+          commands: '[die]'
+      deny_commands: '[update]'
+
+  multi_lore_item:
+    material: knowledge_book
+    slot: 15
+    local_args:
+      name1: '&7Это страница 1'
+      name2: '&7Это страница 2'
+      lore1:
+        - '&r '
+        - '&r &fКакая-то информация'
+        - '&r '
+        - '&r &7<-----------&a>'
+        - '&r '
+      lore2:
+        - '&r '
+        - '&r &fКакая-то информация 2'
+        - '&r '
+        - '&r &a<&7----------->'
+        - '&r '
+      current_name: '${name1}'
+      current_lore: '${lore1}'
+      page: 0
+    name: '${current_name}'
+    lore: '${current_lore}'
+    on_click:
+      requirements:
+        - check: '${page} == 0'
+          commands:
+            - '1'
+            - '[set_local] current_name ${name2}'
+            - '[set_local] current_lore ${lore2}'
+            - '[set_local] page 1'
+            - '[update]'
+          deny_commands:
+            - '2'
+            - '[set_local] current_name ${name1}'
+            - '[set_local] current_lore ${lore1}'
+            - '[set_local] page 0'
+            - '[update]'
+
+  potion_legacy:
+    material: potion
+    slot: 17
+    potion: strong_slowness
+    potion_effects:
+      - "fire_resistance;200;1"
+      - "regeneration;200;2"
+      - "DAMAGE_RESISTANCE;200;3"
+
+  end:
+    material: end_stone
+    slot: 28
+    enchantments:
+      silk_touch: 1
+      efficiency: 10
+      luck_of_the_sea: 127
+
+  end_legacy:
+    material: end_stone
+    slot: 29
+    enchantments:
+      - "silk_touch;1"
+      - "efficiency;10"
+      - "luck_of_the_sea;127"

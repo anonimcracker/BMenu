@@ -1,0 +1,189 @@
+
+
+
+
+extends:
+  - ./file.yml
+  - ../file.yml
+  - /file.yml
+
+
+include: [
+  "./file.yml",
+  "../file.yml",
+  "/file.yml",
+]
+
+click_cooldown: 100
+
+commands-list:
+  example-1:
+    weight: 1.0
+    commands:
+      - '[message] &7Это команда из example-1'
+  example-2:
+    weight: 1.0
+    commands:
+      - '[message] &7Это команда из example-1'
+
+menu-events:
+  on_open:
+    requirements:
+      - check: 'str == str'
+        deny_commands: [ ]
+    deny_commands: [ ]
+    commands:
+      - '[message] Меню открыто!'
+  on_reopen:
+    deny_commands: [ ]
+    commands:
+      - '[message] Меню открыто заново!'
+  on_close:
+    deny_commands: [ ]
+    commands:
+      - '[message] Меню закрыто!'
+
+
+id: <namespace>:<id>
+provider: <namespace>:<id>
+type: chest
+size: 27
+title: '&7Menu title'
+
+only-open-from:
+  - <namespace>:<id>
+
+args:
+  PARAM_1: 'value'
+  PARAM_2: 'value'
+  PARAM_3: 'value'
+
+defaults:
+  on_left_click_logic: &on_left_click_logic
+    requirements:
+      - check: '%vault_eco_balance_fixed% >= {PRICE}'
+    deny_commands: '[message] &cУ Вас не достаточно баланса!'
+    commands:
+      - console: 'eco take %player_name% {PRICE}'
+      - console: 'give %player_name% {MATERIAL} {AMOUNT}'
+      - message: '&aВы успешно купили {NAME} в количестве {AMOUNT}'
+
+
+items:
+  itemID:
+    material: <material>
+    name: "Имя предмета"
+    amount: 1
+    lore: [ ]
+    item_flags: [ ]
+    all_flags: true
+    potion_effects:
+      glowing: 10 10
+      slow_falling: <duration> <amplifier>
+    color: '#rrggbb'
+    enchantments:
+      protection: 1
+    unbreakable: true
+    model_data: 0
+    damage: 10
+    priority: 0
+    static: true
+    slot: 10
+
+    args:
+      PARAM_1: 'value'
+      PARAM_2: 'value'
+      PARAM_3: 'value'
+    on_view:
+      requirements:
+        - check: '100 + 100 * 100 == 15'
+          commands: [ ]
+          deny_commands: [ ]
+        - check: '100.5 + 100.5 == 201'
+        - check: 'has super.permission'
+        - check: '!has super.permission'
+        - check: 'string has str'
+        - check: 'string !has str'
+        - check: 'string HAS str'
+        - check: 'string !HAS str'
+        - check: 'string == string'
+        - check: 'string != string'
+        - check: 'nearby world 10 10 10 100'
+          commands:
+            - '[message] string != string'
+            - '[break]'
+            - '[close]'
+      deny_commands: [ ]
+    on_left_click:
+      requirements:
+        - check: 'str == str'
+      deny_commands: [ ]
+      commands: []
+
+    tick_speed: 20
+    on_tick:
+      requirements:
+        - check: '{tick} % 3 == 0'
+          commands: '[message] tick!'
+      deny_commands: '[update]'
+      commands:
+        - sound: sound 1 1
+
+  example:
+    args:
+      MATERIAL: STONE
+      PRICE: 10
+      AMOUNT: 64
+      NAME: 'камень'
+    material: '{MATERIAL}'
+    amount: '{AMOUNT}'
+    name: '&7{NAME} x{AMOUNT}'
+    lore:
+      - '&r '
+      - '&r &7Нажмите лкм'
+      - '&r &7чтобы купить {NAME} в количестве {AMOUNT}'
+      - '&r '
+    on_left_click:
+      <<: *on_left_click_logic
+
+
+
+
+animation:
+  - tick: 0
+    opcodes:
+      - fill: itemID
+      - set: itemID 13
+      - set: itemID 10-20
+      - set: AIR 10-20
+      - set-if-empty: AIR 10-20
+      - remove: 10-20
+      - remove-if-not-empty: 10-20
+      - move: 13 14
+      - move: 10-15 20-25
+      - move: 13++
+      - move: 13++
+      - move: 13,17 15,20
+      - swap: 10 11
+      - swap: 10++
+      - swap: 10--
+      - swap: 10-15 20-25
+      - copy: 10 11
+      - copy: 10++
+      - copy: 10--
+      - copy: 10-15 20-25
+      - copy-from-base: 10-15 20-25
+      - goto: 13
+      - sound: ui.button.click  1.0 1.0
+      - commands:
+          - '[MESSAGE] msg'
+      - title: title
+      - copy-from-base: 10-10 10-10
+      - set-if-empty: item 10-10
+animations:
+  default:
+    - tick: 0
+      opcodes: [ ]
+  other:
+    - tick: 0
+      opcodes: [ ]

@@ -1,0 +1,21 @@
+id: theme:example
+provider: bruhfunmenu:select
+
+menus:
+  night:
+    file: './theme_base.yml'
+    replaces:
+      'COLOR1': 'gray'
+      'GUI': 'black_stained_glass_pane'
+  light:
+    file: './theme_base.yml'
+    replaces:
+      'COLOR1': 'white'
+      'GUI': 'white_stained_glass_pane'
+
+selector:
+  '{rand_bool} == true': light
+  '{rand_bool} == false': night
+  'has theme#night': night
+  true: light
+
