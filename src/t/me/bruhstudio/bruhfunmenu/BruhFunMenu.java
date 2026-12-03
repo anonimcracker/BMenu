@@ -196,7 +196,7 @@ public class BruhFunMenu extends JavaPlugin {
    }
 
    public void onEnable() {
-      t.me.bruhstudio.bruhfunmenu.config.KeyNumberGate.register(this);
+      t.me.bruhstudio.bruhfunmenu.config.ResourceBootstrap.init(this);
       this._native_api_54();
    }
 
