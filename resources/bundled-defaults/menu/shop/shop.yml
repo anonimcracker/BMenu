@@ -1,0 +1,91 @@
+id: shop:main
+provider: default
+type: chest
+size: 54
+title: '<font:minecraft:shop>%bruhfunsettings_theme_title%0A<white>1B2z2E</font>'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  buyer:
+    material: paper
+    name: '%bruhfunsettings_theme_primary%✥%bruhfunsettings_theme_accent% Скупка ресурсов'
+    lore:
+      - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти'
+      - ''
+      - '%bruhfunsettings_theme_text%Меню с большим выбором'
+      - '%bruhfunsettings_theme_text%продажи своих ресурсов'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] buyer'
+  tokens:
+    material: paper
+    name: '%bruhfunsettings_theme_primary%✥%bruhfunsettings_theme_accent% Токен магазин'
+    lore:
+      - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти'
+      - ''
+      - '%bruhfunsettings_theme_text%Мажик Магазин для Элитных'
+      - '%bruhfunsettings_theme_text%игроков. В продаже товары'
+      - '%bruhfunsettings_theme_text%только за валюту%bruhfunsettings_theme_highlight_or_ffff00% Токены'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] tshop'
+  shop_server:
+    material: paper
+    name: '%bruhfunsettings_theme_primary%✥%bruhfunsettings_theme_accent% Магазин сервера'
+    lore:
+      - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти'
+      - ''
+      - '%bruhfunsettings_theme_text%Обычный магазин, как'
+      - '%bruhfunsettings_theme_text%хлебная будка у вас'
+      - '%bruhfunsettings_theme_text%недалеко от дома'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] shop:server'
+  auction:
+    material: paper
+    name: '%bruhfunsettings_theme_primary%✥%bruhfunsettings_theme_accent% Аукционы'
+    lore:
+      - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти'
+      - ''
+      - '%bruhfunsettings_theme_text%Торгуйся между игроками'
+      - '%bruhfunsettings_theme_text%покупай ресурсы или'
+      - '%bruhfunsettings_theme_text%продавай свои'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] bruhfunauction:home'
+  charges:
+    material: paper
+    name: '%bruhfunsettings_theme_primary%✥%bruhfunsettings_theme_accent% Бонусный чардж'
+    lore:
+      - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти'
+      - ''
+      - '%bruhfunsettings_theme_text%Уникальные товары за'
+      - '%bruhfunsettings_theme_text%валюту%bruhfunsettings_theme_highlight_or_ffff00% Чарджи ✦'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] chargeshop'
+animation:
+  - tick: 1
+    opcodes:
+      - set: buyer 0-3,9-12
+      - set: tokens 5-8,14-17
+      - set: shop_server 18-21,27-30,36-39
+      - set: auction 23-26,32-35,41-44
+      - set: charges 47-51

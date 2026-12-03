@@ -1,0 +1,139 @@
+id: kitdetail:knyaz_gems
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1S2z<font:minecraft:default>󏽥<font:minecraft:title>Набор Драгоценностей</font></font></font>
+items:
+  i0:
+    slot: 0,1,2,3,4,5,6,7,8
+    material: experience_bottle
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Пузырёк опыта</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+    enchantment_glint_override: true
+  i1:
+    slot: 9
+    material: lapis_block
+    amount: 32
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Лазуритовый блок</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x32"
+    lore: []
+  i2:
+    slot: 10
+    material: ancient_debris
+    amount: 2
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Древние обломки</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x2"
+    lore: []
+  i3:
+    slot: 11
+    material: diamond
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмаз</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i4:
+    slot: 12
+    material: gold_ingot
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотой слиток</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i5:
+    slot: 13
+    material: blaze_rod
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Огненный стержень</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i6:
+    slot: 14
+    material: gunpowder
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Порох</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i7:
+    slot: 15
+    material: emerald
+    amount: 48
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Изумруд</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x48"
+    lore: []
+  i8:
+    slot: 16
+    material: diamond_ore
+    amount: 6
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазная руда</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x6"
+    lore: []
+  i9:
+    slot: 17
+    material: iron_block
+    amount: 10
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Железный блок</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x10"
+    lore: []
+  i10:
+    slot: 18
+    material: redstone_block
+    amount: 32
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоуновый блок</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x32"
+    lore: []
+  i11:
+    slot: 45
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Предыдущий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:knyaz_event"
+  i12:
+    slot: 46,47,48
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00FF00%[Получить набор]"
+    lore:
+      - "%bruhfungreatkits_status_knyaz_gems%"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[PLAYER] kit knyaz_gems"
+        - "[CONSOLE] lp user %player_name% permission settemp kit.knyaz_gems.cd true 1d"
+        - "[CLOSE]"
+  i13:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:knyaz"
+  i14:
+    slot: 53
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Следующий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:knyaz_raid"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

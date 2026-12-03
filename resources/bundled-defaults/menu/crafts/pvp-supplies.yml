@@ -1,0 +1,406 @@
+id: crafts:Vse-dlya-PvP
+provider: default
+type: CHEST
+size: 54
+title: '%bruhfunsettings_theme_primary_or_ff0000%&l★ ${LO2}&lВсё для PvP'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+args:
+  LO2: '%bruhfunsettings_theme_accent_or_ff6600%'
+  LW2: '%bruhfunsettings_theme_text_or_ffffe6%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+items:
+  b:
+    name: ${RPN}
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    material: '%bruhfunsettings_theme_inner_material%'
+  d:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kastomnye-krafty'
+    color: "#FF0000"
+  e:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Кристалл Энда'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Kristall-Enda%'
+      - ' %bruhfuncraftutil_mark_Kraft-Kristall-Enda_1%%bruhfunsettings_theme_text% Динамит%bruhfunsettings_theme_highlight_or_ffff00% x2'
+      - ' %bruhfuncraftutil_mark_Kraft-Kristall-Enda_2%%bruhfunsettings_theme_text% Обсидиан%bruhfunsettings_theme_highlight_or_ffff00% x1'
+      - ' %bruhfuncraftutil_mark_Kraft-Kristall-Enda_3%%bruhfunsettings_theme_text% Стекло%bruhfunsettings_theme_highlight_or_ffff00% x5'
+      - " ${LW2}Ещё %bruhfunsettings_theme_highlight_or_ffff00%1${LW2} шт."
+      - "<reset> <reset>%bruhfunsettings_theme_text_or_ffffe6%Ещё <reset>%bruhfunsettings_theme_highlight_or_ffff00%1 шт."
+    material: END_CRYSTAL
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Kristall-Enda'
+  f:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Тотем бессмертия'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Totem-bessmertiya%'
+      - ' %bruhfuncraftutil_mark_Kraft-Totem-bessmertiya_1%%bruhfunsettings_theme_text% Золотой блок%bruhfunsettings_theme_highlight_or_ffff00% x8'
+      - ' %bruhfuncraftutil_mark_Kraft-Totem-bessmertiya_2%%bruhfunsettings_theme_text% Иглобрюх%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: TOTEM_OF_UNDYING
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Totem-bessmertiya'
+  g:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Динамит'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Dinamit%'
+      - ' %bruhfuncraftutil_mark_Kraft-Dinamit_1%%bruhfunsettings_theme_text% Огненный порошок%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Dinamit_2%%bruhfunsettings_theme_text% Песок%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Dinamit_3%%bruhfunsettings_theme_text% Порох%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: TNT
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Dinamit'
+  h:
+    name: '%bruhfunsettings_theme_primary_or_dark_red%[★]%bruhfunsettings_theme_accent_or_red% TNT - TIER %bruhfunsettings_theme_accent_or_gray%WHITE'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '<reset><#5555FF>Этот динамит взрывается'
+      - '<reset><#5555FF>в 10 раз сильнее обычного'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-TNT--TIER-WHITE%'
+      - ' %bruhfuncraftutil_mark_Kraft-TNT--TIER-WHITE_1%%bruhfunsettings_theme_text% Динамит%bruhfunsettings_theme_highlight_or_ffff00% x8'
+      - ' %bruhfuncraftutil_mark_Kraft-TNT--TIER-WHITE_2%%bruhfunsettings_theme_text% Редстоуновый блок%bruhfunsettings_theme_highlight_or_ffff00% x1'
+      - ''
+      - '<reset><#FFFFE6>Этот динамит взрывается'
+      - '<reset><#FFFFE6>в 10 раз сильнее обычного'
+      - "<reset>%bruhfunsettings_theme_accent_or_ff6600%⚒<reset>%bruhfunsettings_theme_text_or_ffffe6% Всего нужно: <reset>%bruhfunsettings_theme_highlight_or_ffff00% x8"
+    material: TNT
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-TNT--TIER-WHITE'
+  i:
+    name: '%bruhfunsettings_theme_primary_or_dark_red%[★]%bruhfunsettings_theme_accent_or_red% TNT - TIER %bruhfunsettings_theme_accent_or_8c8c8c%BLACK'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '<reset><#5555FF>Этот динамит взрывается'
+      - '<reset><#5555FF>в 10 раз сильнее обычного'
+      - '<reset><#5555FF>и способен взорвать обсидиан'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-TNT--TIER-BLACK%'
+      - ' %bruhfuncraftutil_mark_Kraft-TNT--TIER-BLACK_1%%bruhfunsettings_theme_text% Огненный порошок%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-TNT--TIER-BLACK_2%%bruhfunsettings_theme_text% TNT - TIER WHITE%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-TNT--TIER-BLACK_3%%bruhfunsettings_theme_text% Редстоуновый компаратор%bruhfunsettings_theme_highlight_or_ffff00% x1'
+      - ''
+      - '<reset><#FFFFE6>Этот динамит взрывается'
+      - '<reset><#FFFFE6>в 10 раз сильнее обычного'
+      - '<reset><#FFFFE6>и способен взорвать обсидиан'
+      - "<reset>%bruhfunsettings_theme_accent_or_ff6600%⚒<reset>%bruhfunsettings_theme_text_or_ffffe6% Всего нужно: <reset>%bruhfunsettings_theme_highlight_or_ffff00% x32"
+    material: TNT
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-TNT--TIER-BLACK'
+  j:
+    name: '%bruhfunsettings_theme_primary_or_00e45d%[★] %bruhfunsettings_theme_gradient_accent_00e45d_00acc2_3c56e8_a100c2%Дезориентация</gradient>'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Каст: <reset><#5555FF>Звуковая волна'
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Радиус: <reset><#5555FF>10 блоков'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Эффекты для противников:'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Иссушение III (00:10)'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Замедление V (00:05)'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Утомление V (00:05)'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Слепота (00:03)'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Тошнота (00:03)'
+      - ''
+      - '<reset><#AAAAAA>Чем ближе цель, тем дольше'
+      - '<reset><#AAAAAA>длительность эффектов'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Dezorientatsiya%'
+      - ' %bruhfuncraftutil_mark_Kraft-Dezorientatsiya_1%%bruhfunsettings_theme_text% Сгусток магмы%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Dezorientatsiya_2%%bruhfunsettings_theme_text% Порох%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Dezorientatsiya_3%%bruhfunsettings_theme_text% Око Эндера%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: ENDER_EYE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Dezorientatsiya'
+  k:
+    name: '%bruhfunsettings_theme_primary_or_aqua%[%bruhfunsettings_theme_gradient_accent_55fff5_55ffcf_55ffa8_55ff82%★] Явная пыль</gradient>'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Каст: <reset><#5555FF>Световая вспышка'
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Радиус: <reset><#5555FF>10 блоков'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Эффекты для противников:'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Свечение (00:30)'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Слепота (00:01)'
+      - ''
+      - '<reset><#AAAAAA>Чем ближе цель, тем дольше'
+      - '<reset><#AAAAAA>длительность эффектов'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Yavnaya-pyl%'
+      - ' %bruhfuncraftutil_mark_Kraft-Yavnaya-pyl_1%%bruhfunsettings_theme_text% Сахар%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Yavnaya-pyl_2%%bruhfunsettings_theme_text% Порох%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Yavnaya-pyl_3%%bruhfunsettings_theme_text% Око Эндера%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: SUGAR
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Yavnaya-pyl'
+  l:
+    name: '%bruhfunsettings_theme_primary_or_yellow%[%bruhfunsettings_theme_gradient_accent_ffee55_ffab55_f57d6d_e55b94%★] Божья аура</gradient>'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Каст: <reset><#5555FF>Божественная аура'
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Радиус: <reset><#5555FF>2 блока'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Эффекты для союзников:'
+      - '<reset> <reset><#8C8C8C>- <reset><#5555FF>Снятие всех эффектов'
+      - '<reset> <reset><#8C8C8C>- <reset><#5555FF>Невидимость (04:00)'
+      - '<reset> <reset><#8C8C8C>- <reset><#5555FF>Сила II (03:00)'
+      - '<reset> <reset><#8C8C8C>- <reset><#5555FF>Скорость II (03:00)'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Bozhya-aura%'
+      - ' %bruhfuncraftutil_mark_Kraft-Bozhya-aura_1%%bruhfunsettings_theme_text% Алмаз%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Bozhya-aura_2%%bruhfunsettings_theme_text% Ведро молока%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Bozhya-aura_3%%bruhfunsettings_theme_text% Незеритовый слиток%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: PHANTOM_MEMBRANE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Bozhya-aura'
+  m:
+    name: '%bruhfunsettings_theme_primary_or_3d0072%[★] %bruhfunsettings_theme_gradient_accent_3d0072_5500a7_6600ca_7e00ff%Пласт</gradient>'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Каст: <reset><#5555FF>Нерушимая стена'
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Длительность:'
+      - '<reset> <reset><#8C8C8C>- <reset><#AAAAAA>Вертикальный: <reset><#5555FF>20 секунд'
+      - '<reset> <reset><#8C8C8C>- <reset><#AAAAAA>Горизонтальный: <reset><#5555FF>60 секунд'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Plast%'
+      - ' %bruhfuncraftutil_mark_Kraft-Plast_1%%bruhfunsettings_theme_text% Обсидиан%bruhfunsettings_theme_highlight_or_ffff00% x8'
+      - ' %bruhfuncraftutil_mark_Kraft-Plast_2%%bruhfunsettings_theme_text% Алмаз%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: DRIED_KELP
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Plast'
+  n:
+    name: '%bruhfunsettings_theme_primary_or_5b0000%[★] %bruhfunsettings_theme_gradient_accent_5b0000_920000_b60000_ed0000%Трапк</gradient>%bruhfunsettings_theme_primary%а'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Каст: <reset><#5555FF>Нерушимая клетка'
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Длительность: <reset><#5555FF>15 секунд'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Используйте скины: <reset><#5555FF>/tskins'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Trapka%'
+      - ' %bruhfuncraftutil_mark_Kraft-Trapka_1%%bruhfunsettings_theme_text% Обсидиан%bruhfunsettings_theme_highlight_or_ffff00% x8'
+      - ' %bruhfuncraftutil_mark_Kraft-Trapka_2%%bruhfunsettings_theme_text% Незеритовый слиток%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: NETHERITE_SCRAP
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Trapka'
+  o:
+    name: '%bruhfunsettings_theme_primary_or_a50000%[★] %bruhfunsettings_theme_gradient_accent_a50000_da0000_ff1400_ff7000%Огненный шар</gradient>'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Каст: <reset><#5555FF>Огненный шар'
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Радиус взрыва: <reset><#5555FF>5 блоков'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Эффекты для игроков:'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Поджог'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Слабость и медлительность'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Урон по прочности брони'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Отбрасывание'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Взрыв блоков'
+      - ''
+      - '<reset><#AAAAAA>Чем ближе к эпицентру, тем сильнее'
+      - '<reset><#AAAAAA>эффекты, поджог и отбрасывание'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Ognennyy-shar%'
+      - ' %bruhfuncraftutil_mark_Kraft-Ognennyy-shar_1%%bruhfunsettings_theme_text% Огненный порошок%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Ognennyy-shar_2%%bruhfunsettings_theme_text% Порох%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Ognennyy-shar_3%%bruhfunsettings_theme_text% Око Эндера%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: FIRE_CHARGE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Ognennyy-shar'
+  p:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Заряд ветра'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Zaryad-vetra%'
+      - ' %bruhfuncraftutil_mark_Kraft-Zaryad-vetra_1%%bruhfunsettings_theme_text% Вихревой стержень%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Zaryad-vetra_2%%bruhfunsettings_theme_text% Порох%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: WIND_CHARGE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Zaryad-vetra'
+  q:
+    name: '%bruhfunsettings_theme_primary_or_00ffc1%[★] %bruhfunsettings_theme_gradient_accent_00ffc1_00f2c2_01e8c2_ffff00%Снежок заморозка x</gradient>2'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Каст: <reset><#5555FF>Ледяная сфера'
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Радиус: <reset><#5555FF>7 блоков'
+      - ''
+      - '<reset><#555555>●<reset><#8C8C8C> <reset><#AAAAAA>Эффекты для противников:'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Заморозка (00:01)'
+      - '<reset> <reset><#8C8C8C>- <reset><#FF5555>Слабость (00:05)'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Snezhok-zamorozka%'
+      - ' %bruhfuncraftutil_mark_Kraft-Snezhok-zamorozka_1%%bruhfunsettings_theme_text% Снежок%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Snezhok-zamorozka_2%%bruhfunsettings_theme_text% Алмаз%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Snezhok-zamorozka_3%%bruhfunsettings_theme_text% Звезда Незера%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    amount: 2
+    material: SNOWBALL
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Snezhok-zamorozka'
+  r:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Золотое яблоко'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Zolotoe-yabloko%'
+      - ' %bruhfuncraftutil_mark_Kraft-Zolotoe-yabloko_1%%bruhfunsettings_theme_text% Золотой слиток%bruhfunsettings_theme_highlight_or_ffff00% x8'
+      - ' %bruhfuncraftutil_mark_Kraft-Zolotoe-yabloko_2%%bruhfunsettings_theme_text% Яблоко%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: GOLDEN_APPLE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Zolotoe-yabloko'
+  s:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Зачарованное золотое яблоко'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Zacharovannoe-zolotoe-yabloko%'
+      - ' %bruhfuncraftutil_mark_Kraft-Zacharovannoe-zolotoe-yabloko_1%%bruhfunsettings_theme_text% Золотой блок%bruhfunsettings_theme_highlight_or_ffff00% x8'
+      - ' %bruhfuncraftutil_mark_Kraft-Zacharovannoe-zolotoe-yabloko_2%%bruhfunsettings_theme_text% Яблоко%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: ENCHANTED_GOLDEN_APPLE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Zacharovannoe-zolotoe-yabloko'
+animation:
+  - tick: 0
+    opcodes:
+      - set: b 0,1,7,8,9,17,18,26,27,35,36,44,45,46,52,53
+      - set: c 47,48,49,50,51
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 37,38,39,40,41,42,43
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 19,20,21,22,23,24,25,28,29,30,31,32,33,34
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 10,11,12,13,14,15,16
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 2,3,4,5,6
+  - tick: 5
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: r 48
+      - set: s 50
+  - tick: 6
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 38,42
+      - set: o 39
+      - set: p 40
+      - set: q 41
+  - tick: 7
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: j 29
+      - set: k 30
+      - set: l 31
+      - set: m 32
+      - set: n 33
+  - tick: 8
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 20,24
+      - set: g 21
+      - set: h 22
+      - set: i 23
+  - tick: 9
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 11,13,15
+      - set: e 12
+      - set: f 14
+  - tick: 10
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: d 4

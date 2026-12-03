@@ -1,0 +1,411 @@
+id: enchanter:enchants_2
+provider: default
+type: chest
+size: 45
+title: <b>%bruhfunsettings_theme_primary%● %bruhfunsettings_theme_primary_or_ff00ff%Зачарования
+args:
+  C_O: '%bruhfunsettings_theme_accent%'
+  C_W: '%bruhfunsettings_theme_text%'
+  RP: red
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  M_PRIV: '%bruhfunsettings_theme_primary%[✘] Ошибка!${C_W} У Вас нет необходимой%bruhfunsettings_theme_highlight_or_ffff00% Привилегии${C_W}! Не беда, ее можно купить на%bruhfunsettings_theme_highlight_or_ffff00% %triton_site.domain%'
+  M_TAKE: '%bruhfunsettings_theme_primary%[✘] Ошибка!${C_W} Возьмите %bruhfunsettings_theme_highlight_or_ffff00%подходящий предмет${C_W} в руку!'
+  M_ENCH: '%bruhfunsettings_theme_primary%[✘] Ошибка!${C_W} Вы уже зачаровывали предмет. Вернитесь позже!'
+items:
+  a:
+    slot: 0,1,2,3,5,6,7,8,10,11,13,15,16,19,25,28,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44
+    name: ${RPN}
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  b:
+    slot: 4
+    name: ${C_O}[ℹ]${C_W} Как зачаровать предмет?
+    lore:
+      - ${C_O}①${C_W} Берем в руку необходимый предмет
+      - ${C_O}②${C_W} Открываем это меню
+      - ${C_O}③${C_W} Выбираем необходимое зачарование
+      - ${C_O}④${C_W} Кликаем и зачаровываем!
+    material: acacia_sign
+  c:
+    slot: 9
+    damage: 0
+    name: «%bruhfunsettings_theme_gradient_primary_accent_8bfb6f_adf3fd%Инструменты</gradient>${C_W}»
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы показать
+      - ${C_W}Книги зачарований
+      - ${C_W}только для инструментов
+    all_flags: true
+    material: netherite_pickaxe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] enchanter:enchants_1'
+  d:
+    slot: 12
+    name: '%bruhfunsettings_theme_primary_or_ff00ff%⏵${C_O} Прочность II'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы зачаровать
+      - ''
+      - '%javascript_enchantstatus_unbreaking%'
+      - ${C_O}❂${C_W} Тип «%bruhfunsettings_theme_gradient_text_00ecfb_8e01fd%Универсальный</gradient>${C_W}»
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠${C_W} Доступно от: %bruhfunsettings_theme_primary%Князь'
+    material: enchanted_book
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+            - '[MESSAGE] ${M_PRIV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        held_item:
+          type: regex matches
+          regex: (?i)^(WOODEN|STONE|IRON|GOLDEN|DIAMOND|NETHERITE)_(SWORD|PICKAXE|AXE|SHOVEL|HOE)$|^(LEATHER|CHAINMAIL|IRON|GOLDEN|DIAMOND|NETHERITE)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$|^(TURTLE_HELMET|ELYTRA|BOW|CROSSBOW|TRIDENT|FISHING_ROD|SHEARS|FLINT_AND_STEEL|SHIELD|CARROT_ON_A_STICK|WARPED_FUNGUS_ON_A_STICK|MACE)$
+          input: '%player_item_in_hand%'
+          deny_commands:
+            - '[MESSAGE] ${M_TAKE}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        cooldown:
+          type: string equals
+          input: '%luckperms_has_permission_enchant.cooldown%'
+          output: 'no'
+          deny_commands:
+            - '[MESSAGE] ${M_ENCH}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] essentials:enchant unbreaking 2'
+        - '[CONSOLE] lp user %player_name% permission settemp enchant.cooldown true 12h'
+        - '[CLOSE]'
+  e:
+    slot: 14
+    name: '%bruhfunsettings_theme_accent_or_ff00ff%⏵%bruhfunsettings_theme_primary% Проклятие утраты'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы зачаровать
+      - ''
+      - '%javascript_enchantstatus_vanishing_curse%'
+      - ${C_O}❂${C_W} Тип «%bruhfunsettings_theme_gradient_text_00ecfb_8e01fd%Универсальный</gradient>${C_W}»
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠${C_W} Доступно от: %bruhfunsettings_theme_primary%Князь'
+    material: enchanted_book
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+            - '[MESSAGE] ${M_PRIV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        held_item:
+          type: regex matches
+          regex: (?i)^(WOODEN|STONE|IRON|GOLDEN|DIAMOND|NETHERITE)_(SWORD|PICKAXE|AXE|SHOVEL|HOE)$|^(LEATHER|CHAINMAIL|IRON|GOLDEN|DIAMOND|NETHERITE)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$|^(TURTLE_HELMET|ELYTRA|BOW|CROSSBOW|TRIDENT|FISHING_ROD|SHEARS|FLINT_AND_STEEL|SHIELD|CARROT_ON_A_STICK|WARPED_FUNGUS_ON_A_STICK|MACE)$
+          input: '%player_item_in_hand%'
+          deny_commands:
+            - '[MESSAGE] ${M_TAKE}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        cooldown:
+          type: string equals
+          input: '%luckperms_has_permission_enchant.cooldown%'
+          output: 'no'
+          deny_commands:
+            - '[MESSAGE] ${M_ENCH}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] essentials:enchant vanishing_curse 1'
+        - '[CONSOLE] lp user %player_name% permission settemp enchant.cooldown true 12h'
+        - '[CLOSE]'
+  f:
+    slot: 17
+    name: ${C_O}[●]%bruhfunsettings_theme_primary_or_ffff00% Описание новых зачарований
+    lore:
+      - ${C_W}Чтобы сделать игру интереснее,
+      - ${C_W}мы создали специальные зачарования.
+      - ${C_W}Переходите, чтобы посмотреть!
+    material: book
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] enchanter:description'
+  g:
+    slot: 18
+    damage: 0
+    name: «%bruhfunsettings_theme_gradient_primary_accent_fbf100_fd7900%Броня</gradient>${C_W}»
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы показать
+      - ${C_W}Книги зачарований
+      - ${C_W}только для брони
+      - ''
+      - '%bruhfunsettings_theme_text_or_00ff00%✔ Активно'
+    all_flags: true
+    material: netherite_chestplate
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] enchanter:enchants_2'
+  h:
+    slot: 20
+    name: '%bruhfunsettings_theme_primary_or_ff00ff%⏵${C_O} Защита III'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы зачаровать
+      - ''
+      - '%javascript_enchantstatus_protection%'
+      - ${C_O}❂${C_W} Тип «%bruhfunsettings_theme_gradient_text_fbf100_fd7900%Броня</gradient>${C_W}»
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠${C_W} Доступно от: %bruhfunsettings_theme_primary%Князь'
+    material: enchanted_book
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+            - '[MESSAGE] ${M_PRIV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        held_item:
+          type: regex matches
+          regex: (?i)^(LEATHER|CHAINMAIL|IRON|GOLDEN|DIAMOND|NETHERITE)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$|^TURTLE_HELMET$
+          input: '%player_item_in_hand%'
+          deny_commands:
+            - '[MESSAGE] ${M_TAKE}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        cooldown:
+          type: string equals
+          input: '%luckperms_has_permission_enchant.cooldown%'
+          output: 'no'
+          deny_commands:
+            - '[MESSAGE] ${M_ENCH}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] essentials:enchant protection 3'
+        - '[CONSOLE] lp user %player_name% permission settemp enchant.cooldown true 12h'
+        - '[CLOSE]'
+  i:
+    slot: 21
+    name: '%bruhfunsettings_theme_primary_or_ff00ff%⏵${C_O} Шипы II'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы зачаровать
+      - ''
+      - '%javascript_enchantstatus_thorns%'
+      - ${C_O}❂${C_W} Тип «%bruhfunsettings_theme_gradient_text_fbf100_fd7900%Броня</gradient>${C_W}»
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠${C_W} Доступно от: %bruhfunsettings_theme_primary%Князь'
+    material: enchanted_book
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+            - '[MESSAGE] ${M_PRIV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        held_item:
+          type: regex matches
+          regex: (?i)^(LEATHER|CHAINMAIL|IRON|GOLDEN|DIAMOND|NETHERITE)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$|^TURTLE_HELMET$
+          input: '%player_item_in_hand%'
+          deny_commands:
+            - '[MESSAGE] ${M_TAKE}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        cooldown:
+          type: string equals
+          input: '%luckperms_has_permission_enchant.cooldown%'
+          output: 'no'
+          deny_commands:
+            - '[MESSAGE] ${M_ENCH}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] essentials:enchant thorns 2'
+        - '[CONSOLE] lp user %player_name% permission settemp enchant.cooldown true 12h'
+        - '[CLOSE]'
+  j:
+    slot: 22
+    name: '%bruhfunsettings_theme_primary_or_ff00ff%⏵${C_O} Подводник'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы зачаровать
+      - ''
+      - '%javascript_enchantstatus_respiration%'
+      - ${C_O}❂${C_W} Тип «%bruhfunsettings_theme_gradient_text_fbf100_fd7900%Броня</gradient>${C_W}»
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠${C_W} Доступно от: %bruhfunsettings_theme_primary%Князь'
+    material: enchanted_book
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+            - '[MESSAGE] ${M_PRIV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        held_item:
+          type: regex matches
+          regex: (?i)^(LEATHER|CHAINMAIL|IRON|GOLDEN|DIAMOND|NETHERITE)_HELMET$|^TURTLE_HELMET$
+          input: '%player_item_in_hand%'
+          deny_commands:
+            - '[MESSAGE] ${M_TAKE}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        cooldown:
+          type: string equals
+          input: '%luckperms_has_permission_enchant.cooldown%'
+          output: 'no'
+          deny_commands:
+            - '[MESSAGE] ${M_ENCH}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] essentials:enchant respiration 1'
+        - '[CONSOLE] lp user %player_name% permission settemp enchant.cooldown true 12h'
+        - '[CLOSE]'
+  k:
+    slot: 23
+    name: '%bruhfunsettings_theme_primary_or_ff00ff%⏵${C_O} Невесомость III'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы зачаровать
+      - ''
+      - '%javascript_enchantstatus_feather_falling%'
+      - ${C_O}❂${C_W} Тип «%bruhfunsettings_theme_gradient_text_fbf100_fd7900%Броня</gradient>${C_W}»
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠${C_W} Доступно от: %bruhfunsettings_theme_primary%Князь'
+    material: enchanted_book
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+            - '[MESSAGE] ${M_PRIV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        held_item:
+          type: regex matches
+          regex: (?i)^(LEATHER|CHAINMAIL|IRON|GOLDEN|DIAMOND|NETHERITE)_BOOTS$
+          input: '%player_item_in_hand%'
+          deny_commands:
+            - '[MESSAGE] ${M_TAKE}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        cooldown:
+          type: string equals
+          input: '%luckperms_has_permission_enchant.cooldown%'
+          output: 'no'
+          deny_commands:
+            - '[MESSAGE] ${M_ENCH}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] essentials:enchant feather_falling 3'
+        - '[CONSOLE] lp user %player_name% permission settemp enchant.cooldown true 12h'
+        - '[CLOSE]'
+  l:
+    slot: 24
+    name: '%bruhfunsettings_theme_primary_or_ff00ff%⏵${C_O} Подводная ходьба II'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы зачаровать
+      - ''
+      - '%javascript_enchantstatus_depth_strider%'
+      - ${C_O}❂${C_W} Тип «%bruhfunsettings_theme_gradient_text_fbf100_fd7900%Броня</gradient>${C_W}»
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠${C_W} Доступно от: %bruhfunsettings_theme_primary%Князь'
+    material: enchanted_book
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+            - '[MESSAGE] ${M_PRIV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        held_item:
+          type: regex matches
+          regex: (?i)^(LEATHER|CHAINMAIL|IRON|GOLDEN|DIAMOND|NETHERITE)_BOOTS$
+          input: '%player_item_in_hand%'
+          deny_commands:
+            - '[MESSAGE] ${M_TAKE}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        cooldown:
+          type: string equals
+          input: '%luckperms_has_permission_enchant.cooldown%'
+          output: 'no'
+          deny_commands:
+            - '[MESSAGE] ${M_ENCH}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] essentials:enchant depth_strider 2'
+        - '[CONSOLE] lp user %player_name% permission settemp enchant.cooldown true 12h'
+        - '[CLOSE]'
+  m:
+    slot: 26
+    name: ${C_O}[$]%bruhfunsettings_theme_primary_or_ffff00% Больше зачарований
+    lore:
+      - ${C_W}Недостаточно этих зачарований?
+      - ${C_W}Переходите в специальный магазин,
+      - ${C_W}чтобы найти необходимое
+    material: emerald
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books'
+  n:
+    slot: 27
+    damage: 0
+    name: «%bruhfunsettings_theme_gradient_primary_accent_fb0000_fd8900%Оружие</gradient>${C_W}»
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы показать
+      - ${C_W}Книги зачарований
+      - ${C_W}только для оружия
+    all_flags: true
+    material: netherite_sword
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] enchanter:enchants_3'
+  o:
+    slot: 35
+    name: ${C_O}[●]%bruhfunsettings_theme_primary_or_ffff00% Другие команды
+    lore:
+      - ${C_W}Донатерам доступны многие
+      - ${C_W}другие возможности.
+      - ${C_W}Переходите, чтобы посмотреть!
+    material: chest
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] donmenu'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] M_PRIV <#D51515>[✘] Ошибка!${C_W} У Вас нет необходимой<#D74444> Привилегии${C_W}! Не беда, ее можно купить на<#D74444> %triton_site.domain%'
+          - '[SET_PARAM] M_TAKE <#D51515>[✘] Ошибка!${C_W} Возьмите <#D74444>подходящий предмет${C_W} в руку!'
+          - '[SET_PARAM] M_ENCH <#D51515>[✘] Ошибка!${C_W} Вы уже зачаровывали предмет. Вернитесь позже!'
+          - '[SET_PARAM] C_O <#D74444>'
+          - '[SET_PARAM] C_W <#C3C3A9>'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

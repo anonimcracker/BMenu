@@ -1,0 +1,123 @@
+id: enchanter:description
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:help>%bruhfunsettings_theme_title%0A<white>3F4z2G</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 0,1,2,9,10,11,18,19,20,27,28,29
+    name: "%bruhfunsettings_theme_primary_or_ff0000%✦%bruhfunsettings_theme_accent_or_ff6600% Информация"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Вы находитесь в меню,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%в котором мы описали"
+      - "%bruhfunsettings_theme_text_or_ffffe6%все новые чары на сервере."
+      - "%bruhfunsettings_theme_text_or_ffffe6%Выбирайте разделы, чтобы"
+      - "%bruhfunsettings_theme_text_or_ffffe6%изучить их"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+  b:
+    slot: 5,6,7,8
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Чары для Оружия"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:new_enchants_weapons"
+  c:
+    slot: 14,15,16,17
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Чары для Трезубца"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:new_enchants_trident"
+  d:
+    slot: 23,24,25,26
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Чары для Брони"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:new_enchants_armor"
+  e:
+    slot: 32,33,34,35
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Чары для Инструментов"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:new_enchants_tools"
+  f:
+    slot: 36
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[BACK_OR_OPEN] enchanter:enchants"
+  g:
+    slot: 41,42,43,44
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Разные чары"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:new_enchants_other"

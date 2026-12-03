@@ -1,0 +1,181 @@
+id: kitdetail:alhimik
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1T2z<font:minecraft:default>󏽶<font:minecraft:title>Набор Алхимика</font></font></font>
+items:
+  i0:
+    slot: 0
+    material: brewing_stand
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зельеварка</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+  i1:
+    slot: 1
+    material: cauldron
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Котёл</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+  i2:
+    slot: 2
+    material: dragon_breath
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Дыхание дракона</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+  i3:
+    slot: 3
+    material: spider_eye
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Паучий глаз</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i4:
+    slot: 4
+    material: fermented_spider_eye
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Маринованный паучий глаз</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i5:
+    slot: 5
+    material: ghast_tear
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Слеза гаста</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i6:
+    slot: 6
+    material: golden_carrot
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотая морковь</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i7:
+    slot: 7
+    material: glistering_melon_slice
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сверкающий ломтик арбуза</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i8:
+    slot: 8
+    material: magma_cream
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сгусток магмы</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i9:
+    slot: 9
+    material: blaze_rod
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Огненный стержень</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i10:
+    slot: 10
+    material: glowstone_dust
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Светокаменная пыль</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i11:
+    slot: 11
+    material: sugar
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сахар</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i12:
+    slot: 12
+    material: redstone
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоуновая пыль</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i13:
+    slot: 13
+    material: nether_wart
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незерский нарост</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i14:
+    slot: 14
+    material: brown_mushroom
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Коричневый гриб</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i15:
+    slot: 15
+    material: potion
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>"
+    lore: []
+    potion_contents:
+      strength: 2400 2
+    max_stack_size: 64
+  i16:
+    slot: 16
+    material: potion
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>"
+    lore: []
+    potion_contents:
+      instant_health: 0 1
+      regeneration: 600 0
+    max_stack_size: 64
+  i17:
+    slot: 45
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Предыдущий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:fermer"
+  i18:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:paid"
+  i19:
+    slot: 50,51,52
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00ff00%[Купить набор]"
+    lore:
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_primary_or_00ff00%2,190 ТК"
+      - "%bruhfunsettings_theme_accent_or_009900% ⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] confirm:donkits_8"
+  i20:
+    slot: 53
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Следующий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:farmilka"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

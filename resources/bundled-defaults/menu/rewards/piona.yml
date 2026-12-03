@@ -1,0 +1,168 @@
+id: promo:piona
+provider: default
+type: CHEST
+size: 27
+title: ${DARK_RED}&l✪${ORANGE}&l Вам подарок!
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] PANEL_RED BLACK'
+          - '[SET_PARAM] PANEL_ORANGE GRAY'
+          - '[SET_PARAM] DARK_RED &#D41515'
+          - '[SET_PARAM] RED &#D41515'
+          - '[SET_PARAM] ORANGE &#D74444'
+          - '[SET_PARAM] FIRST_GREEN &#D41515'
+          - '[SET_PARAM] SECOND_GREEN &#D74444'
+          - '[SET_PARAM] CUSTOM_GREEN &#009900'
+          - '[SET_PARAM] FIRST_ORANGE &#D41515'
+          - '[SET_PARAM] FIRST_DARK_GREEN &#D41515'
+          - '[SET_PARAM] WHITE &#C3C3A9'
+          - '[SET_PARAM] FIRST_YELLOW &#D41515'
+          - '[SET_PARAM] YELLOW &#D74444'
+      sound:
+        type: math
+        expression: 1==1
+        commands:
+          - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+  on_reopen:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+args:
+  PANEL_RED: RED
+  PANEL_RED_NAME: '%bruhfunsettings_theme_outer_name%'
+  PANEL_ORANGE: ORANGE
+  PANEL_ORANGE_NAME: '%bruhfunsettings_theme_inner_name%'
+  DARK_RED: '&#CC0000'
+  RED: '%bruhfunsettings_theme_primary%'
+  ORANGE: ${LO}
+  FIRST_GREEN: '&#00FF00'
+  SECOND_GREEN: '&#00FF00'
+  CUSTOM_GREEN: '&#00FF00'
+  FIRST_ORANGE: ${LO}
+  FIRST_DARK_GREEN: '&#009900'
+  WHITE: ${LW}
+  FIRST_YELLOW: '%bruhfunsettings_theme_primary%'
+  YELLOW: '%bruhfunsettings_theme_highlight%'
+  PROMO_NICK: Piona
+  PROMO_NAME: Пионер
+  FIRST_MATERIAL: EMERALD
+  SECOND_MATERIAL: EMERALD
+  LO: '%bruhfunsettings_theme_accent%'
+  LW: '%bruhfunsettings_theme_text%'
+items:
+  b:
+    name: ${PANEL_RED_NAME}
+    material: red_stained_glass_pane
+  c:
+    name: ${PANEL_ORANGE_NAME}
+    material: orange_stained_glass_pane
+  not_rewarded:
+    material: ${FIRST_MATERIAL}
+    name: ${ORANGE}Ключ от ${RED}${PROMO_NAME}
+    lore:
+      - ${YELLOW}➥ Нажмите${WHITE}, чтобы получить
+      - ${WHITE}подарочный ключ к кейсу
+      - ${WHITE}от ${YELLOW}${PROMO_NAME}
+      - ${WHITE}открыть на ${YELLOW}/warp case
+    on_view:
+      requirements:
+        - check: '%luckperms_has_permission_free.case% == no'
+    on_click:
+      commands:
+        - '[SOUND] ENTITY_VILLAGER_YES'
+        - '[CONSOLE] bruhfuncase giveKey %player_name% default 1'
+        - '[CONSOLE] lp user %player_name% permission settemp free.case true 1w'
+        - '[MESSAGE] ${RED}╔═══════════════════════════'
+        - '[MESSAGE] ${RED}║${ORANGE} %player_name%${WHITE} вы получили ${YELLOW}1 ключ${WHITE} к кейсу!'
+        - '[MESSAGE] ${RED}║${WHITE} Купон на скидку${YELLOW} 15% ${WHITE}от ${PROMO_NAME}а — ${YELLOW}${PROMO_NICK}'
+        - '[MESSAGE] ${RED}║${WHITE} Используй его на сайте ${YELLOW}%triton_site.domain%'
+        - '[MESSAGE] ${RED}╚═══════════════════════════'
+        - '[CLOSE]'
+    enchantments:
+      - unbreaking;1
+    item_flags:
+      - HIDE_ENCHANTS
+  rewarded:
+    material: ${SECOND_MATERIAL}
+    name: ${ORANGE}Ключ от ${RED}${PROMO_NAME}
+    lore:
+      - ${YELLOW}➥ Нажмите${WHITE}, чтобы получить
+      - ${WHITE}подарочный ключ к кейсу
+      - ${WHITE}от ${YELLOW}${PROMO_NAME}
+      - ${WHITE}открыть на ${YELLOW}/warp case
+      - ''
+      - ${ORANGE}Стоп! ${WHITE}Недавно вы уже
+      - ${WHITE}получали бесплатный ключ.
+      - '${WHITE}Следущий через: ${YELLOW}%expirytime_permission_free.case%'
+    on_view:
+      requirements:
+        - check: '%luckperms_has_permission_free.case% == yes'
+    on_click:
+      commands:
+        - '[SOUND] ENTITY_VILLAGER_NO'
+        - '[MESSAGE] ${RED}[✘] Ошибка! ${WHITE}Вы уже получали ${YELLOW}Ключ${WHITE}. Вернитесь позже!'
+        - '[CLOSE]'
+animation:
+  - tick: 0
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - st: b 0-2
+      - st: b 6-10
+      - st: b 16-20
+      - st: b 24-26
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - st: c 21-23
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - st: c 11-15
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - st: c 3-5
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - rm: 21-23
+  - tick: 5
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - rm: 11-15
+  - tick: 6
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - rm: 3-5
+  - tick: 7
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - st: not_rewarded 13
+      - st: rewarded 13
+  - tick: 9
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - cmd:
+          - '[SET_PARAM] FIRST_MATERIAL NETHERITE_INGOT'
+          - '[SET_PARAM] SECOND_MATERIAL NETHERITE_INGOT'
+          - '[REFRESH]'
+  - tick: 11
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - cmd:
+          - '[SET_PARAM] FIRST_MATERIAL ENDER_EYE'
+          - '[SET_PARAM] SECOND_MATERIAL ENDER_EYE'
+          - '[REFRESH]'
+  - tick: 13
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - cmd:
+          - '[SET_PARAM] FIRST_MATERIAL TRIPWIRE_HOOK'
+          - '[SET_PARAM] SECOND_MATERIAL GOLD_INGOT'
+          - '[REFRESH]'

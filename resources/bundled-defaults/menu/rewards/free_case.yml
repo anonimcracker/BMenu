@@ -1,0 +1,201 @@
+id: main:free_case
+provider: default
+type: chest
+size: 36
+title: "<font:minecraft:case>%bruhfunsettings_theme_title%0Q<white>1P2z2O</white></font>"
+args:
+  C_A: '%bruhfunsettings_theme_accent%'
+  C_W: '%bruhfunsettings_theme_text%'
+  C_H: '%bruhfunsettings_theme_highlight_or_ffff00%'
+  C_W2: '%bruhfunsettings_theme_text_or_FFFFE6%'
+  M_PRIV: '%bruhfunsettings_theme_primary%[✘] Ошибка!%bruhfunsettings_theme_text% У Вас нет необходимой%bruhfunsettings_theme_highlight_or_ffff00% Привилегии%bruhfunsettings_theme_text%! Не беда, ее можно купить на%bruhfunsettings_theme_accent% %triton_site.domain%'
+  M_KEY: '%bruhfunsettings_theme_primary%[✘] Ошибка!%bruhfunsettings_theme_text% Вы уже получали %bruhfunsettings_theme_highlight_or_ffff00%Ключ%bruhfunsettings_theme_text%. Вернитесь позже!'
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 4
+    name: '${C_W}Назад'
+    lore: []
+    material: paper
+    model_data: {floats: 23.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_click:
+      commands:
+      - '[SOUND] ENTITY_ARROW_SHOOT'
+      - '[OPEN] main:free'
+
+  player_available:
+    slot: 0,1,2,3,9,10,11,12
+    name: '${C_A}Ключ для Игрока'
+    lore:
+    - ' ${C_A}➥ Нажмите${C_W}, чтобы получить'
+    - '${C_W}бесплатный ключ к кейсу'
+    - ''
+    - '${C_W}[Один ключ в ${C_H}7 дней${C_W}]'
+    - ''
+    - '${C_W}Только для:${C_H} Игрока${C_W} и выше!'
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_view:
+      requirements:
+      - check: '%luckperms_has_permission_free.case% == no'
+    on_click:
+      commands:
+      - '[CONSOLE] bruhfuncase giveCase %player_name% default 1 locked'
+      - '[CONSOLE] lp user %player_name% permission settemp free.case true 7d'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[MESSAGE] ${C_H}╔═══════════════════════════'
+      - '[MESSAGE] ${C_H}║ ${C_A}%player_name% ${C_W2}вы получили ${C_H}1 ключ ${C_W2}к кейсу!'
+      - '[MESSAGE] ${C_H}║ ${C_W2}Открыть кейс можно на ${C_H}/warp case'
+      - '[MESSAGE] ${C_H}║ ${C_W2}Больше кейсов на ${C_A}%triton_site.domain%'
+      - '[MESSAGE] ${C_H}╚═══════════════════════════'
+      - '[CLOSE]'
+  player_cooldown:
+    slot: 0,1,2,3,9,10,11,12
+    name: '${C_A}Ключ для Игрока'
+    lore:
+    - ' ${C_A}➥ Нажмите${C_W}, чтобы получить'
+    - '${C_W}бесплатный ключ к кейсу'
+    - ''
+    - '${C_A}Стоп!${C_W} Недавно вы уже'
+    - '${C_W}получали бесплатный ключ.'
+    - '${C_W}Следующий через: ${C_H}%javascript_caseexpiry_player%'
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_view:
+      requirements:
+      - check: '%luckperms_has_permission_free.case% == yes'
+    on_click:
+      commands:
+      - '[MESSAGE] ${M_KEY}'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  knyaz_available:
+    slot: 5,6,7,8,14,15,16,17
+    name: '${C_A}Ключ для Князя'
+    lore:
+    - ' ${C_A}➥ Нажмите${C_W}, чтобы получить'
+    - '${C_W}бесплатный ключ к кейсу'
+    - ''
+    - '${C_W}[Один ключ в ${C_H}3 дня${C_W}]'
+    - ''
+    - '${C_W}Только для:${C_H} Князя${C_W} и выше!'
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_view:
+      requirements:
+      - check: '%luckperms_has_permission_free.case.knyaz% == no'
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_PRIV}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[CONSOLE] bruhfuncase giveCase %player_name% default 1 locked'
+      - '[CONSOLE] lp user %player_name% permission settemp free.case.knyaz true 3d'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[MESSAGE] ${C_H}╔═══════════════════════════'
+      - '[MESSAGE] ${C_H}║ ${C_A}%player_name% ${C_W2}вы получили ${C_H}1 ключ ${C_W2}к кейсу!'
+      - '[MESSAGE] ${C_H}║ ${C_W2}Открыть кейс можно на ${C_H}/warp case'
+      - '[MESSAGE] ${C_H}║ ${C_W2}Больше кейсов на ${C_A}%triton_site.domain%'
+      - '[MESSAGE] ${C_H}╚═══════════════════════════'
+      - '[CLOSE]'
+  knyaz_cooldown:
+    slot: 5,6,7,8,14,15,16,17
+    name: '${C_A}Ключ для Князя'
+    lore:
+    - ' ${C_A}➥ Нажмите${C_W}, чтобы получить'
+    - '${C_W}бесплатный ключ к кейсу'
+    - ''
+    - '${C_A}Стоп!${C_W} Недавно вы уже'
+    - '${C_W}получали бесплатный ключ.'
+    - '${C_W}Следующий через: ${C_H}%javascript_caseexpiry_knyaz%'
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_view:
+      requirements:
+      - check: '%luckperms_has_permission_free.case.knyaz% == yes'
+    on_click:
+      commands:
+      - '[MESSAGE] ${M_KEY}'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  glava_available:
+    slot: 18,19,20,21,27,28,29,30
+    name: '${C_A}Ключ для Главы'
+    lore:
+    - ' ${C_A}➥ Нажмите${C_W}, чтобы получить'
+    - '${C_W}бесплатный ключ к кейсу'
+    - ''
+    - '${C_W}[Один ключ в ${C_H}5 дней${C_W}]'
+    - ''
+    - '${C_W}Только от${C_H} Главы${C_W} и до ${C_H}Князя'
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_view:
+      requirements:
+      - check: '%luckperms_has_permission_free.case.glava% == no'
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.glava
+          deny_commands:
+          - '[MESSAGE] ${M_PRIV}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[CONSOLE] bruhfuncase giveCase %player_name% default 1 locked'
+      - '[CONSOLE] lp user %player_name% permission settemp free.case.glava true 5d'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[MESSAGE] ${C_H}╔═══════════════════════════'
+      - '[MESSAGE] ${C_H}║ ${C_A}%player_name% ${C_W2}вы получили ${C_H}1 ключ ${C_W2}к кейсу!'
+      - '[MESSAGE] ${C_H}║ ${C_W2}Открыть кейс можно на ${C_H}/warp case'
+      - '[MESSAGE] ${C_H}║ ${C_W2}Больше кейсов на ${C_A}%triton_site.domain%'
+      - '[MESSAGE] ${C_H}╚═══════════════════════════'
+      - '[CLOSE]'
+  glava_cooldown:
+    slot: 18,19,20,21,27,28,29,30
+    name: '${C_A}Ключ для Главы'
+    lore:
+    - ' ${C_A}➥ Нажмите${C_W}, чтобы получить'
+    - '${C_W}бесплатный ключ к кейсу'
+    - ''
+    - '${C_A}Стоп!${C_W} Недавно вы уже'
+    - '${C_W}получали бесплатный ключ.'
+    - '${C_W}Следующий через: ${C_H}%javascript_caseexpiry_glava%'
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_view:
+      requirements:
+      - check: '%luckperms_has_permission_free.case.glava% == yes'
+    on_click:
+      commands:
+      - '[MESSAGE] ${M_KEY}'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  binding:
+    slot: 23,24,25,26,32,33,34,35
+    name: '${C_A}Ключ за привязку'
+    lore:
+    - ' ${C_A}➥ Нажмите${C_W}, чтобы перейти'
+    - '${C_W}к получению ключа за привязку'
+    - '${C_W}аккаунта к профилю'
+    - '<#3333FF>ВК${C_W} или <#00FFFF>Телеграм'
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${C_A}В разработке'
+      - '[SOUND] ENTITY_VILLAGER_NO'

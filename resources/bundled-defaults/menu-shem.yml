@@ -1,0 +1,187 @@
+
+
+
+
+extends:
+  - ./file.yml
+  - ../file.yml
+  - /file.yml
+
+
+include: [
+  "./file.yml",
+  "../file.yml",
+  "/file.yml",
+]
+
+commands-list:
+  example-1:
+    weight: 1.0
+    commands:
+      - '[MESSAGE] &7Это команда из example-1'
+  example-2:
+    weight: 1.0
+    commands:
+      - '[MESSAGE] &7Это команда из example-1'
+
+menu-events:
+  on_open:
+    requirements:
+      check-1:
+        type: string equals
+        input: 'str'
+        output: 'str'
+        deny_commands: [ ]
+        commands: [ ]
+    deny_commands: [ ]
+    commands:
+      - '[MESSAGE] Меню открыто!'
+  on_reopen:
+    deny_commands: [ ]
+    commands:
+      - '[MESSAGE] Меню открыто заново!'
+  on_close:
+    deny_commands: [ ]
+    commands:
+      - '[MESSAGE] Меню закрыто!'
+
+
+id: <namespace>:<id>
+provider: <namespace>:<id>
+type: CHEST
+size: 27
+title: '&7Menu title'
+
+only-open-from:
+  - <namespace>:<id>
+
+args:
+  PARAM_1: 'value'
+  PARAM_2: 'value'
+  PARAM_3: 'value'
+
+defaults:
+  on_left_click_logic: &on_left_click_logic
+    requirements:
+      type: math
+      expression: '%balance% >= ${PRICE}'
+    deny_commands:
+      - '[MESSAGE] &cУ Вас не достаточно баланса!'
+    commands:
+      - '[CONSOLE] eco take %player_name% ${PRICE}'
+      - '[CONSOLE] give %player_name% ${MATERIAL} ${AMOUNT}'
+      - '[MESSAGE] &aВы успешно купили ${NAME} в количестве ${AMOUNT}'
+
+items:
+  itemID:
+    material: <material>
+    display_name: "Имя предмета"
+    amount: 1
+    lore: [ ]
+    item_flags: [ ]
+    potion_effects:
+      - "speed;20;0"
+    color: '#aabbcc'
+    enchantments:
+      - protection;1
+    unbreakable: true
+    model_data: 0
+    damage: 10
+    priority: 0
+    ticking: false
+    slot: 10
+    slots:
+      - '10'
+      - '11'
+      - '12-20'
+    args:
+      PARAM_1: 'value'
+      PARAM_2: 'value'
+      PARAM_3: 'value'
+    view_requirement:
+      requirements:
+        check:
+          type: math
+          expression: '100 + 100 == 10 * (5 * 4)'
+          deny_commands: [ ]
+          commands: [ ]
+        check-1:
+          type: string equals
+          input: 'str'
+          output: 'str'
+          commands:
+            - '[MESSAGE] str == str'
+            - '[BREAK]'
+            - '[CLOSE]'
+        check-2:
+          type: string equals ignorecase
+          input: 'str'
+          output: 'STR'
+        check-3:
+          type: string contains
+          input: 'str_str_str'
+          output: 'str'
+        check-4:
+          type: regex matches
+          regex: '^(str)\d+'
+          input: 'str88ing'
+        check-5:
+          type: has permission
+          permission: 'admin.use'
+      deny_commands: [ ]
+    on_left_click:
+      requirements:
+        check-1:
+          type: string equals
+          input: 'str'
+          output: 'str'
+      deny_commands: [ ]
+      commands: [ ]
+
+  example:
+    args:
+      MATERIAL: STONE
+      PRICE: 10
+      AMOUNT: 64
+      NAME: 'камень'
+    material: ${MATERIAL}
+    amount: ${AMOUNT}
+    display_name: '&7${NAME} x${AMOUNT}'
+    lore:
+      - '&r '
+      - '&r &7Нажмите лкм'
+      - '&r &7чтобы купить ${NAME} в количестве ${AMOUNT}'
+      - '&r '
+    on_left_click:
+      <<: *on_left_click_logic
+
+
+
+
+animation:
+  - tick: 0
+    opcodes:
+      - set: itemID 13
+      - set: itemID 10-20
+      - set: AIR 10-20
+      - remove: 10-20
+      - move: 13 14
+      - move: 10-15 20-25
+      - move: 13++
+      - move: 13++
+      - move: 13,17 15,20
+      - swap: 10 11
+      - swap: 10++
+      - swap: 10--
+      - swap: 10-15 20-25
+      - copy: 10 11
+      - copy: 10++
+      - copy: 10--
+      - copy: 10-15 20-25
+      - goto: 13
+      - sound: ENTITY_EXPERIENCE_ORB_PICKUP 1.0 1.0
+      - commands:
+          - '[MESSAGE] msg'
+      - title: title
+
+

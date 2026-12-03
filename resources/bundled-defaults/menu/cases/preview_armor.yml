@@ -1,0 +1,366 @@
+id: case:preview_armor
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main_armor'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%В этом Кейсе выпадает'
+    - '%bruhfunsettings_theme_text%броня с ТОП чарами'
+    - '%bruhfunsettings_theme_text%на любой вкус'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    - '%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_text_or_00ff00%1,390 ТК'
+    - '%bruhfunsettings_theme_primary_or_009900% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_text_or_009900%%playerpoints_points% ТК'
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:confirm_armor'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+            else: '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[CONSOLE] p take %player_name% 1390'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% armor 1'
+      - '[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[REFRESH]'
+  totem:
+    slot: 0
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Тотем бессмертия</gradient>'
+    lore: []
+    material: totem_of_undying
+  godsaura:
+    slot: 1
+    name: '%bruhfunsettings_theme_primary_or_ffff55%[★] %bruhfunsettings_theme_gradient_accent_ffff55_e55b94%Божья аура x4</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_dark_gray%● %bruhfunsettings_theme_text_or_gray%Каст: %bruhfunsettings_theme_highlight_or_5555ff%Божественная аура'
+    - '%bruhfunsettings_theme_text_or_dark_gray%● %bruhfunsettings_theme_text_or_gray%Радиус: %bruhfunsettings_theme_highlight_or_5555ff%2 блока'
+    amount: 4
+    material: phantom_membrane
+  diamond_kit:
+    slot: 3
+    name: '%bruhfunsettings_theme_gradient_primary_accent_00c0ff_51ff95%<< Алмазный сет >></gradient>'
+    lore: []
+    material: light_blue_shulker_box
+  netherite_kit:
+    slot: 4
+    name: '%bruhfunsettings_theme_gradient_primary_accent_161616_ef0000%<< Незерито</gradient>%bruhfunsettings_theme_primary_or_d90202%в%bruhfunsettings_theme_gradient_accent_c40404_161616%ый сет >></gradient>'
+    lore: []
+    material: black_shulker_box
+  ench_kit:
+    slot: 5
+    name: '%bruhfunsettings_theme_gradient_primary_accent_9000ff_ef003f%<< Зачарованный сет >></gradient>'
+    lore: []
+    material: purple_shulker_box
+  d_helm_mend:
+    slot: 6
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный шлем (Починка)</gradient>'
+    lore: []
+    enchantments:
+      mending: 1
+      protection: 3
+      unbreaking: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_helmet
+  d_chest_p3:
+    slot: 7
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный нагрудник (Прочность III)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      protection: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_chestplate
+  d_legs_p3:
+    slot: 8
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазные поножи (Прочность III)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      protection: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_leggings
+  d_boots_mend:
+    slot: 9
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазные ботинки (Починка)</gradient>'
+    lore: []
+    enchantments:
+      mending: 1
+      protection: 3
+      unbreaking: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_boots
+  d_helm_p4:
+    slot: 10
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный шлем (Защита IV)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      protection: 4
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_helmet
+  d_chest_p4:
+    slot: 11
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный нагрудник (Защита IV)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      protection: 4
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_chestplate
+  d_legs_p4:
+    slot: 12
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазные поножи (Защита IV)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      protection: 4
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_leggings
+  d_boots_p4:
+    slot: 13
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазные ботинки (Защита IV)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      protection: 4
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_boots
+  d_helm_p5:
+    slot: 14
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный шлем (Защита V)</gradient>'
+    lore: []
+    enchantments:
+      protection: 5
+      aqua_affinity: 1
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_helmet
+  d_chest_p5:
+    slot: 15
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный нагрудник (Защита V)</gradient>'
+    lore: []
+    enchantments:
+      protection: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_chestplate
+  d_legs_p5:
+    slot: 16
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазные поножи (Защита V)</gradient>'
+    lore: []
+    enchantments:
+      protection: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_leggings
+  d_boots_p5:
+    slot: 17
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазные ботинки (Защита V)</gradient>'
+    lore: []
+    enchantments:
+      depth_strider: 3
+      protection: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_boots
+  n_helm_p3:
+    slot: 18
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый шлем (Защита III)</gradient>'
+    lore: []
+    enchantments:
+      protection: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_helmet
+  n_chest_p3:
+    slot: 19
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый нагрудник (Защита III)</gradient>'
+    lore: []
+    enchantments:
+      protection: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_chestplate
+  n_legs_p3:
+    slot: 20
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовые поножи (Защита III)</gradient>'
+    lore: []
+    enchantments:
+      protection: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_leggings
+  n_boots_p3:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовые ботинки (Защита III)</gradient>'
+    lore: []
+    enchantments:
+      protection: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_boots
+  n_helm_p4:
+    slot: 22
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый шлем (Защита IV)</gradient>'
+    lore: []
+    enchantments:
+      protection: 4
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_helmet
+  n_chest_p4:
+    slot: 23
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый нагрудник (Защита IV)</gradient>'
+    lore: []
+    enchantments:
+      protection: 4
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_chestplate
+  n_legs_p4:
+    slot: 24
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовые поножи (Защита IV)</gradient>'
+    lore: []
+    enchantments:
+      protection: 4
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_leggings
+  n_boots_p4:
+    slot: 25
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовые ботинки (Защита IV)</gradient>'
+    lore: []
+    enchantments:
+      protection: 4
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_boots
+  n_helm_5x:
+    slot: 26
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый шлем (Защита III)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      blast_protection: 5
+      protection: 3
+      fire_protection: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_helmet
+  n_chest_5x:
+    slot: 27
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый нагрудник (Защита III)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      blast_protection: 5
+      protection: 3
+      fire_protection: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_chestplate
+  n_legs_5x:
+    slot: 28
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовые поножи (Защита III)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      blast_protection: 5
+      protection: 3
+      fire_protection: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_leggings
+  n_boots_5x:
+    slot: 29
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовые ботинки (Защита III)</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      blast_protection: 5
+      protection: 3
+      fire_protection: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_boots
+  turtle:
+    slot: 2
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зачарованный Черепаший шлем (Защита III)</gradient>'
+    lore: []
+    enchantments:
+      protection: 3
+      aqua_affinity: 1
+      unbreaking: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: turtle_helmet

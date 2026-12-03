@@ -1,0 +1,128 @@
+id: main:doncmd_more
+provider: default
+type: chest
+size: 45
+title: <b>%bruhfunsettings_theme_primary%● ${C_O}Еще команды
+args:
+  C_O: '%bruhfunsettings_theme_accent%'
+  C_W: '%bruhfunsettings_theme_text%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] C_O <#D74444>'
+          - '[SET_PARAM] C_W <#C3C3A9>'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] OP black'
+          - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  b:
+    name: ${RPN}
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    lore: []
+    material: '%bruhfunsettings_theme_inner_material%'
+  afk:
+    name: '%bruhfunsettings_theme_primary%[●]${C_O} Режим афк %bruhfunsettings_theme_accent_or_8c8c8c%(/afk)'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы Перейти в режим
+      - ''
+      - ${C_O}⚠${C_W} Доступно от:%bruhfunsettings_theme_primary% Титан
+    material: poisonous_potato
+    on_click:
+      commands:
+        - '[PLAYER] afk'
+        - '[CLOSE]'
+  suicide:
+    name: '%bruhfunsettings_theme_primary%[●]${C_O} Самоубийство %bruhfunsettings_theme_accent_or_8c8c8c%(/suicide)'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы выполнить
+      - ''
+      - ${C_O}⚠${C_W} Доступно от:%bruhfunsettings_theme_primary% Страж
+    material: totem_of_undying
+    on_click:
+      commands:
+        - '[PLAYER] suicide'
+        - '[CLOSE]'
+  extinguish:
+    name: '%bruhfunsettings_theme_primary%[●]${C_O} Потушить себя %bruhfunsettings_theme_accent_or_8c8c8c%(/eext)'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы Потушить
+      - ''
+      - ${C_O}⚠${C_W} Доступно от:%bruhfunsettings_theme_primary% Глава
+    material: blaze_powder
+    on_click:
+      commands:
+        - '[PLAYER] eext'
+        - '[CLOSE]'
+  back_death:
+    name: '%bruhfunsettings_theme_primary%[●]${C_O} К месту смерти %bruhfunsettings_theme_accent_or_8c8c8c%(/back)'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы Вернуться
+      - ''
+      - ${C_O}⚠${C_W} Доступно от:%bruhfunsettings_theme_primary% Сквид
+    material: ender_eye
+    on_click:
+      commands:
+        - '[PLAYER] back'
+        - '[CLOSE]'
+  top:
+    name: '%bruhfunsettings_theme_primary%[●]${C_O} Телепортация вверх %bruhfunsettings_theme_accent_or_8c8c8c%(/top)'
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы Телепортации
+      - ''
+      - ${C_O}⚠${C_W} Доступно от:%bruhfunsettings_theme_primary% Герой
+    material: chorus_fruit
+    on_click:
+      commands:
+        - '[PLAYER] top'
+        - '[CLOSE]'
+  back:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:doncmd'
+    color: "#FF0000"
+animation:
+  - tick: 0
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: b 0,1,7,8,9,17,18,26,27,35,36,37,43,44
+      - set: c 2,3,4,5,6,10,11,15,16,19,25,28,29,33,34,38,39,40,41,42
+      - set: afk 22
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: suicide 23
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: extinguish 21
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: back_death 24
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: top 20
+  - tick: 5
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: back 4

@@ -1,0 +1,143 @@
+id: kitdetail:strazh_pvp
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1S2z<font:minecraft:default>󏾇<font:minecraft:title>Набор ПВП</font></font></font>
+items:
+  i0:
+    slot: 4
+    material: diamond_sword
+    name: <#00FF80>И<#00FF6F>з<#00FF5D>у<#00FF4C>м<#00FF3A>р<#00FF29>у<#00FF18>д<#0CFF0E>н<#25FF0C>ы<#3EFF09>й<#56FF07> <#6FFF05>м<#87FF02>е<#A0FF00>ч
+    lore: []
+    enchantments:
+      sharpness: 3
+    damage: 0
+  i1:
+    slot: 0
+    material: iron_helmet
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Железный шлем</gradient>"
+    lore: []
+    enchantments:
+      protection: 2
+    damage: 0
+  i2:
+    slot: 1
+    material: iron_chestplate
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Железный нагрудник</gradient>"
+    lore: []
+    enchantments:
+      protection: 2
+    damage: 0
+  i3:
+    slot: 2
+    material: iron_leggings
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Железные поножи</gradient>"
+    lore: []
+    enchantments:
+      protection: 2
+    damage: 0
+  i4:
+    slot: 3
+    material: iron_boots
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Железные ботинки</gradient>"
+    lore: []
+    enchantments:
+      protection: 2
+    damage: 0
+  i5:
+    slot: 6
+    material: golden_apple
+    amount: 3
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотое яблоко</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x3"
+    lore: []
+  i6:
+    slot: 7
+    material: bow
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Лук</gradient>"
+    lore: []
+    enchantments:
+      power: 3
+    damage: 0
+  i7:
+    slot: 8
+    material: arrow
+    amount: 32
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Стрела</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x32"
+    lore: []
+  i8:
+    slot: 9
+    material: cooked_mutton
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Жареная баранина</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+  i9:
+    slot: 10
+    material: ender_pearl
+    amount: 3
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Эндер-жемчуг</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x3"
+    lore: []
+  i10:
+    slot: 11
+    material: chorus_fruit
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Плод хоруса</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+  i11:
+    slot: 46,47,48
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00FF00%[Получить набор]"
+    lore:
+      - "%bruhfungreatkits_status_strazh_pvp%"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[PLAYER] kit strazh_pvp"
+        - "[CONSOLE] lp user %player_name% permission settemp kit.strazh_pvp.cd true 1d"
+        - "[CLOSE]"
+  i12:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:strazh"
+  i13:
+    slot: 53
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Следующий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:strazh_event"
+  i14:
+    slot: 5
+    material: diamond_pickaxe
+    name: <#00FF80>И<#00FF71>з<#00FF62>у<#00FF53>м<#00FF44>р<#00FF35>у<#00FF26>д<#00FF17>н<#0BFF0E>а<#20FF0C>я<#35FF0A> <#4BFF08>к<#60FF06>и<#75FF04>р<#8BFF02>к<#A0FF00>а
+    lore: []
+    enchantments:
+      efficiency: 3
+    damage: 0
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

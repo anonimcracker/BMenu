@@ -1,0 +1,80 @@
+id: kitdetail:elite_resources
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1S2z<font:minecraft:default>󏽸<font:minecraft:title>Набор Ресурсов</font></font></font>
+items:
+  i0:
+    slot: 0,1,2,3,4
+    material: obsidian
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Обсидиан</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i1:
+    slot: 5,6
+    material: water_bucket
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Ведро воды</gradient>"
+    lore: []
+  i2:
+    slot: 7
+    material: soul_sand
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Песок душ</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i3:
+    slot: 8
+    material: spruce_log
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Еловое бревно</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i4:
+    slot: 45
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Предыдущий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:elite_raid"
+  i5:
+    slot: 46,47,48
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00FF00%[Получить набор]"
+    lore:
+      - "%bruhfungreatkits_status_elite_resources%"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[PLAYER] kit elite_resources"
+        - "[CONSOLE] lp user %player_name% permission settemp kit.elite_resources.cd true 1d"
+        - "[CLOSE]"
+  i6:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:elite"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

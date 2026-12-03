@@ -1,0 +1,61 @@
+id: crafts:Kraft-Zagadochnyy-mayak
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:craft>%bruhfunsettings_theme_title%0A<white>1D2z2E</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  a:
+    slot: 11,12,13,20,22
+    name: '%bruhfunsettings_theme_primary%[⚒]%bruhfunsettings_theme_accent% Звезда Незера'
+    lore: ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы открыть рецепт'
+    material: nether_star
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] crafts:Kraft-Zvezda-Nezera'
+  b:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмаз</gradient>'
+    lore: []
+    material: diamond
+  c:
+    slot: 29,30,31
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Обсидиан</gradient>'
+    lore: []
+    material: obsidian
+  d:
+    slot: 36
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[BACK_OR_OPEN] crafts:Osobye'
+  ft-ftid-myst-beacon:
+    slot: 25
+    name: '%bruhfunsettings_theme_primary_or_ff8800%[★] %bruhfunsettings_theme_gradient_accent_ff8800_f6ad15_efcc27_e79120%Загадочный маяк</gradient>'
+    lore:
+    - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы скрафтить'
+    - ''
+    - '%bruhfunsettings_theme_accent%❖%bruhfunsettings_theme_text% Требуется:'
+    - ' %bruhfuncraftutil_mark_Kraft-Zagadochnyy-mayak_1%%bruhfunsettings_theme_text% Обсидиан%bruhfunsettings_theme_highlight_or_ffff00% x3'
+    - ' %bruhfuncraftutil_mark_Kraft-Zagadochnyy-mayak_2%%bruhfunsettings_theme_text% Звезда Незера%bruhfunsettings_theme_highlight_or_ffff00% x5'
+    - ' %bruhfuncraftutil_mark_Kraft-Zagadochnyy-mayak_3%%bruhfunsettings_theme_text% Алмаз%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    tick_speed: 20
+    on_tick: '[update]'
+    material: beacon
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] bruhfuncraftutil Kraft-Zagadochnyy-mayak'

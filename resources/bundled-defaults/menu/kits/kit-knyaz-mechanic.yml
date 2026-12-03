@@ -1,0 +1,150 @@
+id: kitdetail:knyaz_mechanic
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1S2z<font:minecraft:default>󏽷<font:minecraft:title>Набор Механика</font></font></font>
+items:
+  i0:
+    slot: 0
+    material: redstone_block
+    amount: 24
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоуновый блок</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x24"
+    lore: []
+  i1:
+    slot: 1
+    material: slime_block
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Блок слизи</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+  i2:
+    slot: 2,3
+    material: rail
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Рельсы</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i3:
+    slot: 4
+    material: powered_rail
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Энергорельсы</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i4:
+    slot: 5,6,7
+    material: redstone
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоуновая пыль</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i5:
+    slot: 8
+    material: redstone_torch
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоуновый факел</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i6:
+    slot: 9
+    material: repeater
+    amount: 32
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоуновый повторитель</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x32"
+    lore: []
+  i7:
+    slot: 10
+    material: comparator
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоуновый компаратор</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+  i8:
+    slot: 11,12,13
+    material: stone
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Камень</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i9:
+    slot: 14
+    material: hopper
+    amount: 32
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Воронка</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x32"
+    lore: []
+  i10:
+    slot: 15
+    material: piston
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Поршень</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i11:
+    slot: 16
+    material: target
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Мишень</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+  i12:
+    slot: 17
+    material: dispenser
+    amount: 32
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Раздатчик</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x32"
+    lore: []
+  i13:
+    slot: 45
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Предыдущий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:knyaz_resources"
+  i14:
+    slot: 46,47,48
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00FF00%[Получить набор]"
+    lore:
+      - "%bruhfungreatkits_status_knyaz_mechanic%"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[PLAYER] kit knyaz_mechanic"
+        - "[CONSOLE] lp user %player_name% permission settemp kit.knyaz_mechanic.cd true 1d"
+        - "[CLOSE]"
+  i15:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:knyaz"
+  i16:
+    slot: 53
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Следующий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:knyaz_bonus"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

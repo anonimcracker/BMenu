@@ -1,0 +1,240 @@
+id: main:flyspeed
+provider: default
+type: chest
+size: 45
+title: '<font:minecraft:donmenu>%bruhfunsettings_theme_title%0B<white>1c1g2z2h</white></font>'
+args:
+  M_ACC: '%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text%У Вас нет доступа!'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  s1:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%Обычная'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 1'
+  s2:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%2'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 2'
+  s3:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%3'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 3'
+  s4:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%4'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 4'
+  s5:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%5'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 5'
+  s6:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%6'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 6'
+  s7:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%7'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 7'
+  s8:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%8'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 8'
+  s9:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%9'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 9'
+  s10:
+    material: feather
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚡]%bruhfunsettings_theme_text_or_ffffe6% Скорость: %bruhfunsettings_theme_accent_or_ff6600%10'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы включить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      requirements:
+        perm:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+          - '[MESSAGE] ${M_ACC}'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[PLAYER] speed 10'
+  back:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться...'
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      commands:
+      - '[SOUND] ENTITY_ARROW_SHOOT'
+      - '[OPEN] main:doncmd'
+animation:
+  - tick: 1
+    opcodes:
+      - set: back 32
+      - set: s1 11
+      - set: s2 12
+      - set: s3 13
+      - set: s4 14
+      - set: s5 15
+      - set: s6 20
+      - set: s7 21
+      - set: s8 22
+      - set: s9 23
+      - set: s10 24
+      - set: back 30
+      - set: back 31
+  - tick: 34
+    opcodes:
+      - sound: minecraft:block.smithing_table.use 1.0 1.0

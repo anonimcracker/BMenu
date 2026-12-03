@@ -1,0 +1,194 @@
+id: main:palach_skeleton
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:npc>%bruhfunsettings_theme_title%0N<white>1C1P1D2z2F</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+  M_HEAD: "%bruhfunsettings_theme_primary%[✘] Ошибка! ${C_W}У вас нет %bruhfunsettings_theme_highlight_or_ffff00%необходимой ${C_W}головы!"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 8
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✘]%bruhfunsettings_theme_accent_or_ff6600% Закрыть"
+    lore: []
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:palach"
+  b:
+    slot: 13
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[❖]%bruhfunsettings_theme_accent_or_ff6600% Череп Скелета"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%ℹ%bruhfunsettings_theme_text_or_ffffe6% Выберите%bruhfunsettings_theme_highlight_or_ffff00% валюту%bruhfunsettings_theme_text_or_ffffe6%,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%чтобы продать голову"
+    material: skeleton_skull
+  c:
+    slot: 29
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Монеты: %bruhfunsettings_theme_highlight_or_ffff00%$25000"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы продать"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Продать%bruhfunsettings_theme_highlight_or_ffff00% 1 шт."
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Продать%bruhfunsettings_theme_highlight_or_ffff00% всё"
+    material: paper
+    model_data:
+      floats: 73.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_left_click:
+      requirements:
+        head:
+          type: math
+          expression: "%checkitem_amount_mat:SKELETON_SKULL% >= 1"
+          deny_commands:
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%[✘]%bruhfunsettings_theme_text% У Вас нет%bruhfunsettings_theme_highlight% необходимой%bruhfunsettings_theme_text% головы,"
+              else: "[MESSAGE] ${M_HEAD}"
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% но в инвентаре есть голова%bruhfunsettings_theme_highlight% игрока%bruhfunsettings_theme_text%."
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% Похоже, Вас заскамили — это подделка."
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔️] Успешная продажа!"
+        - "[CONSOLE] eco give %player_name% 25000"
+        - "[CONSOLE] clear %player_name% skeleton_skull 1"
+    on_shift_left_click:
+      requirements:
+        head:
+          type: math
+          expression: "%checkitem_amount_mat:SKELETON_SKULL% >= 1"
+          deny_commands:
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%[✘]%bruhfunsettings_theme_text% У Вас нет%bruhfunsettings_theme_highlight% необходимой%bruhfunsettings_theme_text% головы,"
+              else: "[MESSAGE] ${M_HEAD}"
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% но в инвентаре есть голова%bruhfunsettings_theme_highlight% игрока%bruhfunsettings_theme_text%."
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% Похоже, Вас заскамили — это подделка."
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔️] Успешная продажа!"
+        - "[CONSOLE] eco give %player_name% %math_{checkitem_amount_mat:SKELETON_SKULL}*25000%"
+        - "[CONSOLE] clear %player_name% skeleton_skull %checkitem_amount_mat:SKELETON_SKULL%"
+  d:
+    slot: 31
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Алмазы: %bruhfunsettings_theme_highlight_or_ffff00%7 шт."
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы продать"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Продать%bruhfunsettings_theme_highlight_or_ffff00% 1 шт."
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Продать%bruhfunsettings_theme_highlight_or_ffff00% всё"
+    material: diamond
+    on_left_click:
+      requirements:
+        head:
+          type: math
+          expression: "%checkitem_amount_mat:SKELETON_SKULL% >= 1"
+          deny_commands:
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%[✘]%bruhfunsettings_theme_text% У Вас нет%bruhfunsettings_theme_highlight% необходимой%bruhfunsettings_theme_text% головы,"
+              else: "[MESSAGE] ${M_HEAD}"
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% но в инвентаре есть голова%bruhfunsettings_theme_highlight% игрока%bruhfunsettings_theme_text%."
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% Похоже, Вас заскамили — это подделка."
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔️] Успешная продажа!"
+        - "[CONSOLE] give %player_name% diamond 7"
+        - "[CONSOLE] clear %player_name% skeleton_skull 1"
+    on_shift_left_click:
+      requirements:
+        head:
+          type: math
+          expression: "%checkitem_amount_mat:SKELETON_SKULL% >= 1"
+          deny_commands:
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%[✘]%bruhfunsettings_theme_text% У Вас нет%bruhfunsettings_theme_highlight% необходимой%bruhfunsettings_theme_text% головы,"
+              else: "[MESSAGE] ${M_HEAD}"
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% но в инвентаре есть голова%bruhfunsettings_theme_highlight% игрока%bruhfunsettings_theme_text%."
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% Похоже, Вас заскамили — это подделка."
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔️] Успешная продажа!"
+        - "[CONSOLE] give %player_name% diamond %math_{checkitem_amount_mat:SKELETON_SKULL}*7%"
+        - "[CONSOLE] clear %player_name% skeleton_skull %checkitem_amount_mat:SKELETON_SKULL%"
+  e:
+    slot: 33
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Серебро: %bruhfunsettings_theme_highlight_or_ffff00%4 шт."
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы продать"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Продать%bruhfunsettings_theme_highlight_or_ffff00% 1 шт."
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Продать%bruhfunsettings_theme_highlight_or_ffff00% всё"
+    material: iron_nugget
+    on_left_click:
+      requirements:
+        head:
+          type: math
+          expression: "%checkitem_amount_mat:SKELETON_SKULL% >= 1"
+          deny_commands:
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%[✘]%bruhfunsettings_theme_text% У Вас нет%bruhfunsettings_theme_highlight% необходимой%bruhfunsettings_theme_text% головы,"
+              else: "[MESSAGE] ${M_HEAD}"
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% но в инвентаре есть голова%bruhfunsettings_theme_highlight% игрока%bruhfunsettings_theme_text%."
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% Похоже, Вас заскамили — это подделка."
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔️] Успешная продажа!"
+        - "[CONSOLE] stash givesilver %player_name% 4"
+        - "[CONSOLE] clear %player_name% skeleton_skull 1"
+    on_shift_left_click:
+      requirements:
+        head:
+          type: math
+          expression: "%checkitem_amount_mat:SKELETON_SKULL% >= 1"
+          deny_commands:
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%[✘]%bruhfunsettings_theme_text% У Вас нет%bruhfunsettings_theme_highlight% необходимой%bruhfunsettings_theme_text% головы,"
+              else: "[MESSAGE] ${M_HEAD}"
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% но в инвентаре есть голова%bruhfunsettings_theme_highlight% игрока%bruhfunsettings_theme_text%."
+            - if: "%checkitem_amount_mat:PLAYER_HEAD% >= 1"
+              do: "[MESSAGE] %bruhfunsettings_theme_action_danger%%bruhfunsettings_theme_text% Похоже, Вас заскамили — это подделка."
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔️] Успешная продажа!"
+        - "[CONSOLE] stash givesilver %player_name% %math_{checkitem_amount_mat:SKELETON_SKULL}*4%"
+        - "[CONSOLE] clear %player_name% skeleton_skull %checkitem_amount_mat:SKELETON_SKULL%"

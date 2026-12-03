@@ -1,0 +1,56 @@
+id: crafts:Kraft-Progruzchik-chankov-1x1
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:craft>%bruhfunsettings_theme_title%0A<white>1D2z2E</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  a:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Обсидиан</gradient>'
+    lore: []
+    material: obsidian
+  b:
+    slot: 36
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[BACK_OR_OPEN] crafts:Osobye'
+  ft-ftid-loading-membrane:
+    slot: 11,12,13,20,22,29,30,31
+    name: '%bruhfunsettings_theme_primary_or_b300e5%[★] %bruhfunsettings_theme_gradient_accent_b300e5_be1deb_ca3af2_d557f8%Прогрузочная мембрана</gradient>'
+    lore: ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы открыть рецепт'
+    material: popped_chorus_fruit
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] crafts:Kraft-Progruzochnaya-membrana'
+  ft-ftid-block-chunker-1x1:
+    slot: 25
+    max_stack_size: 1
+    name: '%bruhfunsettings_theme_primary_or_ffce00%[★] %bruhfunsettings_theme_gradient_accent_ffce00_fdb101_fa7002_99ff33%Прогрузчик чанков [1x1]</gradient>'
+    lore:
+    - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы скрафтить'
+    - ''
+    - '%bruhfunsettings_theme_accent%❖%bruhfunsettings_theme_text% Требуется:'
+    - ' %bruhfuncraftutil_mark_Kraft-Progruzchik-chankov-1x1_1%%bruhfunsettings_theme_text% Прогрузочная мембрана%bruhfunsettings_theme_highlight_or_ffff00% x8'
+    - ' %bruhfuncraftutil_mark_Kraft-Progruzchik-chankov-1x1_2%%bruhfunsettings_theme_text% Обсидиан%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    tick_speed: 20
+    on_tick: '[update]'
+    material: structure_block
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] bruhfuncraftutil Kraft-Progruzchik-chankov-1x1'

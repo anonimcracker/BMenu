@@ -1,0 +1,226 @@
+id: auc_rent:select_currency
+provider: default
+type: chest
+size: 45
+title: "%bruhfunsettings_theme_primary_or_ff0000%☃ <b>%bruhfunsettings_theme_accent_or_ff6600%Выберите валюту:"
+args:
+  eco_price: 1
+  eco_price_commas: 1
+  pp_price: 1
+  eco_limit: 6
+  pp_limit: 12
+  perm: auc.boost.rent{slot_count}
+  pp_price_commas: '{pp_price}'
+  squid_only: false
+  slot_word: 'слот'
+
+defaults:
+  confirm_open: &eco_confirm_open
+    menu: auc_rent:confirm
+    slot_count: '{slot_count}'
+    slot_word: '{slot_word}'
+    perm: '{perm}'
+    balance_perm: 'vault_eco_balance'
+    take_balance_command: 'eco take %player_name% {eco_price}'
+    price: '{eco_price}'
+    is_pp: false
+  confirm_open_pp: &pp_confirm_open
+    menu: auc_rent:confirm
+    slot_count: '{slot_count}'
+    slot_word: '{slot_word}'
+    perm: '{perm}'
+    balance_perm: 'playerpoints_points'
+    take_balance_command: 'p take %player_name% {pp_price}'
+    price: '{pp_price}'
+    is_pp: true
+items:
+  d:
+    tick_speed: 20
+    on_tick: '[update]'
+    args:
+      expiry: '%bruhfunauction_ms_format_%bruhfunauction_lp_ttl_{perm}%%'
+      expiri_ceil_hours: '{math:ceil(%bruhfunauction_lp_ttl_{perm}% / 3600000)}'
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[☃]%bruhfunsettings_theme_text_or_ffffe6% Аренда:%bruhfunsettings_theme_highlight_or_ffff00% {slot_count} {slot_word}%bruhfunsettings_theme_muted_or_8c8c8c%/%bruhfunsettings_theme_accent_or_ff6600%1 час"
+    material: golden_carrot
+    base_lore: &base_lore
+      - "%bruhfunsettings_theme_primary_or_ff0000%<st>                         "
+      - "%bruhfunsettings_theme_highlight_or_ffff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_highlight_or_ffff00%$%bruhfunsettings_theme_highlight_or_ffff00%{eco_price_commas}"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_ff6600%$%vault_eco_balance_commas%"
+      - "%bruhfunsettings_theme_primary_or_ff0000%<st>                         "
+    oneOf:
+      - on_view:
+          - '{squid_only}'
+          - '!has auc.boost.squid'
+        lore:
+          - *base_lore
+          - ""
+          - " %bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_highlight_or_ffff00% Сквид"
+        on_click:
+          - '%bruhfunsettings_theme_danger_or_ff0066%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% У Вас нет необходимой%bruhfunsettings_theme_highlight_or_ffff00% Привилегии%bruhfunsettings_theme_text_or_ffffe6%! Не беда, ее можно купить на%bruhfunsettings_theme_highlight_or_ffff00% %triton_site.domain%'
+          - sound: entity.creeper.hurt 1 1
+          - sound: block.glass.place 1 1
+      - on_view: '{expiri_ceil_hours} >= {eco_limit}'
+        enchanted: true
+        lore:
+          - *base_lore
+          - ""
+          - "%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Аренда уже%bruhfunsettings_theme_success_or_00ff00% Активна%bruhfunsettings_theme_text_or_ffffe6%!"
+          - "%bruhfunsettings_theme_accent_or_ff6600%⌛%bruhfunsettings_theme_text_or_ffffe6% Истечет через:%bruhfunsettings_theme_highlight_or_ffff00% {expiry}"
+        on_click:
+          - '%bruhfunsettings_theme_highlight_or_ffff00%[⚠] Упс!%bruhfunsettings_theme_text_or_ffffe6% Достигнут лимит аренды:%bruhfunsettings_theme_highlight_or_ffff00% {eco_limit}%bruhfunsettings_theme_muted_or_8c8c8c%/%bruhfunsettings_theme_accent_or_ff6600%{eco_limit} час.'
+          - sound: block.glass.place 1 1
+      - on_view: '{expiri_ceil_hours} > 0'
+        enchanted: true
+        lore:
+          - *base_lore
+          - ""
+          - "%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Аренда уже%bruhfunsettings_theme_success_or_00ff00% Активна%bruhfunsettings_theme_text_or_ffffe6%!"
+          - "%bruhfunsettings_theme_accent_or_ff6600%⌛%bruhfunsettings_theme_text_or_ffffe6% Истечет через:%bruhfunsettings_theme_highlight_or_ffff00% {expiry}"
+          - ""
+          - "%bruhfunsettings_theme_accent_or_ff6600%$%bruhfunsettings_theme_text_or_ffffe6% После покупки аренда"
+          - "%bruhfunsettings_theme_accent_or_ff6600%||%bruhfunsettings_theme_text_or_ffffe6% продлится на%bruhfunsettings_theme_highlight_or_ffff00% 1 час"
+          - "%bruhfunsettings_theme_accent_or_ff6600%||%bruhfunsettings_theme_text_or_ffffe6% Лимит:%bruhfunsettings_theme_highlight_or_ffff00% {expiri_ceil_hours}%bruhfunsettings_theme_muted_or_8c8c8c%/%bruhfunsettings_theme_accent_or_ff6600%{eco_limit} час."
+          - ""
+          - "%bruhfunsettings_theme_accent_or_ff6600% ➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы арендовать"
+        on_click:
+          - open:
+              <<+: *eco_confirm_open
+              lore:
+                - *base_lore
+                - ""
+                - "%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Аренда уже%bruhfunsettings_theme_success_or_00ff00% Активна%bruhfunsettings_theme_text_or_ffffe6%!"
+                - "%bruhfunsettings_theme_accent_or_ff6600%⌛%bruhfunsettings_theme_text_or_ffffe6% Истечет через:%bruhfunsettings_theme_highlight_or_ffff00% {expiry}"
+                - ""
+                - "%bruhfunsettings_theme_accent_or_ff6600%$%bruhfunsettings_theme_text_or_ffffe6% После покупки аренда"
+                - "%bruhfunsettings_theme_accent_or_ff6600%||%bruhfunsettings_theme_text_or_ffffe6% продлится на%bruhfunsettings_theme_highlight_or_ffff00% 1 час"
+                - "%bruhfunsettings_theme_accent_or_ff6600%||%bruhfunsettings_theme_text_or_ffffe6% Лимит:%bruhfunsettings_theme_highlight_or_ffff00% {expiri_ceil_hours}%bruhfunsettings_theme_muted_or_8c8c8c%/%bruhfunsettings_theme_accent_or_ff6600%{eco_limit} час."
+      - lore:
+          - *base_lore
+          - ""
+          - "%bruhfunsettings_theme_accent_or_ff6600% ➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы арендовать"
+        on_click:
+          open:
+            <<+: *eco_confirm_open
+            lore: *base_lore
+
+  e:
+    tick_speed: 20
+    on_tick: '[update]'
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[☃]%bruhfunsettings_theme_text_or_ffffe6% Аренда:%bruhfunsettings_theme_highlight_or_ffff00% {slot_count} {slot_word}%bruhfunsettings_theme_muted_or_8c8c8c%/%bruhfunsettings_theme_accent_or_ff6600%1 час"
+    material: golden_carrot
+    args:
+      expiry: '%bruhfunauction_ms_format_%bruhfunauction_lp_ttl_{perm}%%'
+      expiri_ceil_hours: '{math:ceil(%bruhfunauction_lp_ttl_{perm}% / 3600000)}'
+    base_lore: &base_lore
+      - "%bruhfunsettings_theme_primary_or_ff0000%<st>                         "
+      - "%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_primary_or_00ff00%{pp_price_commas} ТК"
+      - "%bruhfunsettings_theme_accent_or_009900% ⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК"
+      - "%bruhfunsettings_theme_primary_or_ff0000%<st>                         "
+    oneOf:
+      - on_view:
+          - '{squid_only}'
+          - '!has auc.boost.squid'
+        lore:
+          - *base_lore
+          - ""
+          - " %bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_highlight_or_ffff00% Сквид"
+        on_click:
+          - '%bruhfunsettings_theme_danger_or_ff0066%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% У Вас нет необходимой%bruhfunsettings_theme_highlight_or_ffff00% Привилегии%bruhfunsettings_theme_text_or_ffffe6%! Не беда, ее можно купить на%bruhfunsettings_theme_highlight_or_ffff00% %triton_site.domain%'
+          - sound: entity.creeper.hurt 1 1
+          - sound: block.glass.place 1 1
+      - on_view: '{expiri_ceil_hours} >= {pp_limit}'
+        enchanted: true
+        lore:
+          - *base_lore
+          - ""
+          - "%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Аренда уже%bruhfunsettings_theme_success_or_00ff00% Активна%bruhfunsettings_theme_text_or_ffffe6%!"
+          - "%bruhfunsettings_theme_accent_or_ff6600%⌛%bruhfunsettings_theme_text_or_ffffe6% Истечет через:%bruhfunsettings_theme_highlight_or_ffff00% {expiry}"
+        on_click:
+          - '%bruhfunsettings_theme_highlight_or_ffff00%[⚠] Упс!%bruhfunsettings_theme_text_or_ffffe6% Достигнут лимит аренды:%bruhfunsettings_theme_highlight_or_ffff00% {pp_limit}%bruhfunsettings_theme_muted_or_8c8c8c%/%bruhfunsettings_theme_accent_or_ff6600%{pp_limit} час.'
+          - sound: block.glass.place 1 1
+      - on_view: '{expiri_ceil_hours} > 0'
+        enchanted: true
+        lore:
+          - *base_lore
+          - ""
+          - "%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Аренда уже%bruhfunsettings_theme_success_or_00ff00% Активна%bruhfunsettings_theme_text_or_ffffe6%!"
+          - "%bruhfunsettings_theme_accent_or_ff6600%⌛%bruhfunsettings_theme_text_or_ffffe6% Истечет через:%bruhfunsettings_theme_highlight_or_ffff00% {expiry}"
+          - ""
+          - "%bruhfunsettings_theme_accent_or_ff6600%$%bruhfunsettings_theme_text_or_ffffe6% После покупки аренда"
+          - "%bruhfunsettings_theme_accent_or_ff6600%||%bruhfunsettings_theme_text_or_ffffe6% продлится на%bruhfunsettings_theme_highlight_or_ffff00% 1 час"
+          - "%bruhfunsettings_theme_accent_or_ff6600%||%bruhfunsettings_theme_text_or_ffffe6% Лимит:%bruhfunsettings_theme_highlight_or_ffff00% {expiri_ceil_hours}%bruhfunsettings_theme_muted_or_8c8c8c%/%bruhfunsettings_theme_accent_or_ff6600%{pp_limit} час."
+          - ""
+          - "%bruhfunsettings_theme_accent_or_ff6600% ➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы арендовать"
+        on_click:
+          - open:
+              <<+: *pp_confirm_open
+              lore:
+                - *base_lore
+                - ""
+                - "%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Аренда уже%bruhfunsettings_theme_success_or_00ff00% Активна%bruhfunsettings_theme_text_or_ffffe6%!"
+                - "%bruhfunsettings_theme_accent_or_ff6600%⌛%bruhfunsettings_theme_text_or_ffffe6% Истечет через:%bruhfunsettings_theme_highlight_or_ffff00% {expiry}"
+                - ""
+                - "%bruhfunsettings_theme_accent_or_ff6600%$%bruhfunsettings_theme_text_or_ffffe6% После покупки аренда"
+                - "%bruhfunsettings_theme_accent_or_ff6600%||%bruhfunsettings_theme_text_or_ffffe6% продлится на%bruhfunsettings_theme_highlight_or_ffff00% 1 час"
+                - "%bruhfunsettings_theme_accent_or_ff6600%||%bruhfunsettings_theme_text_or_ffffe6% Лимит:%bruhfunsettings_theme_highlight_or_ffff00% {expiri_ceil_hours}%bruhfunsettings_theme_muted_or_8c8c8c%/%bruhfunsettings_theme_accent_or_ff6600%{pp_limit} час."
+      - lore:
+          - *base_lore
+          - ""
+          - "%bruhfunsettings_theme_accent_or_ff6600% ➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы арендовать"
+        on_click:
+          open:
+            <<+: *pp_confirm_open
+            lore: *base_lore
+  f:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    all_flags: true
+    material: spectral_arrow
+    on_click:
+      - back: ''
+  b:
+    name: '%bruhfunsettings_theme_outer_name%'
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: '%bruhfunsettings_theme_inner_name%'
+    material: '%bruhfunsettings_theme_inner_material%'
+animation:
+  - tick: 0
+    opcodes:
+      - set: b 0,1,7,8,9,17,18,26,27,35,36,37,43,44
+      - set: c 38,39,40,41,42
+      - sound: block.glass.place 1 1
+  - tick: 1
+    opcodes:
+      - set: c 28,29,30,31,32,33,34
+      - sound: block.glass.place 1 1
+  - tick: 2
+    opcodes:
+      - set: c 19,20,21,22,23,24,25
+      - sound: block.glass.place 1 1
+  - tick: 3
+    opcodes:
+      - set: c 10,11,12,13,14,15,16
+      - sound: block.glass.place 1 1
+  - tick: 4
+    opcodes:
+      - set: c 2,3,4,5,6
+      - sound: block.glass.place 1 1
+  - tick: 5
+    opcodes:
+      - sound: block.glass.place 1 1
+  - tick: 6
+    opcodes:
+      - remove: 30,31,32
+  - tick: 7
+    opcodes:
+      - remove: 20,22,24
+      - set: d 21
+      - set: e 23
+      - sound: block.glass.place 1 1
+  - tick: 8
+    opcodes:
+      - remove: 12,13,14
+      - sound: block.glass.place 1 1
+  - tick: 9
+    opcodes:
+      - set: f 4

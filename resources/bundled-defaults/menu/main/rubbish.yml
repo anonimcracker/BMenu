@@ -1,0 +1,865 @@
+id: main:rubbish
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:npc>%bruhfunsettings_theme_title%0N<white>1I1P1K2z2O</white></font>
+args:
+  C_O2: "%bruhfunsettings_theme_accent_or_ff6600%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 8
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[BACK_OR_CLOSE]"
+  b:
+    slot: 10
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Кварц"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: quartz
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% quartz 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:QUARTZ% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% quartz"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:QUARTZ% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  c:
+    slot: 11
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Земля"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: dirt
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% dirt 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:DIRT% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% dirt"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:DIRT% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  d:
+    slot: 12
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Камень"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: stone
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% stone 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:STONE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% stone"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:STONE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  e:
+    slot: 13
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Гранит"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: granite
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% granite 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:GRANITE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% granite"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:GRANITE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  f:
+    slot: 14
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Диорит"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: diorite
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% diorite 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:DIORITE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% diorite"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:DIORITE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  g:
+    slot: 15
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Андезит"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: andesite
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% andesite 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:ANDESITE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% andesite"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:ANDESITE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  h:
+    slot: 16
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Незерский кирпич"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: nether_brick
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% nether_brick 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:NETHER_BRICK% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% nether_brick"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:NETHER_BRICK% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  i:
+    slot: 19
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Лазурит"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: lapis_lazuli
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% lapis_lazuli 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:LAPIS_LAZULI% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% lapis_lazuli"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:LAPIS_LAZULI% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  j:
+    slot: 20
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Каменистая земля"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: coarse_dirt
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% coarse_dirt 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:COARSE_DIRT% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% coarse_dirt"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:COARSE_DIRT% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  k:
+    slot: 21
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Булыжник"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: cobblestone
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% cobblestone 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:COBBLESTONE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% cobblestone"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:COBBLESTONE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  l:
+    slot: 22
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Глубинный сланец"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: deepslate
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% deepslate 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:DEEPSLATE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% deepslate"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:DEEPSLATE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  m:
+    slot: 23
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Колотый глубинный сланец"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: cobbled_deepslate
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% cobbled_deepslate 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:COBBLED_DEEPSLATE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% cobbled_deepslate"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:COBBLED_DEEPSLATE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  n:
+    slot: 24
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Гравий"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: gravel
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% gravel 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:GRAVEL% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% gravel"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:GRAVEL% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  o:
+    slot: 25
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Кирпич"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: brick
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% brick 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:BRICK% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% brick"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:BRICK% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  p:
+    slot: 28
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Редстоуновая пыль"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: redstone
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% redstone 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:REDSTONE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% redstone"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:REDSTONE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  q:
+    slot: 29
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Багровый нилий"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: crimson_nylium
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% crimson_nylium 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:CRIMSON_NYLIUM% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% crimson_nylium"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:CRIMSON_NYLIUM% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  r:
+    slot: 30
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Искаженный нилий"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: warped_nylium
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% warped_nylium 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:WARPED_NYLIUM% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% warped_nylium"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:WARPED_NYLIUM% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  s:
+    slot: 31
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Незерак"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: netherrack
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% netherrack 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:NETHERRACK% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% netherrack"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:NETHERRACK% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  t:
+    slot: 32
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Базальт"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: basalt
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% basalt 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:BASALT% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% basalt"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:BASALT% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  u:
+    slot: 33
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Чернит"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: blackstone
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% blackstone 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:BLACKSTONE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% blackstone"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:BLACKSTONE% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  v:
+    slot: 34
+    name: "%bruhfunsettings_theme_primary_or_ff0000%● %bruhfunsettings_theme_accent_or_ff6600%Комок глины"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: clay_ball
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% clay_ball 64"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:CLAY_BALL% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+    on_shift_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% clay_ball"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+      requirements:
+        has:
+          type: math
+          expression: "%checkitem_amount_mat:CLAY_BALL% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+  w:
+    slot: 39
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✥]%bruhfunsettings_theme_accent_or_ff6600% Очистить весь %bruhfunsettings_theme_highlight_or_ffff00%Мусор"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы очистить"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+        has:
+          type: math
+          expression: "%math_{checkitem_amount_mat:QUARTZ}+{checkitem_amount_mat:DIRT}+{checkitem_amount_mat:STONE}+{checkitem_amount_mat:GRANITE}+{checkitem_amount_mat:DIORITE}+{checkitem_amount_mat:ANDESITE}+{checkitem_amount_mat:NETHER_BRICK}+{checkitem_amount_mat:LAPIS_LAZULI}+{checkitem_amount_mat:COARSE_DIRT}+{checkitem_amount_mat:COBBLESTONE}+{checkitem_amount_mat:DEEPSLATE}+{checkitem_amount_mat:COBBLED_DEEPSLATE}+{checkitem_amount_mat:GRAVEL}+{checkitem_amount_mat:BRICK}+{checkitem_amount_mat:REDSTONE}+{checkitem_amount_mat:CRIMSON_NYLIUM}+{checkitem_amount_mat:WARPED_NYLIUM}+{checkitem_amount_mat:NETHERRACK}+{checkitem_amount_mat:BASALT}+{checkitem_amount_mat:BLACKSTONE}+{checkitem_amount_mat:CLAY_BALL}% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно<#D74444> Ресурсов<#C3C3A9>!"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно%bruhfunsettings_theme_highlight_or_ffff00% Ресурсов%bruhfunsettings_theme_text_or_ffffe6%!"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[CONSOLE] clear %player_name% clay_ball"
+        - "[CONSOLE] clear %player_name% blackstone"
+        - "[CONSOLE] clear %player_name% basalt"
+        - "[CONSOLE] clear %player_name% netherrack"
+        - "[CONSOLE] clear %player_name% warped_nylium"
+        - "[CONSOLE] clear %player_name% crimson_nylium"
+        - "[CONSOLE] clear %player_name% redstone"
+        - "[CONSOLE] clear %player_name% brick"
+        - "[CONSOLE] clear %player_name% gravel"
+        - "[CONSOLE] clear %player_name% cobblestone"
+        - "[CONSOLE] clear %player_name% coarse_dirt"
+        - "[CONSOLE] clear %player_name% lapis_lazuli"
+        - "[CONSOLE] clear %player_name% nether_brick"
+        - "[CONSOLE] clear %player_name% andesite"
+        - "[CONSOLE] clear %player_name% diorite"
+        - "[CONSOLE] clear %player_name% granite"
+        - "[CONSOLE] clear %player_name% stone"
+        - "[CONSOLE] clear %player_name% dirt"
+        - "[CONSOLE] clear %player_name% quartz"
+        - "[CONSOLE] clear %player_name% deepslate"
+        - "[CONSOLE] clear %player_name% cobbled_deepslate"
+        - "[MESSAGE] %bruhfunsettings_theme_accent_or_ffaa00%[☢] %bruhfunsettings_theme_highlight_or_ffff55%Успешная очистка мусора!"
+  x:
+    slot: 41
+    name: <#00A4CC>[✥]<#00CDFF> Очистить весь <#00A4CC>Инвентарь
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы %bruhfunsettings_theme_primary_or_ff0000%безвозвратно"
+      - "%bruhfunsettings_theme_text_or_ffffe6%удалить все предметы из инвентаря"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от: <#00CDFF>Аспид"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_left_click:
+      commands:
+        - "[SOUND] BLOCK_NOTE_BLOCK_PLING"
+        - "[PLAYER] ci"
+        - "[PLAYER] ci"
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.aspid
+          deny_commands:
+            - "[SOUND] ENTITY_CREEPER_HURT"
+            - if: "%bruhfunsettings_style%==1"
+              do: "[MESSAGE] <#D51515>[✘] Ошибка!<#C3C3A9> У Вас нет необходимой<#D74444> Привилегии<#C3C3A9>! Не беда, ее можно купить на<#D74444> %triton_site.domain%"
+              else: "[MESSAGE] %bruhfunsettings_theme_primary_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% У Вас нет необходимой%bruhfunsettings_theme_highlight_or_ffff00% Привилегии%bruhfunsettings_theme_text_or_ffffe6%! Не беда, ее можно купить на%bruhfunsettings_theme_highlight_or_ffff00% %triton_site.domain%"
+            - "[BREAK]"

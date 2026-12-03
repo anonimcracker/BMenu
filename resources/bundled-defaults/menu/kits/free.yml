@@ -1,0 +1,229 @@
+id: kits:free
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:donmenu><white>0B1K2z2N</font>
+items:
+  i0:
+    slot: 11
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Игрока"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 74.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:player"
+  i1:
+    slot: 12
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Барона"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 75.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:baron"
+  i2:
+    slot: 13
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Стража"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 76.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:strazh"
+  i3:
+    slot: 14
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Героя"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 77.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:hero"
+  i4:
+    slot: 15
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Аспида"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 78.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:aspid"
+  i5:
+    slot: 20
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Сквида"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 79.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:squid"
+  i6:
+    slot: 21
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Главы"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 80.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:glava"
+  i7:
+    slot: 22
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Элиты"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 81.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:elite"
+  i8:
+    slot: 23
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Титана"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 82.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:titan"
+  i9:
+    slot: 24
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Принца"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 83.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:princ"
+  i10:
+    slot: 30
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Князя"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 84.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:knyaz"
+  i11:
+    slot: 32
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Герцога"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    model_data:
+      floats: 85.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:gercog"
+  i12:
+    slot: 40
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:main"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

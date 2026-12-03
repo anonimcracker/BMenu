@@ -1,0 +1,6 @@
+hot-reload: false
+
+# true — ресурспак обязателен на сервере, все игроки видят rp-меню (no-rp только если нет rp-файла)
+assume-resource-pack: true
+
+open_commands: {}

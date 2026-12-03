@@ -1,0 +1,50 @@
+id: crafts:Kraft-Zolotoe-yabloko
+provider: default
+type: chest
+size: 45
+title: '<font:craft>%bruhfunsettings_theme_title%0A<white>1D2z2E</white></font>'
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться..'
+    lore: []
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] crafts:Yabloki'
+  ingot:
+    slot: 11,12,13,20,22,29,30,31
+    lore: []
+    material: gold_ingot
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотой слиток</gradient>'
+  apple:
+    slot: 21
+    lore: []
+    material: apple
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Яблоко</gradient>'
+  result:
+    slot: 25
+    lore:
+    - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы скрафтить'
+    - ''
+    - '%bruhfunsettings_theme_accent%❖%bruhfunsettings_theme_text% Требуется:'
+    - ' %bruhfuncraftutil_mark_Kraft-Zolotoe-yabloko_1%%bruhfunsettings_theme_text% Золотой слиток%bruhfunsettings_theme_highlight_or_ffff00% x8'
+    - ' %bruhfuncraftutil_mark_Kraft-Zolotoe-yabloko_2%%bruhfunsettings_theme_text% Яблоко%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    tick_speed: 20
+    on_tick: '[update]'
+    material: golden_apple
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] bruhfuncraftutil Kraft-Zolotoe-yabloko'

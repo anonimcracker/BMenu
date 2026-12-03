@@ -1,0 +1,73 @@
+id: crafts:Kastomnye-krafty
+provider: default
+type: chest
+size: 36
+title: '<font:minecraft:craft>%bruhfunsettings_theme_title%0B<white>1C2z2E</white></font>'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  a:
+    slot: 12
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚔]%bruhfunsettings_theme_accent_or_ff6600% Всё для PvP'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти'
+      - ''
+      - "<reset>%bruhfunsettings_theme_accent_or_ff6600%✦ <reset>%bruhfunsettings_theme_text_or_ffffe6%Рецепты:"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Кристалл Энда"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Тотем бессмертия"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Динамит"
+      - "<reset> <reset>%bruhfunsettings_theme_text_or_ffffe6%Ещё <reset>%bruhfunsettings_theme_highlight_or_ffff00%12 шт."
+    material: TNT
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Vse-dlya-PvP'
+  b:
+    slot: 13
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚝]%bruhfunsettings_theme_accent_or_ff6600% Особые'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти'
+      - ''
+      - "<reset>%bruhfunsettings_theme_accent_or_ff6600%✦ <reset>%bruhfunsettings_theme_text_or_ffffe6%Рецепты:"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Прогрузчик чанков [1x1]"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Прогрузочная мембрана"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Загадочный маяк"
+    material: STRUCTURE_BLOCK
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Osobye'
+  c:
+    slot: 14
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⏹]%bruhfunsettings_theme_accent_or_ff6600% Блоки и ресурсы'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти'
+      - ''
+      - "<reset>%bruhfunsettings_theme_accent_or_ff6600%✦ <reset>%bruhfunsettings_theme_text_or_ffffe6%Рецепты:"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Пузырёк опыта"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Звезда Незера"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Мешок"
+      - "<reset> <reset>%bruhfunsettings_theme_text_or_ffffe6%Ещё <reset>%bruhfunsettings_theme_highlight_or_ffff00%6 шт."
+    material: END_PORTAL_FRAME
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Bloki-i-resursy'
+  d:
+    slot: 22
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚒]%bruhfunsettings_theme_accent_or_ff6600% Экипировка'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти'
+      - ''
+      - "<reset>%bruhfunsettings_theme_accent_or_ff6600%✦ <reset>%bruhfunsettings_theme_text_or_ffffe6%Рецепты:"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Изумрудный шлем"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Элитры"
+      - "<reset> <reset>%bruhfunsettings_theme_accent_or_ff6600%- <reset>%bruhfunsettings_theme_text_or_ffffe6%Изумрудный нагрудник"
+      - "<reset> <reset>%bruhfunsettings_theme_text_or_ffffe6%Ещё <reset>%bruhfunsettings_theme_highlight_or_ffff00%7 шт."
+    material: DIAMOND_CHESTPLATE
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Ekipirovka'

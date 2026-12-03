@@ -1,0 +1,119 @@
+id: confirm:donshop_arrows_d
+provider: default
+type: CHEST
+size: 27
+title: '<font:minecraft:ts>%bruhfunsettings_theme_title%0B<white>1E2z2L</white></font>'
+args:
+  ERR_TOK: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  ERR_TOK2: '%bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+  K_BUY: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_CN: '%bruhfunsettings_theme_primary%'
+  K_PANE: '%bruhfunsettings_theme_confirm_name%'
+  K_SEP: '%bruhfunsettings_theme_primary_or_ff0000%'
+  K_GR: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_GR2: '%bruhfunsettings_theme_accent_or_009900%'
+  K_GR3: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_GR4: '%bruhfunsettings_theme_accent_or_009900%'
+  K_W: '%bruhfunsettings_theme_text_or_ffffe6%'
+  K_AM: '&#FF8A00'
+  M_INV: '%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+  TITLE: '%bruhfunsettings_theme_modifier_title_primary%&l＄ %bruhfunsettings_theme_modifier_title_text%&lПодтверждение покупки'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] TITLE <b><#D51515>﹩<#D74444> Подтверждение покупки'
+          - '[SET_PARAM] M_INV <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK2 <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+          - '[SET_PARAM] K_BUY &#009933'
+          - '[SET_PARAM] K_CN &#D51515'
+          - '[SET_PARAM] K_PANE <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] K_SEP &#D51515'
+          - '[SET_PARAM] K_GR &#D74444'
+          - '[SET_PARAM] K_GR2 &#D74444'
+          - '[SET_PARAM] K_GR3 &#D74444'
+          - '[SET_PARAM] K_GR4 &#D74444'
+          - '[SET_PARAM] K_W &#C3C3A9'
+          - '[SET_PARAM] K_AM &#D74444'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  panel_cancel:
+    slot: 6,7,8,15,16,17,24,25,26
+    name: ${K_CN}[Отменить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] ENTITY_VILLAGER_NO'
+        - '[BACK]'
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отменить"
+  panel_buy:
+    slot: 0,1,2,9,10,11,18,19,20
+    name: ${K_BUY}[Купить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] ${M_INV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BACK]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 890'
+          deny_commands:
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BACK]'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 890'
+        - '[CONSOLE] ei give %player_name% strela-terapii 16'
+        - '[MESSAGE] ${K_GR4}[✔] ${K_GR3}Успешная покупка!'
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[BACK]'
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы подтвердить покупку"
+  preview:
+    slot: 13
+    material: tipped_arrow
+    name: '%bruhfunsettings_theme_primary_or_32cd32%[★]%bruhfunsettings_theme_gradient_accent_ffffff_34d749_36e260_38ef7d% Стрела терапии</gradient>'
+    color: "#0000FF00"
+    amount: 16
+    lore:
+      - '%bruhfunsettings_theme_accent_or_ff5555%Замедление V (0:07)'
+      - '%bruhfunsettings_theme_accent_or_ff5555%Слабость (0:07)'
+      - '%bruhfunsettings_theme_highlight_or_5555ff%Исцеление'
+      - '${K_SEP}&m                        '
+      - ' ${K_GR}$ ${K_W}Цена: ${K_GR}890 ТК'
+      - ' ${K_AM}⚕ ${K_W}Кол-во: ${K_AM}16 шт.'
+      - ' ${K_GR2}⛁ ${K_W}Баланс: ${K_GR2}%playerpoints_points% ТК'
+      - '${K_SEP}&m                        '
+      - ""
+      - ${K_BUY}❰❰❰ [Зелёное стекло]%bruhfunsettings_theme_text_or_ffffe6% Купить
+      - "    ${K_CN}[Красное стекло]%bruhfunsettings_theme_text_or_ffffe6% Отменить ${K_CN}❱❱❱"
+    potion_contents:
+      slowness: 1120 4
+      weakness: 1120 0
+      instant_health: 0 0

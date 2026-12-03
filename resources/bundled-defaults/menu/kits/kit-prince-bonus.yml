@@ -1,0 +1,105 @@
+id: kitdetail:princ_bonus
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1S2z<font:minecraft:default>󏾁<font:minecraft:title>Набор Бонус</font></font></font>
+items:
+  i0:
+    slot: 3
+    material: tripwire_hook
+    amount: 2
+    name: <aqua>[★]<dark_aqua> Отмычка к Ресурсам
+    lore:
+      - <blue>Этой отмычкой можно
+      - <blue>Открыть хранилище
+      - <blue>С Ресурсами
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    enchantment_glint_override: true
+  i1:
+    slot: 0
+    material: wither_skeleton_skull
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Череп визер-скелета</gradient>"
+    lore: []
+  i2:
+    slot: 1
+    material: elytra
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Элитры</gradient>"
+    lore: []
+    damage: 0
+  i3:
+    slot: 2
+    material: nether_star
+    amount: 2
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Звезда Незера</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x2"
+    lore: []
+    enchantment_glint_override: true
+  i4:
+    slot: 5
+    material: raiser_armor_trim_smithing_template
+    amount: 4
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Кузнечный шаблон</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x4"
+    lore: []
+  i5:
+    slot: 45
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Предыдущий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:princ_mechanic"
+  i6:
+    slot: 46,47,48
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00FF00%[Получить набор]"
+    lore:
+      - "%bruhfungreatkits_status_princ_bonus%"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[PLAYER] kit princ_bonus"
+        - "[CONSOLE] lp user %player_name% permission settemp kit.princ_bonus.cd true 1d"
+        - "[CLOSE]"
+  i7:
+    slot: 4
+    material: iron_nugget
+    amount: 24
+    name: <#0099FF>[★]<white> <#2E88FF>С<#3196FF>е<#35A4FF>р<#38B2FF>е<#3BBFFF>б<#3FCDFF>р<#42DBFF>о
+    lore:
+      - <blue>Это валюта для покупки
+      - <blue>отмычек к тайникам
+      - <blue>у Знахаря (/warp stash)
+  i8:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:princ"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

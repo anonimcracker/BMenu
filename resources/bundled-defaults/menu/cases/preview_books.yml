@@ -1,0 +1,262 @@
+id: case:preview_books
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main_books'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%В этом Кейсе выпадает'
+    - '%bruhfunsettings_theme_text%много самых различных'
+    - '%bruhfunsettings_theme_text%чародейских книг'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    - '%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_text_or_00ff00%790 ТК'
+    - '%bruhfunsettings_theme_primary_or_009900% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_text_or_009900%%playerpoints_points% ТК'
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:confirm_books'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 790'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+            else: '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[CONSOLE] p take %player_name% 790'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% books 1'
+      - '[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[REFRESH]'
+  sharpness:
+    slot: 0
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Острота</gradient>'
+    lore: []
+    material: enchanted_book
+  skyhit:
+    slot: 1
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Небесная кара</gradient>'
+    lore: []
+    material: enchanted_book
+  bane:
+    slot: 2
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Бич членистоногих</gradient>'
+    lore: []
+    material: enchanted_book
+  loot:
+    slot: 3
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Добыча</gradient>'
+    lore: []
+    material: enchanted_book
+  fire_aspect:
+    slot: 4
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Заговор огня</gradient>'
+    lore: []
+    material: enchanted_book
+  smite:
+    slot: 5
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Разящий клинок</gradient>'
+    lore: []
+    material: enchanted_book
+  experienced:
+    slot: 6
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Опытный</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Опытный I'
+    material: enchanted_book
+  vamp:
+    slot: 7
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Вампиризм</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Вампиризм I'
+    material: enchanted_book
+  oxidation:
+    slot: 8
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Окисление</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Окисление I'
+    material: enchanted_book
+  poison:
+    slot: 9
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_primary_or_ff6d36%Я%bruhfunsettings_theme_accent_or_ffaa17%д'
+    lore: '%bruhfunsettings_theme_text_or_gray%Яд II'
+    material: enchanted_book
+  detect:
+    slot: 10
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Детекция</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Детекция II'
+    material: enchanted_book
+  knockback:
+    slot: 11
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Отдача</gradient>'
+    lore: []
+    material: enchanted_book
+  power:
+    slot: 12
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сила</gradient>'
+    lore: []
+    material: enchanted_book
+  flame:
+    slot: 13
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Воспламенение</gradient>'
+    lore: []
+    material: enchanted_book
+  sniper:
+    slot: 14
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Снайпер</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Снайпер I'
+    material: enchanted_book
+  bombr:
+    slot: 15
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Подрывник</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Подрывник'
+    material: enchanted_book
+  inf:
+    slot: 16
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Бесконечность</gradient>'
+    lore: []
+    material: enchanted_book
+  thunder:
+    slot: 17
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Громовержец</gradient>'
+    lore: []
+    material: enchanted_book
+  pierce:
+    slot: 18
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Пронзатель</gradient>'
+    lore: []
+    material: enchanted_book
+  loyalty:
+    slot: 19
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Верность</gradient>'
+    lore: []
+    material: enchanted_book
+  scout:
+    slot: 20
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Скаут</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Скаут II'
+    material: enchanted_book
+  stupor:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Ступор</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Ступор II'
+    material: enchanted_book
+  pull:
+    slot: 22
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Притяжение</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Притяжение I'
+    material: enchanted_book
+  oxidation2:
+    slot: 23
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Окисление</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Окисление I'
+    material: enchanted_book
+  luck:
+    slot: 24
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Удача</gradient>'
+    lore: []
+    material: enchanted_book
+  efficiency:
+    slot: 25
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Эффективность</gradient>'
+    lore: []
+    material: enchanted_book
+  mending:
+    slot: 26
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Починка</gradient>'
+    lore: []
+    material: enchanted_book
+  bulldozer:
+    slot: 27
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Бульдозер</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Бульдозер I'
+    material: enchanted_book
+  magnet:
+    slot: 28
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Магнит</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Магнит'
+    material: enchanted_book
+  autosmelt:
+    slot: 29
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Авто-плавка</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Авто-Плавка'
+    material: enchanted_book
+  cobweb:
+    slot: 30
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Паутина</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Паутина'
+    material: enchanted_book
+  pinger:
+    slot: 31
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Пингер</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Пингер'
+    material: enchanted_book
+  prot:
+    slot: 32
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Защита</gradient>'
+    lore: []
+    material: enchanted_book
+  blast_prot:
+    slot: 33
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Взрывоустойчивость</gradient>'
+    lore: []
+    material: enchanted_book
+  fire_prot:
+    slot: 34
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Огнеупорность</gradient>'
+    lore: []
+    material: enchanted_book

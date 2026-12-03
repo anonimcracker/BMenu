@@ -1,0 +1,67 @@
+id: crafts:Kraft-Kristall-Enda
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:craft>%bruhfunsettings_theme_title%0A<white>1D2z2E</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  a:
+    slot: 11,12,13,20,22
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Стекло</gradient>'
+    lore: []
+    material: glass
+  b:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Слеза гаста</gradient>'
+    lore: []
+    material: ghast_tear
+  c:
+    slot: 25
+    name: '%bruhfunsettings_theme_primary%[⚒]%bruhfunsettings_theme_accent% Кристалл Энда'
+    lore:
+    - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы скрафтить'
+    - ''
+    - '%bruhfunsettings_theme_accent%❖%bruhfunsettings_theme_text% Требуется:'
+    - ' %bruhfuncraftutil_mark_Kraft-Kristall-Enda_1%%bruhfunsettings_theme_text% Динамит%bruhfunsettings_theme_highlight_or_ffff00% x2'
+    - ' %bruhfuncraftutil_mark_Kraft-Kristall-Enda_2%%bruhfunsettings_theme_text% Обсидиан%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    - ' %bruhfuncraftutil_mark_Kraft-Kristall-Enda_3%%bruhfunsettings_theme_text% Стекло%bruhfunsettings_theme_highlight_or_ffff00% x5'
+    - ' %bruhfuncraftutil_mark_Kraft-Kristall-Enda_4%%bruhfunsettings_theme_text% Слеза гаста%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    tick_speed: 20
+    on_tick: '[update]'
+    material: end_crystal
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] bruhfuncraftutil Kraft-Kristall-Enda'
+  d:
+    slot: 29,31
+    name: '%bruhfunsettings_theme_primary%[⚒]%bruhfunsettings_theme_accent% Динамит'
+    lore: ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы открыть рецепт'
+    material: tnt
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] crafts:Kraft-Dinamit'
+  e:
+    slot: 30
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Обсидиан</gradient>'
+    lore: []
+    material: obsidian
+  f:
+    slot: 36
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[BACK_OR_OPEN] crafts:Vse-dlya-PvP'

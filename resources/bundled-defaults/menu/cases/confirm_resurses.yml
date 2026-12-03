@@ -1,0 +1,117 @@
+id: case:confirm_resurses
+provider: default
+type: CHEST
+size: 45
+title: '%bruhfunsettings_theme_modifier_title_primary%&l＄ %bruhfunsettings_theme_modifier_title_text%&lПодтверждение покупки'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] M_INV <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+          - '[SET_PARAM] C_LG3 &#D74444'
+          - '[SET_PARAM] C_LG4 &#D74444'
+          - '[SET_PARAM] LO2 &#D74444'
+          - '[SET_PARAM] LW2 &#C3C3A9'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK2 <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+args:
+  LO2: '%bruhfunsettings_theme_accent_or_ff6600%'
+  LW2: '%bruhfunsettings_theme_text_or_ffffe6%'
+  RP: red
+  ERR_TOK: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  ERR_TOK2: '%bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+  C_LG3: '%bruhfunsettings_theme_primary_or_00ff00%'
+  C_LG4: '%bruhfunsettings_theme_accent_or_009900%'
+  M_INV: '%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+items:
+  panel_black:
+    name: '%bruhfunsettings_theme_confirm_name%'
+    material: BLACK_STAINED_GLASS_PANE
+  panel_cancel:
+    name: '%bruhfunsettings_theme_primary%[Отменить]'
+    material: red_stained_glass_pane
+    on_click:
+      commands:
+        - '[SOUND] ENTITY_VILLAGER_NO'
+        - '[BACK]'
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отменить"
+  panel_buy:
+    name: '%bruhfunsettings_theme_primary_or_00FF00%[Купить]'
+    material: LIME_STAINED_GLASS_PANE
+    on_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] ${M_INV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BACK]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BACK]'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] bruhfuncase giveCase %player_name% resurses 1'
+        - '[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка'
+        - '[SOUND] ENTITY_VILLAGER_YES'
+        - '[OPEN] case:main'
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы купить"
+  preview:
+    name: '%bruhfunsettings_theme_accent_or_ffaa00%Кейс с Ресурсами'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы посмотреть'
+      - ''
+      - ${LW2}В этом Кейсе выпадают
+      - ${LW2}все основные ресурсы
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}1490 ТК'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzNiMzNkODMxNDg1ODc0NDU0MmQ4MTQ4ZTlhZGEyN2MzMmRmNTZlNWFjMjQxZDQ2OGJkYTViNmRkZWY5ZjYwMiJ9fX0=
+animation:
+  - tick: 0
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_black 36,37,39,40,41,43,44
+      - set: panel_buy 38
+      - set: panel_cancel 42
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_black 27,31,35
+      - set: panel_buy 28,29,30
+      - set: panel_cancel 32,33,34
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_buy 18,19,20,21
+      - set: panel_cancel 23,24,25,26
+      - set: preview 22
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_black 9,13,17
+      - set: panel_buy 10,11,12
+      - set: panel_cancel 14,15,16
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_black 0,1,3,4,5,7,8
+      - set: panel_buy 2
+      - set: panel_cancel 6

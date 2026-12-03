@@ -1,0 +1,356 @@
+id: case:preview_donate
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%В этом Кейсе выпадают'
+    - '%bruhfunsettings_theme_text%привилегии на различный срок'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%Покупка только на'
+    - '%bruhfunsettings_theme_highlight_or_ffff00%сайте%bruhfunsettings_theme_accent% %triton_brand.variant.415e8e685f%'
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  baron_30:
+    slot: 0
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Барон [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  baron_90:
+    slot: 1
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Барон [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  baron_inf:
+    slot: 2
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Барон [Навсегда]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  strazh_30:
+    slot: 3
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Страж [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  strazh_90:
+    slot: 4
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Страж [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  strazh_inf:
+    slot: 5
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Страж [Навсегда]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  geroy_30:
+    slot: 6
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Герой [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  geroy_90:
+    slot: 7
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Герой [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  geroy_inf:
+    slot: 8
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Герой [Навсегда]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  aspid_30:
+    slot: 9
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Аспид [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  aspid_90:
+    slot: 10
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Аспид [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  aspid_inf:
+    slot: 11
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Аспид [Навсегда]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  squid_30:
+    slot: 12
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сквид [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  squid_90:
+    slot: 13
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сквид [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  squid_inf:
+    slot: 14
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сквид [Навсегда]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  glava_30:
+    slot: 15
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Глава [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  glava_90:
+    slot: 16
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Глава [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  glava_inf:
+    slot: 17
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Глава [Навсегда]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  elita_30:
+    slot: 18
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Элита [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  elita_90:
+    slot: 19
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Элита [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  elita_inf:
+    slot: 20
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Элита [Навсегда]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  titan_30:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Титан [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  titan_90:
+    slot: 22
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Титан [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  titan_inf:
+    slot: 23
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Титан [Навсегда]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  prince_30:
+    slot: 24
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Принц [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  prince_90:
+    slot: 25
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Принц [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  knyaz_30:
+    slot: 26
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Князь [30д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying
+  knyaz_90:
+    slot: 27
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Князь [90д]</gradient>'
+    lore:
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text% Если выпавшая привилегия'
+    - '%bruhfunsettings_theme_text%ниже текущей — %bruhfunsettings_theme_accent%не заменит её%bruhfunsettings_theme_text%.'
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    material: totem_of_undying

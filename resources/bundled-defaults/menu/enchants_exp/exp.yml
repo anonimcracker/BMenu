@@ -1,0 +1,199 @@
+id: main:exp
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:donmenu>%bruhfunsettings_theme_title%0B<white>1G2z2H</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+  M_PRIV2: "%bruhfunsettings_theme_primary%[✘] Ошибка!${C_W} У Вас нет необходимой%bruhfunsettings_theme_highlight_or_ffff00% Привилегии${C_W}! Не беда, ее можно купить на${C_O} %triton_site.domain%"
+  M_REW: "%bruhfunsettings_theme_primary%[✘] Ошибка!${C_W} Вы уже получали эту награду. Вернитесь позже!"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 20
+    name: <#00FFF7>Сквид
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы получить"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%5%bruhfunsettings_theme_text_or_ffffe6% уровней опыта"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Только для%bruhfunsettings_theme_highlight_or_ffff00% Сквид"
+    material: experience_bottle
+    amount: 5
+    enchantment_glint_override: true
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.squid
+          deny_commands:
+            - "[MESSAGE] ${M_PRIV2}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_exp.squid.cooldown%"
+          output: no
+          deny_commands:
+            - "[MESSAGE] ${M_REW}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] xp give %player_name% 5l"
+        - "[CONSOLE] lp user %player_name% permission settemp exp.squid.cooldown true 7d"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+  b:
+    slot: 21
+    name: <#FF7800>Глава и Элита
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы получить"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%10%bruhfunsettings_theme_text_or_ffffe6% уровней опыта"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Только для%bruhfunsettings_theme_highlight_or_ffff00% Глава и Элита"
+    material: experience_bottle
+    amount: 10
+    enchantment_glint_override: true
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.glava
+          deny_commands:
+            - "[MESSAGE] ${M_PRIV2}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_exp.glava.cooldown%"
+          output: no
+          deny_commands:
+            - "[MESSAGE] ${M_REW}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] xp give %player_name% 10l"
+        - "[CONSOLE] lp user %player_name% permission settemp exp.glava.cooldown true 7d"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+  c:
+    slot: 22
+    name: <#FF4600>Титан и Принц
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы получить"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%15%bruhfunsettings_theme_text_or_ffffe6% уровней опыта"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Только для%bruhfunsettings_theme_highlight_or_ffff00% Титан и Принц"
+    material: experience_bottle
+    amount: 15
+    enchantment_glint_override: true
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.titan
+          deny_commands:
+            - "[MESSAGE] ${M_PRIV2}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_exp.titan.cooldown%"
+          output: no
+          deny_commands:
+            - "[MESSAGE] ${M_REW}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] xp give %player_name% 15l"
+        - "[CONSOLE] lp user %player_name% permission settemp exp.titan.cooldown true 7d"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+  d:
+    slot: 23
+    name: "%bruhfunsettings_theme_primary_or_ff0000%Князь"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы получить"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%25%bruhfunsettings_theme_text_or_ffffe6% уровней опыта"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Только для%bruhfunsettings_theme_highlight_or_ffff00% Князь"
+    material: experience_bottle
+    amount: 25
+    enchantment_glint_override: true
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.knyaz
+          deny_commands:
+            - "[MESSAGE] ${M_PRIV2}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_exp.knyaz.cooldown%"
+          output: no
+          deny_commands:
+            - "[MESSAGE] ${M_REW}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] xp give %player_name% 25l"
+        - "[CONSOLE] lp user %player_name% permission settemp exp.knyaz.cooldown true 7d"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+  e:
+    slot: 24
+    name: "%bruhfunsettings_theme_primary_or_ff0000%Герцог"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы получить"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%50%bruhfunsettings_theme_text_or_ffffe6% уровней опыта"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Только для%bruhfunsettings_theme_highlight_or_ffff00% Герцог"
+    material: experience_bottle
+    amount: 50
+    enchantment_glint_override: true
+    on_click:
+      requirements:
+        privilege:
+          type: has permission
+          permission: group.gercog
+          deny_commands:
+            - "[MESSAGE] ${M_PRIV2}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_exp.gercog.cooldown%"
+          output: no
+          deny_commands:
+            - "[MESSAGE] ${M_REW}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] xp give %player_name% 50l"
+        - "[CONSOLE] lp user %player_name% permission settemp exp.gercog.cooldown true 7d"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+  f:
+    slot: 41,42,43
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[$]%bruhfunsettings_theme_highlight_or_ffff00% Заполнение бутылочек"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] exp_op"

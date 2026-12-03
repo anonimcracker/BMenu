@@ -1,0 +1,43 @@
+id: bruhfunauction:bundle_view
+provider: bruhfunauction:container_view
+title: "<font:minecraft:auction>%bruhfunsettings_theme_title%0V<white>2z4<font:minecraft:title>Подтверждение покупки</font></font>"
+type: chest
+size: 18
+
+container_glyphs:
+  default: 't'
+
+items:
+  a:
+    slot: 14
+    name: "%bruhfunsettings_theme_success_or_00ff00%[Кyпить]"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%$%bruhfunsettings_theme_text_or_ffffe6% Ценa:%bruhfunsettings_theme_highlight_or_ffff00% $%bruhfunsettings_theme_highlight_or_ffff00%{price}"
+      - "%bruhfunsettings_theme_primary_or_ff0000%⭐%bruhfunsettings_theme_text_or_ffffe6% Продавец: %bruhfunsettings_theme_accent_or_ff6600%{seller_name}"
+      - ""
+    all_flags: true
+    material: paper
+    model_data: {floats: 57.0, flags: [], colors: [], strings: []}
+    on_click:
+      - back_or_close: ''
+      - buy_lot: ''
+  b:
+    slot: 12
+    name: "%bruhfunsettings_theme_danger_or_ff0066%[Вернуться]"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ffffe6%Отказаться от покупки"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и вернуться в меню"
+    all_flags: true
+    material: paper
+    model_data: {floats: 13.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - back_or_close: ''
+  c:
+    slot: 9,10,11,13,15,16,17
+    name: ""
+    all_flags: true
+    hide_tooltip: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}

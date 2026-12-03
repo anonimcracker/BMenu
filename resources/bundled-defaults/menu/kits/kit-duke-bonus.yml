@@ -1,0 +1,181 @@
+id: kitdetail:gercog_bonus
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1S2z<font:minecraft:default>󏾁<font:minecraft:title>Набор Бонус</font></font></font>
+items:
+  i0:
+    slot: 3
+    material: tripwire_hook
+    amount: 3
+    name: <aqua>[★]<dark_aqua> Отмычка к Ресурсам
+    lore:
+      - <blue>Этой отмычкой можно
+      - <blue>Открыть хранилище
+      - <blue>С Ресурсами
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    enchantment_glint_override: true
+  i1:
+    slot: 0
+    material: wither_skeleton_skull
+    amount: 2
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Череп визер-скелета</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x2"
+    lore: []
+  i2:
+    slot: 1
+    material: elytra
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Элитры</gradient>"
+    lore: []
+    enchantments:
+      unbreaking: 5
+      mending: 1
+    damage: 0
+  i3:
+    slot: 5
+    material: emerald_ore
+    amount: 3
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Изумрудная руда</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x3"
+    lore: []
+  i4:
+    slot: 6
+    material: silence_armor_trim_smithing_template
+    amount: 4
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Кузнечный шаблон</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x4"
+    lore: []
+  i5:
+    slot: 7
+    material: beacon
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Маяк</gradient>"
+    lore: []
+  i6:
+    slot: 2
+    material: tripwire_hook
+    name: <aqua>[★]<dark_aqua> Отмычка к Сферам
+    lore:
+      - <blue>Этой отмычкой можно
+      - <blue>Открыть хранилище
+      - <blue>С Сферами
+    model_data:
+      floats: 5.0
+      flags: []
+      colors: []
+      strings: []
+    enchantment_glint_override: true
+  i7:
+    slot: 8
+    material: dragon_head
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Голова дракона</gradient>"
+    lore: []
+  i8:
+    slot: 9
+    material: iron_nugget
+    amount: 64
+    name: <#0099FF>[★]<white> <#2E88FF>С<#3196FF>е<#35A4FF>р<#38B2FF>е<#3BBFFF>б<#3FCDFF>р<#42DBFF>о
+    lore:
+      - <blue>Это валюта для покупки
+      - <blue>отмычек к тайникам
+      - <blue>у Знахаря (/warp stash)
+  i9:
+    slot: 10
+    material: sniffer_egg
+    amount: 4
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Яйцо нюхача</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x4"
+    lore: []
+  i10:
+    slot: 11
+    material: villager_spawn_egg
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Яйцо призыва крестьянина</gradient>"
+    lore: []
+  i11:
+    slot: 13
+    material: axolotl_bucket
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Аксолотль в ведре</gradient>"
+    lore: []
+  i12:
+    slot: 45
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Предыдущий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:gercog_mechanic"
+  i13:
+    slot: 4
+    material: trial_key
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[★]%bruhfunsettings_theme_text_or_ffffe6% Ключ от кейса с<#FFC155> Отделками"
+    lore:
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Открывает: <blue>Кейс с Отделками"
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Место: <blue>/warp case"
+      - ""
+      - <#4498DB>[★] О<#548FD9>р<#6486D6>и<#747DD4>г<#8475D2>и<#936CCF>н<#A363CD>а<#B35ACB>л<#C351C8>ь<#D348C6>н<#DB47BE>ы<#DB4DB1>й<#DB54A3> <#DB5A95>п<#DB6088>р<#DB677A>е<#DB6D6D>д<#DB735F>м<#DB7A52>е<#DB8044>т
+    model_data:
+      floats: 15.0
+      flags: []
+      colors: []
+      strings: []
+    max_stack_size: 1
+  i14:
+    slot: 46,47,48
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00FF00%[Получить набор]"
+    lore:
+      - "%bruhfungreatkits_status_gercog_bonus%"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[PLAYER] kit gercog_bonus"
+        - "[CONSOLE] lp user %player_name% permission settemp kit.gercog_bonus.cd true 1d"
+        - "[CLOSE]"
+  i15:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:gercog"
+  i16:
+    slot: 12
+    material: netherite_pickaxe
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#F70000> Кирка Кр</gradient><#EB0000>у<gradient:#DF0000:#950000>шителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - <gray>Бульдозер II
+      - <gray>Опытный III
+      - <gray>Магнит
+      - <gray>Авто-Плавка
+      - <gray>Паутина
+      - <gray>Пингер
+      - <#950000>[<#9E0000>★<#A80000>]<#B10000> <#BA0000>О<#C30000>р<#CC0000>и<#D60000>г<#DF0000>и<#E80000>н<#F10000>а<#FA0000>ль<#F10000>н<#E80000>ы<#DF0000>й<#D60000> <#CC0000>п<#C30000>р<#BA0000>е<#B10000>д<#A80000>м<#9E0000>е<#950000>т
+    enchantments:
+      efficiency: 10
+      unbreaking: 5
+      mending: 1
+      fortune: 5
+    damage: 0
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

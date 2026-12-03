@@ -1,0 +1,136 @@
+id: main:rg_help
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:help>%bruhfunsettings_theme_title%0A<white>3L4z2M</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 0,1,2,3,9,10,11,12,18,19,20,21,27,28,29,30
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Как приватить?"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%ℹ%bruhfunsettings_theme_text_or_ffffe6% Создание привата:"
+      - "%bruhfunsettings_theme_text_or_ffffe6% Установите один из"
+      - "%bruhfunsettings_theme_text_or_ffffe6% перечисленных блоков,"
+      - "%bruhfunsettings_theme_text_or_ffffe6% он заприватит регион вокруг."
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%ℹ%bruhfunsettings_theme_text_or_ffffe6% Добавление в приват:"
+      - "%bruhfunsettings_theme_text_or_ffffe6% Введите команду:"
+      - "%bruhfunsettings_theme_highlight_or_ffff00% /ps add \\<Ник>"
+      - "%bruhfunsettings_theme_text_or_ffffe6% Игрок получит доступ"
+      - "%bruhfunsettings_theme_text_or_ffffe6% к вашему региону."
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%ℹ%bruhfunsettings_theme_text_or_ffffe6% Все команды:%bruhfunsettings_theme_highlight_or_ffff00% /ps"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+  b:
+    slot: 14
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Железный блок"
+    lore:
+      - "%bruhfunsettings_theme_primary_or_ff0000%৩%bruhfunsettings_theme_text_or_ffffe6% Радиус: %bruhfunsettings_theme_highlight_or_ffff00%3x3"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%При установке создаёт приват"
+      - "%bruhfunsettings_theme_text_or_ffffe6%размером %bruhfunsettings_theme_highlight_or_ffff00%3x3%bruhfunsettings_theme_text_or_ffffe6% вокруг себя."
+    material: iron_block
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+  c:
+    slot: 15
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Золотой блок"
+    lore:
+      - "%bruhfunsettings_theme_primary_or_ff0000%৩%bruhfunsettings_theme_text_or_ffffe6% Радиус: %bruhfunsettings_theme_highlight_or_ffff00%5x5"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%При установке создаёт приват"
+      - "%bruhfunsettings_theme_text_or_ffffe6%размером %bruhfunsettings_theme_highlight_or_ffff00%5x5%bruhfunsettings_theme_text_or_ffffe6% вокруг себя."
+    material: gold_block
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+  d:
+    slot: 16
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Алмазный блок"
+    lore:
+      - "%bruhfunsettings_theme_primary_or_ff0000%৩%bruhfunsettings_theme_text_or_ffffe6% Радиус: %bruhfunsettings_theme_highlight_or_ffff00%7x7"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%При установке создаёт приват"
+      - "%bruhfunsettings_theme_text_or_ffffe6%размером %bruhfunsettings_theme_highlight_or_ffff00%7x7%bruhfunsettings_theme_text_or_ffffe6% вокруг себя."
+    material: diamond_block
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+  e:
+    slot: 17
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Алмазная руда"
+    lore:
+      - "%bruhfunsettings_theme_primary_or_ff0000%৩%bruhfunsettings_theme_text_or_ffffe6% Радиус: %bruhfunsettings_theme_highlight_or_ffff00%10x10"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%При установке создаёт приват"
+      - "%bruhfunsettings_theme_text_or_ffffe6%размером %bruhfunsettings_theme_highlight_or_ffff00%10x10%bruhfunsettings_theme_text_or_ffffe6% вокруг себя."
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Доступен в%bruhfunsettings_theme_primary_or_00ff00% Токен-магазине."
+    material: diamond_ore
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+  f:
+    slot: 24
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Изумрудная руда"
+    lore:
+      - "%bruhfunsettings_theme_primary_or_ff0000%৩%bruhfunsettings_theme_text_or_ffffe6% Радиус: %bruhfunsettings_theme_highlight_or_ffff00%15x15"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%При установке создаёт приват"
+      - "%bruhfunsettings_theme_text_or_ffffe6%размером %bruhfunsettings_theme_highlight_or_ffff00%15x15%bruhfunsettings_theme_text_or_ffffe6% вокруг себя."
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Доступен в%bruhfunsettings_theme_primary_or_00ff00% Токен-магазине."
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    material: emerald_ore
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] donshop_red3"
+  g:
+    slot: 25
+    name: <gradient:#51E147:#A3FF32>● Цепной командный блок</gradient>
+    lore:
+      - "%bruhfunsettings_theme_primary_or_ff0000%৩%bruhfunsettings_theme_text_or_ffffe6% Радиус: %bruhfunsettings_theme_highlight_or_ffff00%25x25"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%При установке создаёт приват"
+      - "%bruhfunsettings_theme_text_or_ffffe6%размером %bruhfunsettings_theme_highlight_or_ffff00%25x25%bruhfunsettings_theme_text_or_ffffe6% вокруг себя."
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Выиграйте в <gradient:#51E147:#A3FF32>Лотерее</gradient>"
+      - "%bruhfunsettings_theme_text_or_ffffe6%через команду%bruhfunsettings_theme_highlight_or_ffff00% /lottery"
+      - "%bruhfunsettings_theme_text_or_ffffe6%или купите в%bruhfunsettings_theme_highlight_or_ffff00% /tshop"
+    material: chain_command_block
+  h:
+    slot: 36
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[BACK_OR_OPEN] main:help_main"

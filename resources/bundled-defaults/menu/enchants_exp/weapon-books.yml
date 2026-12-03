@@ -1,0 +1,1095 @@
+id: donshop:books_1
+provider: default
+type: CHEST
+size: 54
+title: '%bruhfunsettings_theme_primary_or_ff0000%&l❖ ${LO2}&lМагазин:%bruhfunsettings_theme_primary_or_ff0000% &lКниги'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+args:
+  LO2: '%bruhfunsettings_theme_accent_or_ff6600%'
+  LW2: '%bruhfunsettings_theme_text_or_ffffe6%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+items:
+  b:
+    name: ${RPN}
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    material: '%bruhfunsettings_theme_inner_material%'
+  d:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:default'
+    color: "#FF0000"
+  e:
+    name: "%bruhfunsettings_theme_highlight_or_ff0066%[✦]%bruhfunsettings_theme_accent_or_ff6600% Уникальные чары"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Чары, которых нет'
+      - '%bruhfunsettings_theme_text_or_ffffe6%в обычном Minecraft'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%21"
+    material: NETHER_STAR
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_6'
+  f:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚔]%bruhfunsettings_theme_accent_or_ff6600% Чары для Оружия"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Меч, топор, лук и арбалет'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%21"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%6"
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Раздел: %bruhfunsettings_theme_success_or_00ff00%[Открыт]"
+    material: NETHERITE_SWORD
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_1'
+  g:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚓]%bruhfunsettings_theme_accent_or_ff6600% Чары для Трезубца"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Трезубец'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%17"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%10"
+    material: TRIDENT
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_2'
+  h:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✶]%bruhfunsettings_theme_accent_or_ff6600% Чары для Булавы"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Булава'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%4"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%4"
+    material: MACE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_5'
+  i:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✠]%bruhfunsettings_theme_accent_or_ff6600% Чары для Брони"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Шлем, нагрудник, поножи'
+      - '%bruhfunsettings_theme_text_or_ffffe6%и ботинки'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%13"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%2"
+    material: NETHERITE_CHESTPLATE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_3'
+  j:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⛏]%bruhfunsettings_theme_accent_or_ff6600% Чары для Инструментов"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Кирка, топор, лопата,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%мотыга и удочка'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%14"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%7"
+    material: NETHERITE_PICKAXE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_4'
+  k:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[ℹ]%bruhfunsettings_theme_accent_or_ff6600% Справка"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Максимальные уровни чар'
+      - '%bruhfunsettings_theme_text_or_ffffe6%и проклятия'
+    material: KNOWLEDGE_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_7'
+  l:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Острота V"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Увеличивает урон в ближнем бою'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч, Топор, Трезубец"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%VII"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%2,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_p'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 2490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 2490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 sharpness:5'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  m:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Бич членистоногих V"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Больше урона паукам'
+      - '%bruhfunsettings_theme_text_or_ffffe6%и другим членистоногим'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч, Топор"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%X"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%990 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_q'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 990'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 990'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 bane_of_arthropods:5'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  n:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Небесная кара V"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Больше урона нежити'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч, Топор"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%X"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%990 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_r'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 990'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 990'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 smite:5'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  o:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Отдача II"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Сильнее отбрасывает'
+      - '%bruhfunsettings_theme_text_or_ffffe6%врага при ударе'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%II"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,290 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_s'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1290'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1290'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 knockback:2'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  p:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Заговор огня II"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Поджигает цель при ударе'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч, Трезубец"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%III"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_t'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 fire_aspect:2'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  q:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Добыча III"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Мобы оставляют'
+      - '%bruhfunsettings_theme_text_or_ffffe6%больше добычи'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%V"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_u'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 looting:3'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  r:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Разящий клинок III"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Усиливает размашистый удар'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%V"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_v'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 sweeping_edge:3'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  s:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Сила V"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Увеличивает урон стрел'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Лук"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%V"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_w'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 power:5'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  t:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Откидывание II"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Стрелы сильнее'
+      - '%bruhfunsettings_theme_text_or_ffffe6%отбрасывают цель'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Лук"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%II"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_x'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 punch:2'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  u:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Воспламенение"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Стрелы поджигают цель'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Лук"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%I"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_y'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 flame:1'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  v:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Бесконечность"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Стрелы не тратятся'
+      - '%bruhfunsettings_theme_text_or_ffffe6%при выстреле'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Лук"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%I"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_z'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 infinity:1'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  w:
+    name: "%bruhfunsettings_theme_highlight_or_ff0066%[✦]%bruhfunsettings_theme_accent_or_ff6600% Снайпер II"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Стрелы летят намного быстрее:'
+      - '%bruhfunsettings_theme_text_or_ffffe6%чем выше уровень, тем сильнее'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Лук"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%II"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,290 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_ac'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1290'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1290'
+        - '[CONSOLE] bruhfunenchantments book sniper 2 %player_name%'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  x:
+    name: "%bruhfunsettings_theme_highlight_or_ff0066%[✦]%bruhfunsettings_theme_accent_or_ff6600% Подрывник"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%При приземлении снаряда'
+      - '%bruhfunsettings_theme_text_or_ffffe6%есть шанс создать взрыв,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%не разрушающий блоки'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Лук, Трезубец"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%I"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,790 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_bc'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1790'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1790'
+        - '[CONSOLE] bruhfunenchantments book bomber %player_name%'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  y:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Тройной выстрел"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Выпускает три стрелы'
+      - '%bruhfunsettings_theme_text_or_ffffe6%за один выстрел'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Арбалет"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%I"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_cc'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 multishot:1'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  z:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Быстрая перезарядка II"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Арбалет заряжается быстрее'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Арбалет"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%II"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_i'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 quick_charge:2'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  aa:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Пронзающая стрела IV"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Стрела пробивает'
+      - '%bruhfunsettings_theme_text_or_ffffe6%несколько целей подряд'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Арбалет"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%X"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_j'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 piercing:4'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  ab:
+    name: "%bruhfunsettings_theme_highlight_or_ff0066%[✦]%bruhfunsettings_theme_accent_or_ff6600% Яд III"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Есть шанс, что при ударе'
+      - '%bruhfunsettings_theme_text_or_ffffe6%по игроку он получит эффект'
+      - '%bruhfunsettings_theme_text_or_ffffe6%Отравления на несколько секунд'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч, Трезубец"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%III"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%2,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_k'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 2490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 2490'
+        - '[CONSOLE] bruhfunenchantments book poison 3 %player_name%'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  ac:
+    name: "%bruhfunsettings_theme_highlight_or_ff0066%[✦]%bruhfunsettings_theme_accent_or_ff6600% Вампиризм II"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Есть шанс, что при ударе'
+      - '%bruhfunsettings_theme_text_or_ffffe6%вы получите эффект'
+      - '%bruhfunsettings_theme_text_or_ffffe6%Регенерации на несколько секунд'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Удар булавой с падения может'
+      - '%bruhfunsettings_theme_text_or_ffffe6%восстановить от 1 до 3 сердец'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч, Трезубец, Булава"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%II"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,790 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_l'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1790'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1790'
+        - '[CONSOLE] bruhfunenchantments book vampirism 2 %player_name%'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  ad:
+    name: "%bruhfunsettings_theme_highlight_or_ff0066%[✦]%bruhfunsettings_theme_accent_or_ff6600% Окисление II"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Броня врага ломается'
+      - '%bruhfunsettings_theme_text_or_ffffe6%быстрее от ваших ударов'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч, Трезубец"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%II"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%2,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_m'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 2490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 2490'
+        - '[CONSOLE] bruhfunenchantments book oxidation 2 %player_name%'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  ae:
+    name: "%bruhfunsettings_theme_highlight_or_ff0066%[✦]%bruhfunsettings_theme_accent_or_ff6600% Детекция III"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%При ударе по врагу есть шанс'
+      - '%bruhfunsettings_theme_text_or_ffffe6%наложить на него эффект'
+      - '%bruhfunsettings_theme_text_or_ffffe6%Свечения'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Меч, Трезубец"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%III"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%1,790 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_n'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1790'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 1790'
+        - '[CONSOLE] bruhfunenchantments book detection 3 %player_name%'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  af:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Проклятие утраты"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Предмет исчезает'
+      - '%bruhfunsettings_theme_text_or_ffffe6%при смерти владельца'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Любой предмет"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_danger_or_ff0000%[Не попадается]"
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ' %bruhfunsettings_theme_primary_or_00ff00%$%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_accent_or_00ff00%3,490 ТК'
+      - ' %bruhfunsettings_theme_primary_or_009900%⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК'
+      - '<st>%bruhfunsettings_theme_primary_or_ff0000%                         '
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить'
+      - '%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Купить без подтверждения'
+    material: ENCHANTED_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_books_1_o'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3490'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 3490'
+        - '[CONSOLE] essentials:give %player_name% enchanted_book 1 vanishing_curse:1'
+        - '[MESSAGE] %bruhfunsettings_theme_accent_or_009900%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+animation:
+  - tick: 0
+    opcodes:
+      - set: b 0,1,2,3,5,6,7,8,9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53
+      - set: d 4
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 37,38,39,40,41,42,43
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 28,29,30,31,32,33,34
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 19,20,21,22,23,24,25
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 10,11,12,13,14,15,16
+  - tick: 5
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: e 10
+      - set: f 11
+      - set: g 12
+      - set: h 13
+      - set: i 14
+      - set: j 15
+      - set: k 16
+  - tick: 6
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: l 19
+      - set: m 20
+      - set: n 21
+      - set: o 22
+      - set: p 23
+      - set: q 24
+      - set: r 25
+  - tick: 7
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: s 28
+      - set: t 29
+      - set: u 30
+      - set: v 31
+      - set: w 32
+      - set: x 33
+      - set: y 34
+  - tick: 8
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: z 37
+      - set: aa 38
+      - set: ab 39
+      - set: ac 40
+      - set: ad 41
+      - set: ae 42
+      - set: af 43

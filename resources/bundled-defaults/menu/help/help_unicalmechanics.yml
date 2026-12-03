@@ -1,0 +1,319 @@
+id: main:help_unicalmechanics
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:help>%bruhfunsettings_theme_title%0A<white>3D4z2E</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 5,6,7,8
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚒]%bruhfunsettings_theme_accent_or_ff6600% Новые крафты"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%❱❱%bruhfunsettings_theme_text_or_ffffe6% Крафты предметов:"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Чар. яблоко"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Элитры"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Пласт"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Трапка"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Явная пыль"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%  [И многое другое]"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] crafts"
+  b:
+    slot: 9
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Мистический Сундук"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Какие бывают виды:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#E65400>Богатый%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★%bruhfunsettings_theme_muted_or_8c8c8c%★★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#FB0000>Элитный%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★%bruhfunsettings_theme_muted_or_8c8c8c%★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <gradient:#ADFF00:#FF7400>Легендарный</gradient>%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★★%bruhfunsettings_theme_muted_or_8c8c8c%]"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Где призвать?"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Случайные координаты в мире"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Информация"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% От вида зависит ценность"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  хранящихся в сундуке ресурсов"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Можно купить в %bruhfunsettings_theme_primary_or_ff0000%/donshop mystic"
+    material: ender_chest
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] donshop mystic"
+  c:
+    slot: 10
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Смертельный вагон"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Уникальный, межсерверный"
+      - "%bruhfunsettings_theme_text_or_ffffe6% ивент"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Как попасть?"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% В %bruhfunsettings_theme_highlight_or_ffff00%16:00 %bruhfunsettings_theme_text_or_ffffe6%или%bruhfunsettings_theme_highlight_or_ffff00% 20:00"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  нужно отправиться на %bruhfunsettings_theme_primary_or_ff0000%/warp train"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  и зайти в вагон"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Информация"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Сохранение вещей при смерти"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Имеет несколько уровней"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% В конце придется сразиться с"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  финальный боссом"
+    material: dragon_head
+  d:
+    slot: 11
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Метеоритный дождь"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Какие бывают виды:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#EB996A>Солидный%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★%bruhfunsettings_theme_muted_or_8c8c8c%★★★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#E65400>Богатый%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★%bruhfunsettings_theme_muted_or_8c8c8c%★★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#FB0000>Элитный%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★%bruhfunsettings_theme_muted_or_8c8c8c%★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <gradient:#ADFF00:#FF7400>Легендарный</gradient>%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★★%bruhfunsettings_theme_muted_or_8c8c8c%]"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Где спавнится?"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Случайные координаты в мире"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Информация"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% От вида зависит ценность"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  хранящихся в сундуке ресурсов"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% От онлайна зависит количество"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  лута в сундуках"
+    material: fire_charge
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] event delay"
+  e:
+    slot: 12
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Сундук Смерти"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Какие бывают виды:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#E65400>Богатый%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★%bruhfunsettings_theme_muted_or_8c8c8c%★★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#FB0000>Элитный%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★%bruhfunsettings_theme_muted_or_8c8c8c%★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <gradient:#ADFF00:#FF7400>Легендарный</gradient>%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★★%bruhfunsettings_theme_muted_or_8c8c8c%]"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Где спавнится?"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% на %bruhfunsettings_theme_primary_or_ff0000%/warp deatharena"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Информация"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% От вида зависит ценность"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  хранящихся в сундуке ресурсов"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Появляется на %bruhfunsettings_theme_accent_or_ff6600%Арене смерти"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  Информация об арене — %bruhfunsettings_theme_primary_or_ff0000%/darena"
+    material: ender_chest
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] event delay"
+  f:
+    slot: 14,15,16,17
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚗]%bruhfunsettings_theme_accent_or_ff6600% Зелья и стрелы"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - "%bruhfunsettings_theme_text_or_ffffe6%[В донат-магазин]"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Создавайте на %bruhfunsettings_theme_primary_or_ff0000%наковальне"
+      - "%bruhfunsettings_theme_text_or_ffffe6%уникальные комбинации"
+      - "%bruhfunsettings_theme_text_or_ffffe6%зелий и стрел, объединяя"
+      - "%bruhfunsettings_theme_text_or_ffffe6%их друг с другом."
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%А если лень, зайдите"
+      - "%bruhfunsettings_theme_text_or_ffffe6%в %bruhfunsettings_theme_primary_or_ff0000%Доншоп%bruhfunsettings_theme_text_or_ffffe6%, где можно"
+      - "%bruhfunsettings_theme_text_or_ffffe6%купить готовые варианты"
+      - "%bruhfunsettings_theme_text_or_ffffe6%топовых бафов и дебафов"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] donshop:pvp_potions"
+  g:
+    slot: 18
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Маяк убийца"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Какие бывают виды:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#EB996A>Солидный%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★%bruhfunsettings_theme_muted_or_8c8c8c%★★★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#E65400>Богатый%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★%bruhfunsettings_theme_muted_or_8c8c8c%★★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#FB0000>Элитный%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★%bruhfunsettings_theme_muted_or_8c8c8c%★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <gradient:#ADFF00:#FF7400>Легендарный</gradient>%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★★%bruhfunsettings_theme_muted_or_8c8c8c%]"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Где спавнится?"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Случайные координаты в мире"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Информация"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% От вида зависит ценность"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  хранящихся в сундуках ресурсов"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Может иметь %bruhfunsettings_theme_primary_or_ff0000%Четыре сундука%bruhfunsettings_theme_text_or_ffffe6% с лутом"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Выдаёт %bruhfunsettings_theme_accent_or_ff6600%Монеты%bruhfunsettings_theme_text_or_ffffe6% игрокам поблизости"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Излучает %bruhfunsettings_theme_primary_or_ff0000%Зловредные эффекты"
+    material: beacon
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] event delay"
+  h:
+    slot: 19
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Вулкан"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Какие бывают виды:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#EB996A>Солидный%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★%bruhfunsettings_theme_muted_or_8c8c8c%★★★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#E65400>Богатый%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★%bruhfunsettings_theme_muted_or_8c8c8c%★★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <#FB0000>Элитный%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★%bruhfunsettings_theme_muted_or_8c8c8c%★]"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% <gradient:#ADFF00:#FF7400>Легендарный</gradient>%bruhfunsettings_theme_text_or_ffffe6% %bruhfunsettings_theme_muted_or_8c8c8c%[<#DEAD91>★★★★★%bruhfunsettings_theme_muted_or_8c8c8c%]"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Где спавнится?"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Случайные координаты в мире"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Информация"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% От вида зависит ценность"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  извергаемых ресурсов"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵ Извергает%bruhfunsettings_theme_text_or_ffffe6% ценные ресурсы,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  которые можно бегать и подбирать"
+    material: blaze_powder
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] event delay"
+  i:
+    slot: 20
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Адская резня"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Где спавнится?"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵%bruhfunsettings_theme_text_or_ffffe6% Отдельный мир, в который можно"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  %bruhfunsettings_theme_text_or_ffffe6% попасть через портал на спавне"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text_or_ffffe6% Информация"
+      - "%bruhfunsettings_theme_primary_or_ff0000%  ⏵ Спавнит%bruhfunsettings_theme_text_or_ffffe6% сильных мобов,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%  с которых падают монеты и ресы"
+    material: soul_lantern
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] event delay"
+  j:
+    slot: 21
+    name: "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_accent_or_ff6600% Как добраться до ивента?"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы узнать координаты"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000% ⏵%bruhfunsettings_theme_text_or_ffffe6% Большинство ивентов появляются"
+      - "%bruhfunsettings_theme_text_or_ffffe6%на %bruhfunsettings_theme_highlight_or_ffff00%случайных%bruhfunsettings_theme_text_or_ffffe6% координатах в мире"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000% ⏵%bruhfunsettings_theme_text_or_ffffe6% Узнать эти координаты можно"
+      - "%bruhfunsettings_theme_text_or_ffffe6%с помощью команды %bruhfunsettings_theme_primary_or_ff0000%/event gps"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000% ⏵%bruhfunsettings_theme_text_or_ffffe6% Для удобства можно использовать"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%Компас%bruhfunsettings_theme_text_or_ffffe6%, стрелка которого"
+      - "%bruhfunsettings_theme_text_or_ffffe6%будет указывать на место ивента"
+      - "%bruhfunsettings_theme_muted_or_8c8c8c%(После ввода команды /event gps)"
+    material: compass
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] event gps"
+  k:
+    slot: 23,24,25,26
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[৩]%bruhfunsettings_theme_accent_or_ff6600% Новые зачарования"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%❱❱%bruhfunsettings_theme_text_or_ffffe6% Расскажем о:"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Вампиризме"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Яде"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Окисление"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Бульдозере"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Пингере"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%  [И многое другое]"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] enchanter:description"
+  l:
+    slot: 27,28,29,30
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Сферы и талисманы"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - "%bruhfunsettings_theme_text_or_ffffe6%[В донат-магазин]"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Используйте сферы и талисманы"
+      - "%bruhfunsettings_theme_text_or_ffffe6%при каждом сражении, ведь"
+      - "%bruhfunsettings_theme_text_or_ffffe6%они %bruhfunsettings_theme_primary_or_ff0000%улучшают%bruhfunsettings_theme_text_or_ffffe6% Ваши навыки"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и увеличивают шансы на победу."
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] donshop:pvp_talismans"
+  m:
+    slot: 32,33,34,35
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✶]%bruhfunsettings_theme_accent_or_ff6600% Боевой пропуск%bruhfunsettings_theme_muted_or_8c8c8c% (/bp) "
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Выполняй ежедневные и"
+      - "%bruhfunsettings_theme_text_or_ffffe6%еженедельные задания"
+      - "%bruhfunsettings_theme_primary_or_ff0000%в обмен на крутые награды"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] bp"
+  n:
+    slot: 36
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[BACK_OR_OPEN] main:help"

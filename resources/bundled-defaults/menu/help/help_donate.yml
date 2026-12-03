@@ -1,0 +1,135 @@
+id: main:help_donate
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:help>%bruhfunsettings_theme_title%0A<white>3P4z2Q</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 5,6,7,8
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[❤]%bruhfunsettings_theme_accent_or_ff6600% Описание привилегий"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Привилегии позволят Вам"
+      - "%bruhfunsettings_theme_primary_or_ff0000%быстрее%bruhfunsettings_theme_text_or_ffffe6% развиться,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%сделать игру комфортнее,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%интереснее и эпичнее."
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] donate"
+  b:
+    slot: 14,15,16,17
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✶]%bruhfunsettings_theme_accent_or_ff6600% Кейсы"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы изучить"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Мы %bruhfunsettings_theme_primary_or_ff0000%реформировали%bruhfunsettings_theme_text_or_ffffe6% кейсы"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и вот что подготовили:"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Более 10 видов кейсов."
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Убрали всё лишнее."
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Оставили толькое лучшее."
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Интерактивные анимации."
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] case:main"
+  c:
+    slot: 23,24,25,26
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Привилегии за монеты"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Теперь донат можно купить"
+      - "%bruhfunsettings_theme_text_or_ffffe6%за %bruhfunsettings_theme_primary_or_ff0000%игровую валюту%bruhfunsettings_theme_text_or_ffffe6%!"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Выставите своё предложение"
+      - "%bruhfunsettings_theme_text_or_ffffe6%на бирже %bruhfunsettings_theme_highlight_or_ffff00%Донмаркета%bruhfunsettings_theme_text_or_ffffe6% и,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%возможно, кто-нибудь купит"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Вам донат в обмен на монеты."
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[MESSAGE] ${C_O}[i] ${C_W}В будущем"
+  d:
+    slot: 32,33,34,35
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Донат-меню"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%В этом меню можно наглядно"
+      - "%bruhfunsettings_theme_text_or_ffffe6%изучить %bruhfunsettings_theme_primary_or_ff0000%способности%bruhfunsettings_theme_text_or_ffffe6% донатеров"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и использовать их на сервере."
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] donmenu"
+  e:
+    slot: 36
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:help"
+  f:
+    slot: 41,42,43,44
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⛁]%bruhfunsettings_theme_accent_or_ff6600% Токены"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы изучить"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%Донат-Валюта%bruhfunsettings_theme_text_or_ffffe6% сервера,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%за которую можно купить"
+      - "%bruhfunsettings_theme_text_or_ffffe6%почти всё: %bruhfunsettings_theme_accent_or_ff6600%Кит-Наборы%bruhfunsettings_theme_text_or_ffffe6%,"
+      - "%bruhfunsettings_theme_accent_or_ff6600%Донат-Вещи%bruhfunsettings_theme_text_or_ffffe6%, %bruhfunsettings_theme_primary_or_ff0000%Кейсы%bruhfunsettings_theme_text_or_ffffe6% и т.д"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] tshop"

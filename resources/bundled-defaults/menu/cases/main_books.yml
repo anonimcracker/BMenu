@@ -1,0 +1,201 @@
+id: case:main_books
+provider: default
+type: chest
+size: 36
+title: "<font:minecraft:case>%bruhfunsettings_theme_title%0Q<white>1C1F2z2S</white></font>"
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  free:
+    slot: 4
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Бесплатные кейсы"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы посмотреть"
+    model_data: {floats: 3.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[PLAYER] free'
+  books_main:
+    slot: 0,1,2,3,9,10,11,12,18,19,20,21,27,28,29
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с чар. Книгами"
+    lore:
+      - "%bruhfunsettings_theme_accent% ➥ Нажмите%bruhfunsettings_theme_text%, чтобы посмотреть"
+      - ""
+      - "%bruhfunsettings_theme_text%В этом Кейсе выпадает"
+      - "%bruhfunsettings_theme_text%много самых различных"
+      - "%bruhfunsettings_theme_text%чародейских книг"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:preview_books'
+  books_help:
+    slot: 30
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с чар. Книгами"
+    lore:
+      - "%bruhfunsettings_theme_accent% ➥ Нажмите%bruhfunsettings_theme_text%, чтобы посмотреть"
+      - ""
+      - "%bruhfunsettings_theme_text%В этом Кейсе выпадает"
+      - "%bruhfunsettings_theme_text%много самых различных"
+      - "%bruhfunsettings_theme_text%чародейских книг"
+    model_data: {floats: 27.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:preview_books'
+  donate:
+    slot: 5
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Привилегиями"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 7.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main'
+  tokens:
+    slot: 6
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Токенами"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 5.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_tokens'
+  money:
+    slot: 7
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Монетами"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 9.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_money'
+  default:
+    slot: 8
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Обычный кейс"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 2.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_default'
+  resurses:
+    slot: 13
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Ресурсами"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 4.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_resurses'
+  spheres:
+    slot: 14
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс со Сферами"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 41.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_spheres'
+  talismans:
+    slot: 15
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Талисманами"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 42.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_talismans'
+  weapons:
+    slot: 16
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Оружием"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 10.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_weapons'
+  armor:
+    slot: 17
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Бронёй"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 11.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_armor'
+  tools:
+    slot: 22
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Инструментами"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 12.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_tools'
+  eggs:
+    slot: 23
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Яйцами призыва"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 39.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_eggs'
+  books_btn:
+    slot: 24
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с чар. Книгами"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 8.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+  skins:
+    slot: 25
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс со Скинами"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 40.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_skins'
+  trim:
+    slot: 26
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent% Кейс с Отделками для брони"
+    lore: "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы выбрать"
+    model_data: {floats: 43.0, flags: [], colors: [], strings: []}
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main_trim'

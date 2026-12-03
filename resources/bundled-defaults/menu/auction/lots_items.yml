@@ -1,0 +1,88 @@
+item_info_lore: &info
+  - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+  - "%bruhfunsettings_theme_primary_or_ff0000%$%bruhfunsettings_theme_text_or_ffffe6% Ценa:%bruhfunsettings_theme_highlight_or_ffff00% $%bruhfunsettings_theme_highlight_or_ffff00%{price}"
+  - "%bruhfunsettings_theme_primary_or_ff0000%⭐%bruhfunsettings_theme_text_or_ffffe6% Продавец:%bruhfunsettings_theme_accent_or_ff6600% {seller_name}"
+  - "%bruhfunsettings_theme_primary_or_ff0000%⟲%bruhfunsettings_theme_text_or_ffffe6% Истeкaeт:%bruhfunsettings_theme_accent_or_ff6600% {expires} "
+  - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+
+vault_lot:
+  lore:
+    - '{item_lore}'
+    - '%bruhfunsettings_theme_accent_or_ff6600% ➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы %bruhfunsettings_theme_success_or_00ff00%забрать'
+    - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    - '%bruhfunsettings_theme_primary_or_ff0000%$%bruhfunsettings_theme_text_or_ffffe6% Ценa:%bruhfunsettings_theme_highlight_or_ffff00% $%bruhfunsettings_theme_highlight_or_ffff00%{price}'
+    - "%bruhfunsettings_theme_primary_or_ff0000%●%bruhfunsettings_theme_text_or_ffffe6% Статус: %bruhfunsettings_theme_accent_or_ff6600%{lot_status}"
+    - '%bruhfunsettings_theme_primary_or_ff0000%⟲%bruhfunsettings_theme_text_or_ffffe6% Истeкaeт:%bruhfunsettings_theme_accent_or_ff6600% {expires} '
+    - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+  on_click:
+    - take_lot: ''
+
+sold:
+  name: "%bruhfunsettings_theme_danger_or_ff0066%Товар не актуален"
+  material: gray_dye
+  lore:
+    - "%bruhfunsettings_theme_accent_or_ff6600% ➥ Причина:%bruhfunsettings_theme_text_or_ffffe6% Продано"
+    - ""
+    - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    - "%bruhfunsettings_theme_primary_or_ff0000%✦%bruhfunsettings_theme_text_or_ffffe6% Товар: %bruhfunsettings_theme_accent_or_ff6600%{item_name_no_colors}"
+    - "%bruhfunsettings_theme_primary_or_ff0000%$%bruhfunsettings_theme_text_or_ffffe6% Ценa:%bruhfunsettings_theme_highlight_or_ffff00% $%bruhfunsettings_theme_highlight_or_ffff00%{price}"
+    - "%bruhfunsettings_theme_primary_or_ff0000%⭐%bruhfunsettings_theme_text_or_ffffe6% Продавец: %bruhfunsettings_theme_accent_or_ff6600%{seller_name}"
+    - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+  all_flags: true
+  on_click:
+    - '%bruhfunsettings_theme_danger_or_ff0066%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Этот товар не актуален!'
+    - sound: 'block.note_block.basedrum 1 1'
+
+owned:
+  lore:
+    - '{item_lore}'
+    - '%bruhfunsettings_theme_accent_or_ff6600% ➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы %bruhfunsettings_theme_success_or_00ff00%забрать'
+    - *info
+  on_click:
+    - take_lot: ''
+
+one:
+  lore:
+    - '{item_lore}'
+    - '%bruhfunsettings_theme_accent_or_ff6600% ➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы %bruhfunsettings_theme_success_or_00ff00%купить'
+    - *info
+  on_swap_offhand_click:
+    - '[open_buy_menu]'
+  on_left_click:
+    - '[open_buy_menu]'
+  on_shift_left_click:
+    - '[quick_buy]'
+    - delay: '1 [research]'
+  on_right_click:
+    - '[open_seller_lots]'
+
+container:
+  lore:
+    - '{item_lore}'
+    - '%bruhfunsettings_theme_accent_or_ff6600% ➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы %bruhfunsettings_theme_success_or_00ff00%купить'
+    - *info
+  on_swap_offhand_click:
+    - '[open_container_preview]'
+  on_left_click:
+    - '[open_container_preview]'
+  on_shift_left_click:
+    - '[open_container_preview]'
+  on_right_click:
+    - '[open_container_preview]'
+  on_shift_right_click:
+    - '[open_container_preview]'
+
+many:
+  lore:
+    - '{item_lore}'
+    - '%bruhfunsettings_theme_accent_or_ff6600% ➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы %bruhfunsettings_theme_success_or_00ff00%купить'
+    - *info
+  on_swap_offhand_click:
+    - '[open_buy_menu]'
+  on_left_click:
+    - '[open_buy_menu]'
+  on_shift_left_click:
+    - '[quick_buy]'
+    - delay: '1 [research]'
+  on_right_click:
+    - '[open_seller_lots]'

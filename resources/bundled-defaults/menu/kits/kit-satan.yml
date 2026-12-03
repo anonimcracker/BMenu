@@ -1,0 +1,200 @@
+id: kitdetail:satana
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1T2z<font:minecraft:default>󏽽<font:minecraft:title>Набор Сатаны</font></font></font>
+items:
+  i0:
+    slot: 6
+    material: enchanted_golden_apple
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зачарованное золотое яблоко</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+    enchantment_glint_override: true
+  i1:
+    slot: 7
+    material: golden_apple
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотое яблоко</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i2:
+    slot: 8
+    material: ender_pearl
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Эндер-жемчуг</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+  i3:
+    slot: 9
+    material: chorus_fruit
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Плод хоруса</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i4:
+    slot: 10
+    material: end_crystal
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Кристалл Энда</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+    enchantment_glint_override: true
+  i5:
+    slot: 11,12,13
+    material: totem_of_undying
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Тотем бессмертия</gradient>"
+    lore: []
+  i6:
+    slot: 14,15
+    material: experience_bottle
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Пузырёк опыта</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+    enchantment_glint_override: true
+  i7:
+    slot: 16
+    material: potion
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+    potion_contents:
+      strength: 1800 2
+    color: "#7000C2"
+    max_stack_size: 64
+  i8:
+    slot: 17
+    material: potion
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+    potion_contents:
+      instant_health: 0 1
+    color: "#FF170F"
+    max_stack_size: 64
+  i9:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:paid"
+  i10:
+    slot: 50,51,52
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00ff00%[Купить набор]"
+    lore:
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_primary_or_00ff00%24,900 ТК"
+      - "%bruhfunsettings_theme_accent_or_009900% ⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] confirm:donkits_1"
+  i11:
+    slot: 1
+    material: netherite_chestplate
+    name: <b><gradient:#DA0000:#FA5F00>\\\\ Нагрудн</gradient><#FD6900>ик<gradient:#FA5F00:#DA0000> Сатаны //</gradient>
+    lore:
+      - <#DA0000>[<#DD0A00>★<#E11300>]<#E31D00> <#E72600>О<#EA3000>р<#ED3A00>и<#F14300>г<#F44D00>и<#F75600>н<#FA6000>а<#FC6600>ль<#FA6000>н<#F75600>ы<#F44D00>й<#F14300> <#ED3A00>п<#EA3000>р<#E72600>е<#E31D00>д<#E11300>м<#DD0A00>е<#DA0000>т
+    enchantments:
+      protection: 5
+      unbreaking: 5
+      mending: 1
+      thorns: 3
+    damage: 0
+  i12:
+    slot: 53
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Следующий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:lutatel"
+  i13:
+    slot: 0
+    material: netherite_helmet
+    name: <b><gradient:#DA0000:#FC6600>\\\\ Шлем С</gradient><#FA6100>а<gradient:#F55300:#DA0000>таны //</gradient>
+    lore:
+      - <#DA0000>[<#DD0A00>★<#E11300>]<#E31D00> <#E72600>О<#EA3000>р<#ED3A00>и<#F14300>г<#F44D00>и<#F75600>н<#FA6000>а<#FC6600>ль<#FA6000>н<#F75600>ы<#F44D00>й<#F14300> <#ED3A00>п<#EA3000>р<#E72600>е<#E31D00>д<#E11300>м<#DD0A00>е<#DA0000>т
+    enchantments:
+      protection: 5
+      respiration: 3
+      mending: 1
+      aqua_affinity: 1
+      thorns: 3
+      unbreaking: 5
+    damage: 0
+  i14:
+    slot: 2
+    material: netherite_leggings
+    name: <b><gradient:#DA0000:#FD6700>\\\\ Поножи </gradient><#FB6200>С<gradient:#F75500:#DA0000>атаны //</gradient>
+    lore:
+      - <#DA0000>[<#DD0A00>★<#E11300>]<#E31D00> <#E72600>О<#EA3000>р<#ED3A00>и<#F14300>г<#F44D00>и<#F75600>н<#FA6000>а<#FC6600>ль<#FA6000>н<#F75600>ы<#F44D00>й<#F14300> <#ED3A00>п<#EA3000>р<#E72600>е<#E31D00>д<#E11300>м<#DD0A00>е<#DA0000>т
+    enchantments:
+      protection: 5
+      unbreaking: 5
+      mending: 1
+      thorns: 3
+    damage: 0
+  i15:
+    slot: 4
+    material: netherite_sword
+    name: <b><gradient:#DA0000:#F85800>\\\\ Меч </gradient><#FD6700>Са<gradient:#F85800:#DA0000>таны //</gradient>
+    lore:
+      - <#DA0000>[<#DD0A00>★<#E11300>]<#E31D00> <#E72600>О<#EA3000>р<#ED3A00>и<#F14300>г<#F44D00>и<#F75600>н<#FA6000>а<#FC6600>ль<#FA6000>н<#F75600>ы<#F44D00>й<#F14300> <#ED3A00>п<#EA3000>р<#E72600>е<#E31D00>д<#E11300>м<#DD0A00>е<#DA0000>т
+    enchantments:
+      unbreaking: 5
+      sweeping_edge: 3
+      looting: 5
+      sharpness: 7
+      fire_aspect: 2
+    damage: 0
+  i16:
+    slot: 5
+    material: bow
+    name: <b><gradient:#DA0000:#F85800>\\\\ Лук </gradient><#FD6700>Са<gradient:#F85800:#DA0000>таны //</gradient>
+    lore:
+      - <#DA0000>[<#DD0A00>★<#E11300>]<#E31D00> <#E72600>О<#EA3000>р<#ED3A00>и<#F14300>г<#F44D00>и<#F75600>н<#FA6000>а<#FC6600>ль<#FA6000>н<#F75600>ы<#F44D00>й<#F14300> <#ED3A00>п<#EA3000>р<#E72600>е<#E31D00>д<#E11300>м<#DD0A00>е<#DA0000>т
+    enchantments:
+      unbreaking: 3
+      infinity: 1
+      power: 5
+      flame: 1
+    damage: 0
+  i17:
+    slot: 3
+    material: netherite_boots
+    name: <b><gradient:#DA0000:#FD6800>\\\\ Ботинки </gradient><#F95D00>С<gradient:#F55200:#DA0000>атаны //</gradient>
+    lore:
+      - <#DA0000>[<#DD0A00>★<#E11300>]<#E31D00> <#E72600>О<#EA3000>р<#ED3A00>и<#F14300>г<#F44D00>и<#F75600>н<#FA6000>а<#FC6600>ль<#FA6000>н<#F75600>ы<#F44D00>й<#F14300> <#ED3A00>п<#EA3000>р<#E72600>е<#E31D00>д<#E11300>м<#DD0A00>е<#DA0000>т
+    enchantments:
+      protection: 5
+      mending: 1
+      feather_falling: 4
+      unbreaking: 5
+      thorns: 3
+      soul_speed: 3
+    damage: 0
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

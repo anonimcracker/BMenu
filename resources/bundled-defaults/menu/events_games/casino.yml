@@ -1,0 +1,113 @@
+id: main:casino
+provider: default
+type: chest
+size: 45
+title: '%bruhfunsettings_theme_primary_or_ff0000%<b>● ${C_O}<b>Казино'
+args:
+  C_O: '%bruhfunsettings_theme_accent%'
+  C_W: '%bruhfunsettings_theme_text%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+        - '[SET_PARAM] C_O <#D74444>'
+        - '[SET_PARAM] C_W <#C3C3A9>'
+        - '[SET_PARAM] RP black'
+        - '[SET_PARAM] OP black'
+        - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+        - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  b:
+    name: ${RPN}
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    lore: []
+    material: '%bruhfunsettings_theme_inner_material%'
+  harvest:
+    name: '%bruhfunsettings_theme_primary_or_d51515%[⚘] ${C_O}Урожай'
+    lore:
+    - ${C_O} ➥ Нажмите${C_W}, чтобы играть
+    - ''
+    - ${C_W}Засейте грядки и узнайте,
+    - '${C_W}какой урожай взойдёт: он может'
+    - ${C_W}приумножить Вашу ставку или засохнуть на корню!
+    material: wheat
+    on_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] games harvest'
+  treasure:
+    name: '%bruhfunsettings_theme_primary_or_d51515%[$] ${C_O}Кладоискатель'
+    lore:
+    - ${C_O} ➥ Нажмите${C_W}, чтобы играть
+    - ''
+    - ${C_W}Мы спрятали от Вас различные
+    - ${C_W}ценные ресурсы, найдя которые,
+    - ${C_W}Вы сможете разбогатеть, но,
+    - ${C_W}если наткнетесь на динамит,
+    - ${C_W}в миг все потеряете!
+    material: tnt
+    on_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] games treasure'
+  horse:
+    name: '%bruhfunsettings_theme_primary_or_d51515%[$] ${C_O}Конные скачки'
+    lore:
+    - ${C_O} ➥ Нажмите${C_W}, чтобы играть
+    - ''
+    - ${C_W}Захватывающая азартная игра,
+    - ${C_W}позволяющая заработать на своей
+    - ${C_W}лошадке, если та придет к финишу
+    - ${C_W}быстрее всех!
+    material: leather_horse_armor
+    color: '#FF6600'
+    all_flags: true
+    on_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] games horse'
+animation:
+- tick: 0
+  opcodes:
+  - set: b 0,1,7,8,9,17,18,26,27,35,36,37,43,44
+- tick: 1
+  opcodes:
+  - set: c 38,39,40,41,42
+  - sound: BLOCK_GLASS_PLACE 1.0 1.0
+- tick: 2
+  opcodes:
+  - sound: BLOCK_GLASS_PLACE 1.0 1.0
+- tick: 3
+  opcodes:
+  - set: c 28,29,30,31,32,33,34
+  - sound: BLOCK_GLASS_PLACE 1.0 1.0
+- tick: 4
+  opcodes:
+  - set: c 19,20,21,22,23,24,25
+- tick: 5
+  opcodes:
+  - set: c 10,11,12,13,14,15,16
+  - sound: BLOCK_GLASS_PLACE 1.0 1.0
+- tick: 6
+  opcodes:
+  - sound: BLOCK_GLASS_PLACE 1.0 1.0
+- tick: 7
+  opcodes:
+  - set: c 2,3,4,5,6
+- tick: 8
+  opcodes:
+  - set: harvest 21
+  - set: treasure 22
+  - set: horse 23

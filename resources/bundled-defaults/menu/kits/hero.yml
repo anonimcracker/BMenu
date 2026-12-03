@@ -1,0 +1,73 @@
+id: kits:hero
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:donmenu><white>0B1P1W2z<font:minecraft:default>󏾁<font:minecraft:title>Набор Героя</font></font></font>
+items:
+  i0:
+    slot: 8
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✘]%bruhfunsettings_theme_accent_or_ff6600% Закрыть"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:free"
+  i1:
+    slot: 28
+    material: netherite_sword
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Пвп набор"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    damage: 0
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:hero_pvp"
+  i2:
+    slot: 30
+    material: potion
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Ивент набор"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    color: "#FFFFFF"
+    all_flags: true
+    max_stack_size: 64
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:hero_event"
+  i3:
+    slot: 32
+    material: emerald
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор драгоценностей"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:hero_gems"
+  i4:
+    slot: 34
+    material: tnt
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Рейд набор"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:hero_raid"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

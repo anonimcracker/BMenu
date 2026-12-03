@@ -1,0 +1,169 @@
+id: kitdetail:knyaz_raid
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1S2z<font:minecraft:default>󏾃<font:minecraft:title>Набор Рейд</font></font></font>
+items:
+  i0:
+    slot: 1
+    material: tnt
+    amount: 10
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Динамит</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x10"
+    lore: []
+  i1:
+    slot: 2
+    material: obsidian
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Обсидиан</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i2:
+    slot: 3
+    material: flint_and_steel
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Огниво</gradient>"
+    lore: []
+    damage: 0
+  i3:
+    slot: 4
+    material: redstone_block
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоуновый блок</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+  i4:
+    slot: 5
+    material: stone
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Камень</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i5:
+    slot: 6
+    material: piston
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Поршень</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+  i6:
+    slot: 7
+    material: bow
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Лук</gradient>"
+    lore: []
+    enchantments:
+      flame: 1
+      infinity: 1
+    damage: 0
+  i7:
+    slot: 8
+    material: arrow
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Стрела</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+  i8:
+    slot: 9
+    material: creeper_spawn_egg
+    amount: 2
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Яйцо призыва крипера</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x2"
+    lore: []
+  i9:
+    slot: 0
+    material: tnt
+    amount: 3
+    name: <dark_red>[★]<red> TNT - TIER <gray>WHITE
+    lore:
+      - <blue>Этот динамит взрывается
+      - <blue>в 10 раз сильнее обычного
+  i10:
+    slot: 10
+    material: sand
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Песок</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i11:
+    slot: 11
+    material: diamond_pickaxe
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазная кирка</gradient>"
+    lore: []
+    enchantments:
+      efficiency: 5
+      unbreaking: 3
+    damage: 0
+  i12:
+    slot: 12
+    material: potion
+    amount: 3
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x3"
+    lore: []
+    potion: long_invisibility
+    max_stack_size: 64
+  i13:
+    slot: 13
+    material: potion
+    amount: 3
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x3"
+    lore: []
+    potion_contents:
+      night_vision: 7200 0
+    max_stack_size: 64
+  i14:
+    slot: 45
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Предыдущий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:knyaz_gems"
+  i15:
+    slot: 46,47,48
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00FF00%[Получить набор]"
+    lore:
+      - "%bruhfungreatkits_status_knyaz_raid%"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[PLAYER] kit knyaz_raid"
+        - "[CONSOLE] lp user %player_name% permission settemp kit.knyaz_raid.cd true 1d"
+        - "[CLOSE]"
+  i16:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:knyaz"
+  i17:
+    slot: 53
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Следующий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:knyaz_resources"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

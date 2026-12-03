@@ -1,0 +1,94 @@
+id: confirm:donshop_money_d
+provider: default
+type: chest
+size: 27
+title: '<font:minecraft:ts>%bruhfunsettings_theme_title%0B<white>1E2z2L</white></font>'
+args:
+  ERR_TOK: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  K_BUY: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_CN: '%bruhfunsettings_theme_primary%'
+  K_PANE: '%bruhfunsettings_theme_confirm_name%'
+  K_SEP: '%bruhfunsettings_theme_primary_or_ff0000%'
+  K_GR: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_GR2: '%bruhfunsettings_theme_accent_or_009900%'
+  K_GR3: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_GR4: '%bruhfunsettings_theme_accent_or_009900%'
+  K_W: '%bruhfunsettings_theme_text_or_ffffe6%'
+  TITLE: '%bruhfunsettings_theme_modifier_title_primary%&l＄ %bruhfunsettings_theme_modifier_title_text%&lПодтверждение покупки'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] TITLE <b><#D51515>﹩<#D74444> Подтверждение покупки'
+          - '[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] K_BUY &#009933'
+          - '[SET_PARAM] K_CN &#D51515'
+          - '[SET_PARAM] K_PANE <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] K_SEP &#D51515'
+          - '[SET_PARAM] K_GR &#D74444'
+          - '[SET_PARAM] K_GR2 &#D74444'
+          - '[SET_PARAM] K_GR3 &#D74444'
+          - '[SET_PARAM] K_GR4 &#D74444'
+          - '[SET_PARAM] K_W &#C3C3A9'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  panel_cancel:
+    slot: 6,7,8,15,16,17,24,25,26
+    name: ${K_CN}[Отменить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] ENTITY_VILLAGER_NO'
+        - '[BACK]'
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отменить"
+  panel_buy:
+    slot: 0,1,2,9,10,11,18,19,20
+    name: ${K_BUY}[Купить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 2340'
+          deny_commands:
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[BACK]'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 2340'
+        - '[CONSOLE] eco give %player_name% 875000'
+        - '[MESSAGE] ${K_GR4}[✔] ${K_GR3}Успешная покупка!'
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[BACK]'
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы подтвердить покупку"
+  preview:
+    slot: 13
+    material: gold_ingot
+    name: '%bruhfunsettings_theme_primary%[$] %bruhfunsettings_theme_accent_or_FF6600%Монеты %bruhfunsettings_theme_accent_or_FFFF00%$875,000'
+    lore:
+      - ${K_W}Вы получите %bruhfunsettings_theme_highlight_or_FFFF00%$875,000
+      - ${K_W}на счёт вашего баланса
+      - '${K_SEP}&m                        '
+      - ' ${K_GR}$ ${K_W}Цена: ${K_GR}2340 ТК'
+      - ' ${K_GR2}⛁ ${K_W}Баланс: ${K_GR2}%playerpoints_points% ТК'
+      - '${K_SEP}&m                        '

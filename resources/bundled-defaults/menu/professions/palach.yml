@@ -1,0 +1,77 @@
+id: main:palach
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:npc>%bruhfunsettings_theme_title%0N<white>1C2z2E</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 11
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Голова Зомби"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    material: zombie_head
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:palach_zombie"
+  b:
+    slot: 13
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Череп Скелета"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    material: skeleton_skull
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:palach_skeleton"
+  c:
+    slot: 15
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Голова Крипера"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    material: creeper_head
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:palach_creeper"
+  d:
+    slot: 29
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Череп Визер-скелета"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    material: wither_skeleton_skull
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:palach_wither_skeleton"
+  e:
+    slot: 31
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Голова Дракона"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    material: dragon_head
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:palach_dragon"
+  f:
+    slot: 33
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Голова Пиглина"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    material: piglin_head
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:palach_piglin"

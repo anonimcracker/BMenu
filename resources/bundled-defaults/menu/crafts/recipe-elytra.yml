@@ -1,0 +1,69 @@
+id: crafts:Kraft-Elitry
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:craft>%bruhfunsettings_theme_title%0A<white>1D2z2E</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  a:
+    slot: 11,13
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Огненный порошок</gradient>'
+    lore: []
+    material: blaze_powder
+  b:
+    slot: 12
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Череп визер-скелета</gradient>'
+    lore: []
+    material: wither_skeleton_skull
+  c:
+    slot: 20,22,29,31
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Перо</gradient>'
+    lore: []
+    material: feather
+  d:
+    slot: 21
+    damage: 0
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный нагрудник</gradient>'
+    lore: ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы открыть рецепт'
+    material: diamond_chestplate
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] crafts:Kraft-Izumrudnyy-nagrudnik'
+  e:
+    slot: 25
+    damage: 0
+    name: '%bruhfunsettings_theme_primary%[⚒]%bruhfunsettings_theme_accent% Элитры'
+    lore:
+    - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы скрафтить'
+    - ''
+    - '%bruhfunsettings_theme_accent%❖%bruhfunsettings_theme_text% Требуется:'
+    - ' %bruhfuncraftutil_mark_Kraft-Elitry_1%%bruhfunsettings_theme_text% Перо%bruhfunsettings_theme_highlight_or_ffff00% x4'
+    - ' %bruhfuncraftutil_mark_Kraft-Elitry_2%%bruhfunsettings_theme_text% Огненный порошок%bruhfunsettings_theme_highlight_or_ffff00% x2'
+    - ' %bruhfuncraftutil_mark_Kraft-Elitry_3%%bruhfunsettings_theme_text% Череп визер-скелета%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    - ' %bruhfuncraftutil_mark_Kraft-Elitry_4%%bruhfunsettings_theme_text% Алмазный нагрудник%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    tick_speed: 20
+    on_tick: '[update]'
+    material: elytra
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] bruhfuncraftutil Kraft-Elitry'
+  f:
+    slot: 36
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[BACK_OR_OPEN] crafts:Ekipirovka'

@@ -1,0 +1,147 @@
+id: else:gercog
+provider: default
+type: CHEST
+size: 27
+title: '%bruhfunsettings_theme_primary_or_ff0000%&l●${LO}&l Выберите:'
+args:
+  LO: '%bruhfunsettings_theme_accent%'
+  LW: '%bruhfunsettings_theme_text%'
+  RP: red
+  OP: orange
+  M_RW2: '%bruhfunsettings_theme_primary%[✘] Ошибка! ${LW}Награда уже получена'
+  M_WAIT: '%bruhfunsettings_theme_primary%[✘] Ошибка! ${LW}Подождите %bruhfunsettings_theme_highlight_or_ffff00%%expirytime_permission_free.kit%'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+        - '[SET_PARAM] M_RW2 <#D51515>[✘] Ошибка! ${LW}Награда уже получена'
+        - '[SET_PARAM] M_WAIT <#D51515>[✘] Ошибка! ${LW}Подождите <#D74444>%expirytime_permission_free.kit%'
+        - '[SET_PARAM] LO &#D74444'
+        - '[SET_PARAM] LW &#C3C3A9'
+        - '[SET_PARAM] RP black'
+        - '[SET_PARAM] OP black'
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  b:
+    name: '%bruhfunsettings_theme_outer_name%'
+    material: red_stained_glass_pane
+  c:
+    name: '%bruhfunsettings_theme_inner_name%'
+    material: orange_stained_glass_pane
+  d:
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚔]${LO} Герцог + 1,000,000 ТК'
+    lore:
+    - ${LO} ➥ Нажмите${LW}, чтобы получить
+    item_flags:
+    - HIDE_ENCHANTS
+    - HIDE_ATTRIBUTES
+    - HIDE_UNBREAKABLE
+    - HIDE_DESTROYS
+    - HIDE_PLACED_ON
+    - HIDE_ADDITIONAL_TOOLTIP
+    - HIDE_DYE
+    material: EMERALD
+    on_left_click:
+      requirements:
+      - check: '!has free.gercog'
+      deny_commands:
+      - '[MESSAGE] ${M_RW2}'
+      - '[CLOSE]'
+      commands:
+      - '[CONSOLE] lp user %player_name% permission set free.gercog'
+      - '[CONSOLE] lp user %player_name% parent add gercog'
+      - '[CONSOLE] p give %player_name% 1000000'
+      - '[CLOSE]'
+  e:
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚔]${LO} Набор ПВП'
+    lore:
+    - ${LO} ➥ Нажмите${LW}, чтобы получить
+    item_flags:
+    - HIDE_ENCHANTS
+    - HIDE_ATTRIBUTES
+    - HIDE_UNBREAKABLE
+    - HIDE_DESTROYS
+    - HIDE_PLACED_ON
+    - HIDE_ADDITIONAL_TOOLTIP
+    - HIDE_DYE
+    material: NETHERITE_SWORD
+    on_left_click:
+      requirements:
+      - check: '!has free.kit'
+      deny_commands:
+      - '[MESSAGE] ${M_WAIT}'
+      - '[CLOSE]'
+      commands:
+      - '[CONSOLE] lp user %player_name% permission settemp free.kit true 5m'
+      - '[CONSOLE] givekit pvp %player_name%'
+      - '[CLOSE]'
+animation:
+- tick: 0
+  opcodes:
+  - set: b 0
+  - set: b 1
+  - set: b 7
+  - set: b 8
+  - set: b 9
+  - set: b 17
+  - set: b 18
+  - set: b 19
+  - set: b 25
+  - set: b 26
+  - sound: minecraft:block.glass.place 1.0 1.0
+- tick: 1
+  opcodes:
+  - set: c 20
+  - set: c 21
+  - set: c 22
+  - set: c 23
+  - set: c 24
+  - sound: minecraft:block.glass.place 1.0 1.0
+- tick: 2
+  opcodes:
+  - set: c 10
+  - set: c 11
+  - set: c 12
+  - set: c 13
+  - set: c 14
+  - set: c 15
+  - set: c 16
+  - sound: minecraft:block.glass.place 1.0 1.0
+- tick: 3
+  opcodes:
+  - set: c 2
+  - set: c 3
+  - set: c 4
+  - set: c 5
+  - set: c 6
+  - sound: minecraft:block.glass.place 1.0 1.0
+- tick: 4
+  opcodes:
+  - remove: 20
+  - remove: 21
+  - remove: 22
+  - remove: 23
+  - remove: 24
+  - sound: minecraft:block.glass.place 1.0 1.0
+- tick: 5
+  opcodes:
+  - remove: 10
+  - remove: 11
+  - set: d 12
+  - remove: 13
+  - set: e 14
+  - remove: 15
+  - remove: 16
+  - sound: minecraft:block.glass.place 1.0 1.0
+- tick: 6
+  opcodes:
+  - remove: 2
+  - remove: 3
+  - remove: 4
+  - remove: 5
+  - remove: 6
+  - sound: minecraft:block.glass.place 1.0 1.0

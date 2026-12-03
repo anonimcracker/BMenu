@@ -1,0 +1,94 @@
+id: auc_rent:confirm
+provider: default
+type: chest
+size: 45
+title: "%bruhfunsettings_theme_modifier_title_primary%&l＄ %bruhfunsettings_theme_modifier_title_text%&lПодтверждение покупки"
+args:
+  slot_count: 1
+  slot_word: 'слот'
+  hours_count: 1
+  lore: 'todo'
+  perm: 'auc.boost.rent1'
+  balance_perm: 'vault_eco_balance'
+  price: 999
+  ttl: '0'
+  is_pp: false
+menu-events:
+  on_open: &open
+    - set_param: ttl %bruhfunauction_lp_ttl_{perm}%
+  on_reopen: *open
+items:
+  b:
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[☃]%bruhfunsettings_theme_text_or_ffffe6% Аренда:%bruhfunsettings_theme_highlight_or_ffff00% {slot_count} {slot_word}%bruhfunsettings_theme_muted_or_8c8c8c%/%bruhfunsettings_theme_accent_or_ff6600%{hours_count} час"
+    lore: '{lore}'
+    material: golden_carrot
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click: &do_click
+      - if: '%{balance_perm}% >= {price}'
+        do:
+          - '%bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка!'
+          - sound: entity.item.pickup 1 1
+          - console: '{take_balance_command}'
+          - console: 'lp user %player_name% permission unsettemp {perm}'
+          - console: 'lp user %player_name% permission settemp {perm} true {math:ceil((%bruhfunauction_lp_ttl_{perm}% + 3600000)/1000)}s'
+          - back: ''
+        else:
+          if: '{is_pp}'
+          do:
+            - |
+              %bruhfunsettings_theme_danger_or_ff5555%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffff% У Вас не хватает %bruhfunsettings_theme_success_or_55ff55%Токенов%bruhfunsettings_theme_text_or_ffffff%!
+              %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%
+            - sound: entity.villager.no 1 0.7
+            - sound: ui.button.click 1 1
+          else:
+            - '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffe6% Недостаточно средств:%bruhfunsettings_theme_highlight_or_ffff00% Монеты%bruhfunsettings_theme_text_or_ffffe6%!'
+            - sound: entity.creeper.hurt 1 1
+            - sound: ui.button.click 1 1
+  a:
+    name: "%bruhfunsettings_theme_primary_or_00ff00%[Купить]"
+    lore: " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы купить"
+    material: lime_stained_glass_pane
+    on_click: *do_click
+
+  c:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[Отменить]"
+    lore: " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отменить"
+    material: red_stained_glass_pane
+    on_click:
+      - back: ''
+  d:
+    name: "<gradient:#FF0000:#FF2900>%triton_brand.variant.3a5c0a418f%</gradient>"
+    material: black_stained_glass_pane
+
+animation:
+  - tick: 0
+    opcodes:
+      - set: d 36,37,39,40,41,43,44
+      - set: a 38
+      - set: c 42
+      - sound: block.glass.place 0.7 0.7
+  - tick: 1
+    opcodes:
+      - set: d 27,31,35
+      - set: a 28,29,30
+      - set: c 32,33,34
+      - sound: block.glass.place 0.7 0.7
+  - tick: 2
+    opcodes:
+      - set: a 18,19,20,21
+      - set: c 23,24,25,26
+      - set: b 22
+      - sound: block.glass.place 0.7 0.7
+  - tick: 3
+    opcodes:
+      - set: d 9,13,17
+      - set: a 10,11,12
+      - set: c 14,15,16
+      - sound: block.glass.place 0.7 0.7
+  - tick: 5
+    opcodes:
+      - set: d 0,1,3,4,5,7,8
+      - set: a 2
+      - set: c 6
+      - sound: block.glass.place 0.7 0.7

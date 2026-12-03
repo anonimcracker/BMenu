@@ -1,0 +1,1073 @@
+id: main:salary
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:donmenu>%bruhfunsettings_theme_title%0B<white>1I2z2J</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+  M_SAL: "%bruhfunsettings_theme_primary%[✘] ${C_W}Зарплата уже получена. Вернитесь позже!"
+  M_1H: "%bruhfunsettings_theme_primary%[✘] ${C_W}Необходимо поиграть на сервере хотя бы %bruhfunsettings_theme_highlight_or_ffff00%1 час${C_W}!"
+  M_SAL2: "%bruhfunsettings_theme_primary%[✘] ${C_W}Зарплата не получена! Возможные ошибки:"
+  M_SAL3: "%bruhfunsettings_theme_primary%[✘] ${C_W}1. Вы выбрали %bruhfunsettings_theme_highlight_or_ffff00%не свою${C_W} привилегию"
+  M_SAL4: "%bruhfunsettings_theme_primary%[✘] ${C_W}2. Новая зарплата %bruhfunsettings_theme_highlight_or_ffff00%ещё не начислилась"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  player:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_00ff00%Игрока ${C_W}(%bruhfunsettings_theme_accent_or_00ff00%%bruhfunsub_salaryformatted_5000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_5000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_00ff00%Игрока"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - ${C_O}Стоп!${C_W} Нужно наиграть
+      - ${C_W}хотя бы %bruhfunsettings_theme_highlight_or_ffff00%1 час${C_W} на сервере.
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%statistic_hours_played% < 1"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.default
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.default.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_5000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.default.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+  player_ready:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_00ff00%Игрока ${C_W}(%bruhfunsettings_theme_accent_or_00ff00%%bruhfunsub_salaryformatted_5000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_5000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_00ff00%Игрока"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%statistic_hours_played% >= 1"
+        - check: "%luckperms_has_permission_salary.default.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.default
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.default.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_5000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.default.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+  player_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_00ff00%Игрока ${C_W}(%bruhfunsettings_theme_accent_or_00ff00%%bruhfunsub_salaryformatted_5000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_5000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_00ff00%Игрока"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_player%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.default.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+  baron:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_5cffe5%Барона ${C_W}(%bruhfunsettings_theme_accent_or_5cffe5%%bruhfunsub_salaryformatted_7500%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_7500%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_5cffe5%Барона"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_5cffe5%Барона"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.baron.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.baron
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.baron.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_7500%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.baron.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 2.0
+      flags: []
+      colors: []
+      strings: []
+  baron_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_5cffe5%Барона ${C_W}(%bruhfunsettings_theme_accent_or_5cffe5%%bruhfunsub_salaryformatted_7500%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_7500%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_5cffe5%Барона"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_5cffe5%Барона"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_baron%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.baron.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 2.0
+      flags: []
+      colors: []
+      strings: []
+  strazh:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_cdff00%Стража ${C_W}(%bruhfunsettings_theme_accent_or_cdff00%%bruhfunsub_salaryformatted_10000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_10000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_cdff00%Стража"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_cdff00%Стража"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.strazh.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.strazh
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.strazh.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_10000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.strazh.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 3.0
+      flags: []
+      colors: []
+      strings: []
+  strazh_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_cdff00%Стража ${C_W}(%bruhfunsettings_theme_accent_or_cdff00%%bruhfunsub_salaryformatted_10000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_10000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_cdff00%Стража"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_cdff00%Стража"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_strazh%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.strazh.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 3.0
+      flags: []
+      colors: []
+      strings: []
+  hero:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_00ff66%Героя ${C_W}(%bruhfunsettings_theme_accent_or_00ff66%%bruhfunsub_salaryformatted_12500%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_12500%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_00ff66%Героя"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_00ff66%Героя"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.hero.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.hero
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.hero.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_12500%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.hero.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 4.0
+      flags: []
+      colors: []
+      strings: []
+  hero_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_00ff66%Героя ${C_W}(%bruhfunsettings_theme_accent_or_00ff66%%bruhfunsub_salaryformatted_12500%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_12500%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_00ff66%Героя"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_00ff66%Героя"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_hero%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.hero.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 4.0
+      flags: []
+      colors: []
+      strings: []
+  aspid:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_00cdff%Аспида ${C_W}(%bruhfunsettings_theme_accent_or_00cdff%%bruhfunsub_salaryformatted_15000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_15000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_00cdff%Аспида"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_00cdff%Аспида"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.aspid.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.aspid
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.aspid.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_15000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.aspid.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 5.0
+      flags: []
+      colors: []
+      strings: []
+  aspid_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_00cdff%Аспида ${C_W}(%bruhfunsettings_theme_accent_or_00cdff%%bruhfunsub_salaryformatted_15000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_15000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_00cdff%Аспида"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_00cdff%Аспида"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_aspid%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.aspid.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 5.0
+      flags: []
+      colors: []
+      strings: []
+  squid:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_00fff7%Сквида ${C_W}(%bruhfunsettings_theme_accent_or_00fff7%%bruhfunsub_salaryformatted_20000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_20000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_00fff7%Сквида"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_00fff7%Сквида"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.squid.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.squid
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.squid.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_20000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.squid.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 6.0
+      flags: []
+      colors: []
+      strings: []
+  squid_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_00fff7%Сквида ${C_W}(%bruhfunsettings_theme_accent_or_00fff7%%bruhfunsub_salaryformatted_20000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_20000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_00fff7%Сквида"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_00fff7%Сквида"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_squid%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.squid.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 6.0
+      flags: []
+      colors: []
+      strings: []
+  glava:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_ff7800%Главы ${C_W}(%bruhfunsettings_theme_accent_or_ff7800%%bruhfunsub_salaryformatted_25000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_25000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_ff7800%Главы"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_ff7800%Главы"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.glava.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.glava
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.glava.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_25000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.glava.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 7.0
+      flags: []
+      colors: []
+      strings: []
+  glava_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_ff7800%Главы ${C_W}(%bruhfunsettings_theme_accent_or_ff7800%%bruhfunsub_salaryformatted_25000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_25000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_ff7800%Главы"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_ff7800%Главы"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_glava%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.glava.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 7.0
+      flags: []
+      colors: []
+      strings: []
+  elite:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_cd00ff%Элиты ${C_W}(%bruhfunsettings_theme_accent_or_cd00ff%%bruhfunsub_salaryformatted_30000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_30000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_cd00ff%Элиты"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_cd00ff%Элиты"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.elite.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.elite
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.elite.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_30000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.elite.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 8.0
+      flags: []
+      colors: []
+      strings: []
+  elite_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_cd00ff%Элиты ${C_W}(%bruhfunsettings_theme_accent_or_cd00ff%%bruhfunsub_salaryformatted_30000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_30000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_cd00ff%Элиты"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_cd00ff%Элиты"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_elite%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.elite.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 8.0
+      flags: []
+      colors: []
+      strings: []
+  titan:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_ff4600%Титана ${C_W}(%bruhfunsettings_theme_accent_or_ff4600%%bruhfunsub_salaryformatted_35000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_35000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_ff4600%Титана"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_ff4600%Титана"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.titan.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.titan
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.titan.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_35000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.titan.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 9.0
+      flags: []
+      colors: []
+      strings: []
+  titan_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_ff4600%Титана ${C_W}(%bruhfunsettings_theme_accent_or_ff4600%%bruhfunsub_salaryformatted_35000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_35000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_ff4600%Титана"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_ff4600%Титана"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_titan%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.titan.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 9.0
+      flags: []
+      colors: []
+      strings: []
+  prince:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_ff2300%Принца ${C_W}(%bruhfunsettings_theme_accent_or_ff2300%%bruhfunsub_salaryformatted_40000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_40000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_ff2300%Принца"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_ff2300%Принца"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.princ.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.princ
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.princ.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_40000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.princ.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 10.0
+      flags: []
+      colors: []
+      strings: []
+  prince_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_ff2300%Принца ${C_W}(%bruhfunsettings_theme_accent_or_ff2300%%bruhfunsub_salaryformatted_40000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_40000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_ff2300%Принца"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_ff2300%Принца"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_prince%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.princ.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 10.0
+      flags: []
+      colors: []
+      strings: []
+  knyaz:
+    name: ${C_W}Для %bruhfunsettings_theme_primary%Князя ${C_W}(%bruhfunsettings_theme_primary%%bruhfunsub_salaryformatted_45000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_45000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_primary%Князя"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_primary%Князя"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.knyaz.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.knyaz
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.knyaz.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_45000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.knyaz.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 11.0
+      flags: []
+      colors: []
+      strings: []
+  knyaz_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary%Князя ${C_W}(%bruhfunsettings_theme_primary%%bruhfunsub_salaryformatted_45000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_45000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_primary%Князя"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_primary%Князя"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_knyaz%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.knyaz.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 11.0
+      flags: []
+      colors: []
+      strings: []
+  gercog:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_ff0000%Герцога ${C_W}(%bruhfunsettings_theme_accent_or_ff0000%%bruhfunsub_salaryformatted_50000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_50000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_ff0000%Герцога"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_ff0000%Герцога"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.gercog.cooldown% == no"
+    on_click:
+      requirements:
+        rank:
+          type: has permission
+          permission: salary.gercog
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        playtime:
+          type: math
+          expression: "%statistic_hours_played% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_1H}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        cooldown:
+          type: string equals
+          input: "%luckperms_has_permission_salary.gercog.cooldown%"
+          output: 'no'
+          deny_commands:
+            - "[MESSAGE] ${M_SAL2}"
+            - "[MESSAGE] ${M_SAL3}"
+            - "[MESSAGE] ${M_SAL4}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] eco give %player_name% %bruhfunsub_salary_50000%"
+        - "[CONSOLE] lp user %player_name% permission settemp salary.gercog.cooldown true 1h"
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CLOSE]"
+    model_data:
+      floats: 12.0
+      flags: []
+      colors: []
+      strings: []
+  gercog_cooldown:
+    name: ${C_W}Для %bruhfunsettings_theme_primary_or_ff0000%Герцога ${C_W}(%bruhfunsettings_theme_accent_or_ff0000%%bruhfunsub_salaryformatted_50000%$${C_W})
+    lore:
+      - ${C_O}➥ Нажмите${C_W}, чтобы получить
+      - ""
+      - "%bruhfunsettings_theme_primary%★${C_W} Сумма: %bruhfunsettings_theme_highlight_or_ffff00%%bruhfunsub_salaryformatted_50000%$"
+      - "%bruhfunsettings_theme_primary%❂${C_W} Для: %bruhfunsettings_theme_text_or_ff0000%Герцога"
+      - "%bruhfunsettings_theme_primary%⌛${C_W} Раз в %bruhfunsettings_theme_highlight_or_ffff00%1 час"
+      - ""
+      - "%bruhfunsettings_theme_primary%⚠${C_W} Только для: %bruhfunsettings_theme_text_or_ff0000%Герцога"
+      - ""
+      - ${C_O}Стоп!${C_W} Недавно вы уже
+      - ${C_W}получили свою зарплату.
+      - "${C_W}Следующая через: %bruhfunsettings_theme_highlight_or_ffff00%%javascript_salaryexpiry_gercog%"
+    all_flags: true
+    material: gold_ingot
+    on_view:
+      requirements:
+        - check: "%luckperms_has_permission_salary.gercog.cooldown% == yes"
+    on_click:
+      commands:
+        - "[MESSAGE] ${M_SAL}"
+        - "[SOUND] ENTITY_VILLAGER_NO"
+    model_data:
+      floats: 12.0
+      flags: []
+      colors: []
+      strings: []
+animation:
+  - tick: 0
+    opcodes:
+      - set: player 11
+      - set: player_ready 11
+      - set: player_cooldown 11
+      - set: baron 12
+      - set: baron_cooldown 12
+      - set: strazh 13
+      - set: strazh_cooldown 13
+      - set: hero 14
+      - set: hero_cooldown 14
+      - set: aspid 15
+      - set: aspid_cooldown 15
+      - set: squid 20
+      - set: squid_cooldown 20
+      - set: glava 21
+      - set: glava_cooldown 21
+      - set: elite 22
+      - set: elite_cooldown 22
+      - set: titan 23
+      - set: titan_cooldown 23
+      - set: prince 24
+      - set: prince_cooldown 24
+      - set: knyaz 30
+      - set: knyaz_cooldown 30
+      - set: gercog 32
+      - set: gercog_cooldown 32

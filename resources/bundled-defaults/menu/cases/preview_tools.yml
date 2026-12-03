@@ -1,0 +1,371 @@
+id: case:preview_tools
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main_tools'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%В этом Кейсе выпадают'
+    - '%bruhfunsettings_theme_text%инструменты с ТОП чарами'
+    - '%bruhfunsettings_theme_text%на любой вкус'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    - '%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_text_or_00ff00%1,390 ТК'
+    - '%bruhfunsettings_theme_primary_or_009900% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_text_or_009900%%playerpoints_points% ТК'
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:confirm_tools'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+            else: '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[CONSOLE] p take %player_name% 1390'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% tools 1'
+      - '[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[REFRESH]'
+  top_axe:
+    slot: 0
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Топор</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 5
+      fortune: 3
+      efficiency: 10
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_axe
+  top_hoe:
+    slot: 1
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Мотыга</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 5
+      fortune: 3
+      efficiency: 10
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_hoe
+  top_shovel:
+    slot: 2
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Лопата</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 5
+      fortune: 3
+      efficiency: 10
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_shovel
+  top_pickaxe:
+    slot: 3
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Кирка</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      fortune: 3
+      efficiency: 7
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  top_silktouch:
+    slot: 4
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Кирка</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      silk_touch: 1
+      efficiency: 7
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  god_pickaxe:
+    slot: 5
+    name: '%bruhfunsettings_theme_primary_or_d20e0e%[★]%bruhfunsettings_theme_accent_or_white% <b>%bruhfunsettings_theme_gradient_accent_d20e0e_6510ae%Молот Тора</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Магнит'
+    - '%bruhfunsettings_theme_text_or_gray%Мега-бульдозер'
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_5555ff%Вскапывает территорию'
+    - '%bruhfunsettings_theme_highlight_or_5555ff%размером 9x9x5 блоков'
+    all_flags: true
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  power_strike:
+    slot: 6
+    name: '%bruhfunsettings_theme_primary_or_ff8600%[★] %bruhfunsettings_theme_gradient_accent_ff8600_fc7d0d_f9751a_e33081%Мощный удар</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Мощный удар'
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_5555ff%Может разрушить бедрок,'
+    - '%bruhfunsettings_theme_highlight_or_5555ff%но только один раз'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: golden_pickaxe
+  god_touch:
+    slot: 7
+    name: '%bruhfunsettings_theme_primary_or_ffff55%[★] %bruhfunsettings_theme_gradient_accent_ffff55_e55b94%Божье касание</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Божье касание'
+    - ''
+    - '%bruhfunsettings_theme_highlight_or_5555ff%Может добыть спавнер,'
+    - '%bruhfunsettings_theme_highlight_or_5555ff%но только один раз'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: golden_pickaxe
+  axe1:
+    slot: 8
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый топор</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Магнит'
+    enchantments:
+      unbreaking: 3
+      efficiency: 7
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_axe
+  axe2:
+    slot: 9
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый топор</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Пингер'
+    enchantments:
+      unbreaking: 3
+      efficiency: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_axe
+  axe3:
+    slot: 10
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый топор</gradient>'
+    lore: []
+    enchantments:
+      efficiency: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_axe
+  axe4:
+    slot: 11
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый топор</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Опытный II'
+    - '%bruhfunsettings_theme_text_or_gray%Дровосек II'
+    enchantments:
+      unbreaking: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_axe
+  axe5:
+    slot: 12
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый топор</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Магнит'
+    - '%bruhfunsettings_theme_text_or_gray%Дровосек II'
+    enchantments:
+      unbreaking: 3
+      fortune: 3
+      efficiency: 7
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_axe
+  pick1:
+    slot: 13
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      fortune: 3
+      efficiency: 7
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick2:
+    slot: 14
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Пингер'
+    enchantments:
+      efficiency: 7
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick3:
+    slot: 15
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Магнит'
+    - '%bruhfunsettings_theme_text_or_gray%Авто-Плавка'
+    enchantments:
+      efficiency: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick4:
+    slot: 16
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Авто-Плавка'
+    - '%bruhfunsettings_theme_text_or_gray%Магнит'
+    - '%bruhfunsettings_theme_text_or_gray%Паутина'
+    enchantments:
+      efficiency: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick5:
+    slot: 17
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: []
+    enchantments:
+      efficiency: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick6:
+    slot: 18
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Опытный III'
+    enchantments:
+      fortune: 5
+      efficiency: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick7:
+    slot: 19
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Авто-Плавка'
+    enchantments:
+      efficiency: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick8:
+    slot: 20
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Бульдозер I'
+    - '%bruhfunsettings_theme_text_or_gray%Пингер'
+    enchantments:
+      unbreaking: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick9:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Бульдозер II'
+    enchantments:
+      unbreaking: 1
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick10:
+    slot: 22
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 3
+      efficiency: 7
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick11:
+    slot: 23
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Магнит'
+    - '%bruhfunsettings_theme_text_or_gray%Паутина'
+    enchantments:
+      unbreaking: 1
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick12:
+    slot: 24
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 5
+      fortune: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick13:
+    slot: 25
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_gray%Бульдозер II'
+    enchantments:
+      efficiency: 5
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe
+  pick14:
+    slot: 26
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовая кирка</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 5
+      efficiency: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: netherite_pickaxe

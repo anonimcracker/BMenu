@@ -1,0 +1,142 @@
+id: menu:main
+provider: default
+type: chest
+size: 54
+title: "<font:main_menu>%bruhfunsettings_theme_title%0A<white>1B2z2C</white></font>"
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  warps:
+    slot: 48,49,50
+    name: "%bruhfunsettings_theme_accent%[⚝] Варпы сервера"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы посмотреть"
+      - ""
+      - "%bruhfunsettings_theme_text%Исследуйте сервер с помощью"
+      - "%bruhfunsettings_theme_text%заранее установленных точек"
+      - "%bruhfunsettings_theme_text%и найдите то, что вам по душе"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] auto_gen:9bbbc2cd-c93f-487f-81dc-009836ce0e51'
+  skills:
+    slot: 42,43,44,51,52,53
+    name: "%bruhfunsettings_theme_accent%[⚝] Скиллы"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text%Выполняй различные Задания и"
+      - "%bruhfunsettings_theme_text%Повышай свой уровень, а также"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] skills'
+  donate:
+    slot: 3,4,5,12,13,14,21,22,23,30,31,32
+    name: "%bruhfunsettings_theme_primary_or_ffff00%[⚝] Донат услуги"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text%Лучшее снаряжение и"
+      - "%bruhfunsettings_theme_text%топовые кит-наборы"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] menu:donate'
+  crafts:
+    slot: 6,7,8,15,16,17
+    name: "%bruhfunsettings_theme_accent%[⚝] Особые крафты"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text%Мы добавили собственные"
+      - "%bruhfunsettings_theme_text%предметы и крафты для"
+      - "%bruhfunsettings_theme_text%них и удобства игры"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kastomnye-krafty'
+  auction:
+    slot: 0,1,2,9,10,11
+    name: "%bruhfunsettings_theme_accent%[⚝] Аукцион"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text%Своего рода рынок между"
+      - "%bruhfunsettings_theme_text%игроками в удобном меню"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] ah'
+  design:
+    slot: 39,40,41
+    name: "%bruhfunsettings_theme_accent%[⚝] Дизайн"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text%Сменить дизайн своего"
+      - "%bruhfunsettings_theme_text%аккаунта легко и удобно,"
+      - "%bruhfunsettings_theme_text%особенно здесь"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] design'
+  community:
+    slot: 18,19,20,27,28,29
+    name: "%bruhfunsettings_theme_accent%[⚝] Сообщества сервера"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы ознакомиться"
+      - ""
+      - "%bruhfunsettings_theme_text%Вступайте в наши сообщества,"
+      - "%bruhfunsettings_theme_text%чтобы всегда быть в курсе"
+      - "%bruhfunsettings_theme_text%последних новостей"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] links'
+  shop:
+    slot: 24,25,26,33,34,35
+    name: "%bruhfunsettings_theme_accent%[⚝] Магазин"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text%Рынок с установленными"
+      - "%bruhfunsettings_theme_text%ценами прямо от сервера"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] shop:main'
+  enchants:
+    slot: 36,37,38,45,46,47
+    name: "%bruhfunsettings_theme_accent%[⚝] Новые зачарования"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text%У нас есть не только"
+      - "%bruhfunsettings_theme_text%Ванильные зачарования,"
+      - "%bruhfunsettings_theme_text%но еще и Собственные"
+      - "%bruhfunsettings_theme_text%А здесь мы их опишем."
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:new_enchants'

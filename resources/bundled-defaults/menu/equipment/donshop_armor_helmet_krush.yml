@@ -1,0 +1,144 @@
+id: donshop:armor_helmet_krush
+provider: default
+type: CHEST
+size: 45
+title: '${DARK_RED}&l● ${ORANGE}&lВыберите'
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+  on_reopen:
+    commands: null
+args:
+  PANEL_RED: RED
+  PANEL_RED_NAME: '%bruhfunsettings_theme_outer_name%'
+  PANEL_ORANGE: ORANGE
+  PANEL_ORANGE_NAME: '%bruhfunsettings_theme_inner_name%'
+  DARK_RED: '%bruhfunsettings_theme_primary_or_cc0000%'
+  RED: '%bruhfunsettings_theme_primary%'
+  ORANGE: ${LO}
+  FIRST_GREEN: '%bruhfunsettings_theme_success_or_00ff00%'
+  SECOND_GREEN: '%bruhfunsettings_theme_success_or_00ff00%'
+  CUSTOM_GREEN: '%bruhfunsettings_theme_success_or_00ff00%'
+  FIRST_ORANGE: ${LO}
+  FIRST_DARK_GREEN: '%bruhfunsettings_theme_success_or_009900%'
+  WHITE: ${LW}
+  YELLOW: '%bruhfunsettings_theme_highlight_or_ffff00%'
+  LO: '%bruhfunsettings_theme_accent%'
+  LW: '%bruhfunsettings_theme_text%'
+items:
+  panel_red:
+    name: ${PANEL_RED_NAME}
+    material: '%bruhfunsettings_theme_outer_material%'
+  panel_orange:
+    name: ${PANEL_ORANGE_NAME}
+    material: '%bruhfunsettings_theme_inner_material%'
+  back:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    color: "#FF0000"
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[BACK]'
+  krush_1:
+    name: <b><obf>%bruhfunsettings_theme_primary_or_950000%xxx</obf>%bruhfunsettings_theme_gradient_accent_950000_ea0000% Шлем К</gradient>%bruhfunsettings_theme_accent_or_f80000%ру%bruhfunsettings_theme_gradient_accent_ea0000_950000%шителя </gradient><obf>%bruhfunsettings_theme_accent_or_950000%xxx
+    lore:
+      - '${YELLOW}⚠ ${WHITE}Данный элемент брони %bruhfunsettings_theme_danger_or_ff0000%не имеет'
+      - '${WHITE}зачарование на ${RED}Шипы'
+      - ' ${ORANGE}➥ Нажмите${WHITE}, чтобы купить'
+      - '%bruhfunsettings_theme_border_or_ff0000%<st>                         '
+      - '${FIRST_GREEN} $${WHITE} Цена: ${SECOND_GREEN}5,790 ТК'
+      - '${FIRST_DARK_GREEN} ⛁${WHITE} Баланс: ${FIRST_DARK_GREEN}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_border_or_ff0000%<st>                         '
+    enchantments:
+      - aqua_affinity;1
+      - blast_protection;5
+      - fire_protection;5
+      - mending;1
+      - projectile_protection;5
+      - protection;5
+      - respiration;3
+      - unbreaking;5
+    trim:
+      material: redstone
+      pattern: raiser
+    all_flags: true
+    material: NETHERITE_HELMET
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_krush_helmet_1'
+  krush_2:
+    name: <b><obf>%bruhfunsettings_theme_primary_or_950000%xxx</obf>%bruhfunsettings_theme_gradient_accent_950000_ea0000% Шлем К</gradient>%bruhfunsettings_theme_accent_or_f80000%ру%bruhfunsettings_theme_gradient_accent_ea0000_950000%шителя </gradient><obf>%bruhfunsettings_theme_accent_or_950000%xxx
+    lore:
+      - '${YELLOW}⚠ ${WHITE}Данный элемент брони ${CUSTOM_GREEN}имеет'
+      - '${WHITE}зачарование на ${RED}Шипы'
+      - ' ${ORANGE}➥ Нажмите${WHITE}, чтобы купить'
+      - '%bruhfunsettings_theme_border_or_ff0000%<st>                         '
+      - '${FIRST_GREEN} $${WHITE} Цена: ${SECOND_GREEN}5,790 ТК'
+      - '${FIRST_DARK_GREEN} ⛁${WHITE} Баланс: ${FIRST_DARK_GREEN}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_border_or_ff0000%<st>                         '
+    enchantments:
+      - aqua_affinity;1
+      - blast_protection;5
+      - fire_protection;5
+      - mending;1
+      - projectile_protection;5
+      - protection;5
+      - respiration;3
+      - unbreaking;5
+    enchantment_glint_override: true
+    trim:
+      material: redstone
+      pattern: raiser
+    all_flags: true
+    material: NETHERITE_HELMET
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_krush_helmet_2'
+animation:
+  - tick: 0
+    opcodes:
+      - set: panel_red 0,1,7,8,9,17,18,26,27,35,36,37,43,44
+      - set: panel_orange 38-42
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: panel_orange 28-34
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: panel_orange 10-12,19-25
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: panel_orange 13-16
+  - tick: 4
+    opcodes:
+      - set: panel_orange 2-6
+  - tick: 5
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+  - tick: 6
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - rm: 30-32
+  - tick: 7
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - rm: 20-24
+      - set: krush_1 21
+      - set: krush_2 23
+  - tick: 8
+    opcodes:
+      - rm: 12-14
+  - tick: 9
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: back 4

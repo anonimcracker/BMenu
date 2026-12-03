@@ -1,0 +1,158 @@
+id: case:preview_skins
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main_skins'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%В этом Кейсе выпадают'
+    - '%bruhfunsettings_theme_text%скины для трапок и пластов'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    - '%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_text_or_00ff00%4,790 ТК'
+    - '%bruhfunsettings_theme_primary_or_009900% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_text_or_009900%%playerpoints_points% ТК'
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:confirm_skins'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 4790'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+            else: '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[CONSOLE] p take %player_name% 4790'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% skins 1'
+      - '[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[REFRESH]'
+  flame:
+    slot: 0
+    name: '%bruhfunsettings_theme_primary_or_ff6c00%[★] Пламенный скин%bruhfunsettings_theme_accent_or_ffff00% x50'
+    lore:
+    - '%bruhfunsettings_theme_text_or_ffcf00%Используя %bruhfunsettings_theme_text_or_white%этот предмет'
+    - '%bruhfunsettings_theme_text_or_white%Вы его %bruhfunsettings_theme_text_or_fbbd02%расходуете'
+    - '%bruhfunsettings_theme_text_or_white%и получаете %bruhfunsettings_theme_text_or_fb3e3e%Пламенный %bruhfunsettings_theme_text_or_white%скин взамен'
+    amount: 50
+    material: paper
+  ice:
+    slot: 1
+    name: '%bruhfunsettings_theme_primary_or_ff6c00%[★] Ледяной скин%bruhfunsettings_theme_accent_or_ffff00% x50'
+    lore:
+    - '%bruhfunsettings_theme_text_or_ffcf00%Используя %bruhfunsettings_theme_text_or_white%этот предмет'
+    - '%bruhfunsettings_theme_text_or_white%Вы его %bruhfunsettings_theme_text_or_fbbd02%расходуете'
+    - '%bruhfunsettings_theme_text_or_white%и получаете %bruhfunsettings_theme_text_or_fb3e3e%Ледяной %bruhfunsettings_theme_text_or_white%скин взамен'
+    amount: 50
+    material: paper
+  insidious:
+    slot: 2
+    name: '%bruhfunsettings_theme_primary_or_ff6c00%[★] Коварный скин%bruhfunsettings_theme_accent_or_ffff00% x50'
+    lore:
+    - '%bruhfunsettings_theme_text_or_ffcf00%Используя %bruhfunsettings_theme_text_or_white%этот предмет'
+    - '%bruhfunsettings_theme_text_or_white%Вы его %bruhfunsettings_theme_text_or_fbbd02%расходуете'
+    - '%bruhfunsettings_theme_text_or_white%и получаете %bruhfunsettings_theme_text_or_fb3e3e%Коварный %bruhfunsettings_theme_text_or_white%скин взамен'
+    amount: 50
+    material: paper
+  cursed:
+    slot: 3
+    name: '%bruhfunsettings_theme_primary_or_ff6c00%[★] Проклятый скин%bruhfunsettings_theme_accent_or_ffff00% x50'
+    lore:
+    - '%bruhfunsettings_theme_text_or_ffcf00%Используя %bruhfunsettings_theme_text_or_white%этот предмет'
+    - '%bruhfunsettings_theme_text_or_white%Вы его %bruhfunsettings_theme_text_or_fbbd02%расходуете'
+    - '%bruhfunsettings_theme_text_or_white%и получаете %bruhfunsettings_theme_text_or_fb3e3e%Проклятый %bruhfunsettings_theme_text_or_white%скин взамен'
+    amount: 50
+    material: paper
+  painful:
+    slot: 4
+    name: '%bruhfunsettings_theme_primary_or_ff6c00%[★] Мучительный скин%bruhfunsettings_theme_accent_or_ffff00% x50'
+    lore:
+    - '%bruhfunsettings_theme_text_or_ffcf00%Используя %bruhfunsettings_theme_text_or_white%этот предмет'
+    - '%bruhfunsettings_theme_text_or_white%Вы его %bruhfunsettings_theme_text_or_fbbd02%расходуете'
+    - '%bruhfunsettings_theme_text_or_white%и получаете %bruhfunsettings_theme_text_or_fb3e3e%Мучительный %bruhfunsettings_theme_text_or_white%скин взамен'
+    amount: 50
+    material: paper
+  singular:
+    slot: 5
+    name: '%bruhfunsettings_theme_primary_or_ff6c00%[★] Сингулярный скин%bruhfunsettings_theme_accent_or_ffff00% x50'
+    lore:
+    - '%bruhfunsettings_theme_text_or_ffcf00%Используя %bruhfunsettings_theme_text_or_white%этот предмет'
+    - '%bruhfunsettings_theme_text_or_white%Вы его %bruhfunsettings_theme_text_or_fbbd02%расходуете'
+    - '%bruhfunsettings_theme_text_or_white%и получаете %bruhfunsettings_theme_text_or_fb3e3e%Сингулярный %bruhfunsettings_theme_text_or_white%скин взамен'
+    amount: 50
+    material: paper
+  inevitable:
+    slot: 6
+    name: '%bruhfunsettings_theme_primary_or_ff6c00%[★] Неизбежный скин%bruhfunsettings_theme_accent_or_ffff00% x50'
+    lore:
+    - '%bruhfunsettings_theme_text_or_ffcf00%Используя %bruhfunsettings_theme_text_or_white%этот предмет'
+    - '%bruhfunsettings_theme_text_or_white%Вы его %bruhfunsettings_theme_text_or_fbbd02%расходуете'
+    - '%bruhfunsettings_theme_text_or_white%и получаете %bruhfunsettings_theme_text_or_fb3e3e%Неизбежный %bruhfunsettings_theme_text_or_white%скин взамен'
+    amount: 50
+    material: paper
+  dragon:
+    slot: 7
+    name: '%bruhfunsettings_theme_primary_or_ff6c00%[★] Драконий скин%bruhfunsettings_theme_accent_or_ffff00% x50'
+    lore:
+    - '%bruhfunsettings_theme_text_or_ffcf00%Используя %bruhfunsettings_theme_text_or_white%этот предмет'
+    - '%bruhfunsettings_theme_text_or_white%Вы его %bruhfunsettings_theme_text_or_fbbd02%расходуете'
+    - '%bruhfunsettings_theme_text_or_white%и получаете %bruhfunsettings_theme_text_or_fb3e3e%Драконий %bruhfunsettings_theme_text_or_white%скин взамен'
+    amount: 50
+    material: paper

@@ -1,0 +1,85 @@
+id: main:darena
+provider: default
+type: chest
+size: 54
+title: '<font:minecraft:pvp>%bruhfunsettings_theme_title%0K<white>1I2z2J</white></font>'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  gotoarena:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚔]%bruhfunsettings_theme_accent_or_ff6600% На Арену'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отправиться'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Телепортирует вас'
+      - '%bruhfunsettings_theme_text_or_ffffe6%прямо на арену'
+    model_data: {floats: 352.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_view:
+      requirements:
+      - type: regex matches
+        regex: (?i)^(?!active$).*
+        input: '%bruhfunevents_status_deathchest%'
+    on_click:
+      commands:
+      - '[PLAYER] bruhfunarena:arena'
+      - '[CLOSE]'
+  spectate:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[◕_◕]%bruhfunsettings_theme_accent_or_ff6600% На Смотровую'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отправиться'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Телепортирует вас'
+      - '%bruhfunsettings_theme_text_or_ffffe6%на смотровую площадку'
+    model_data: {floats: 354.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      commands:
+      - '[PLAYER] bruhfunarena:spectate'
+      - '[CLOSE]'
+  armor:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Купить снаряжение'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти'
+    model_data: {floats: 353.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] donshop:pvp_armor'
+  help:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[✝]%bruhfunsettings_theme_accent_or_ff6600% Информация'
+    lore:
+      - '%bruhfunsettings_theme_primary_or_ff0000%  Арена смерти %bruhfunsettings_theme_text_or_ffffe6%- это место,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%в котором Вы можете сражаться'
+      - '%bruhfunsettings_theme_text_or_ffffe6%с другими игроками не боясь,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%что Ваш противник сбежит.'
+      - '%bruhfunsettings_theme_accent_or_ff6600%  Сундуки смерти%bruhfunsettings_theme_text_or_ffffe6% с ценными'
+      - '%bruhfunsettings_theme_text_or_ffffe6%ресурсами периодически'
+      - '%bruhfunsettings_theme_text_or_ffffe6%появляются в центре арены.'
+      - '%bruhfunsettings_theme_highlight_or_ffff00%  Количество%bruhfunsettings_theme_text_or_ffffe6% сундуков'
+      - '%bruhfunsettings_theme_text_or_ffffe6%зависит от онлайна:%bruhfunsettings_theme_accent_or_ff6600% 1~4 шт.'
+      - ''
+      - '%bruhfunsettings_theme_success_or_00ff00% [✔] Вход %bruhfunsettings_theme_text_or_ffffe6%на арену будет %bruhfunsettings_theme_primary_or_ff0000%закрыт%bruhfunsettings_theme_text_or_ffffe6%,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%когда сундуки смерти откроются'
+      - '%bruhfunsettings_theme_accent_or_ff6600% [✘]%bruhfunsettings_theme_highlight_or_ffff00% Выход%bruhfunsettings_theme_text_or_ffffe6% из арены:'
+      - '%bruhfunsettings_theme_muted_or_8c8c8c% ●%bruhfunsettings_theme_text_or_ffffe6% Через НПС %bruhfunsettings_theme_muted_or_8c8c8c%(задержка 15с.)'
+      - '%bruhfunsettings_theme_muted_or_8c8c8c% ●%bruhfunsettings_theme_text_or_ffffe6% Команда /leave %bruhfunsettings_theme_muted_or_8c8c8c%(задержка 30с.)'
+    model_data: {floats: 355.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    on_click:
+      commands:
+      - '[MESSAGE] §c[✘]§6 Этот предмет недоступен :('
+animation:
+  - tick: 1
+    opcodes:
+      - set: armor 37
+      - set: help 53
+      - set: gotoarena 22
+      - set: spectate 25

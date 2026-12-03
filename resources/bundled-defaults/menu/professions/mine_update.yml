@@ -1,0 +1,171 @@
+id: main:mine_update
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:npc>%bruhfunsettings_theme_title%0N<white>1I1P1J2z2L</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+  C_G1: "%bruhfunsettings_theme_primary_or_00ff00%"
+  C_G2: "%bruhfunsettings_theme_accent_or_009900%"
+  M_TOK3: "%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffff% У Вас не хватает %bruhfunsettings_theme_highlight_or_ffff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 8
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[BACK_OR_OPEN] main:mine"
+  b:
+    slot: 20
+    name: "[<gradient:#66FFFF:#99FF99>Обычная</gradient>]"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥%bruhfunsettings_theme_text_or_ffffe6% Нажмите, чтобы %bruhfunsettings_theme_highlight_or_ffff00%обновить"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600% 🧪%bruhfunsettings_theme_highlight_or_ffff00% Содержимое:"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Камень:%bruhfunsettings_theme_highlight_or_ffff00% 40%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Гранит:%bruhfunsettings_theme_highlight_or_ffff00% 21%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Булыжник:%bruhfunsettings_theme_highlight_or_ffff00% 21%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Уголь:%bruhfunsettings_theme_highlight_or_ffff00% 4%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Лазурит:%bruhfunsettings_theme_highlight_or_ffff00% 4%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Редстоун:%bruhfunsettings_theme_highlight_or_ffff00% 4%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Железо:%bruhfunsettings_theme_highlight_or_ffff00% 3%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Золото:%bruhfunsettings_theme_highlight_or_ffff00% 2%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Алмазы:%bruhfunsettings_theme_highlight_or_ffff00% 1%"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_primary_or_00ff00%790 ТК"
+      - "%bruhfunsettings_theme_accent_or_009900% ⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    material: paper
+    model_data:
+      floats: 70.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:mine_update_confirm ["[SET_PARAM] PRICE 790", "[SET_PARAM] PRICE_FMT 790", "[SET_PARAM] MINE_CMD bruhfunmine:bruhfunmine update mine1", "[SET_PARAM] PREVIEW_MAT diamond", "[SET_PARAM] TIER_NAME Обычная", "[SET_PARAM] TIER 1"]'
+    on_shift_left_click:
+      requirements:
+        balance:
+          type: math
+          expression: "%playerpoints_points% >= 790"
+          deny_commands:
+            - "[MESSAGE] ${M_TOK3}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] points take %player_name% 790"
+        - "[CONSOLE] bruhfunmine:bruhfunmine update mine1"
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] ${C_W}Шахта успешно обновлена!"
+        - "[CLOSE]"
+  c:
+    slot: 22
+    name: "[<gradient:#9966FF:#FF6699>Мифическая</gradient>]"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥%bruhfunsettings_theme_text_or_ffffe6% Нажмите, чтобы %bruhfunsettings_theme_highlight_or_ffff00%обновить"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600% 🧪%bruhfunsettings_theme_highlight_or_ffff00% Содержимое:"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Камень:%bruhfunsettings_theme_highlight_or_ffff00% 36% %bruhfunsettings_theme_accent_or_ff6600%(-4%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Гранит:%bruhfunsettings_theme_highlight_or_ffff00% 20% %bruhfunsettings_theme_accent_or_ff6600%(-1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Булыжник:%bruhfunsettings_theme_highlight_or_ffff00% 20% %bruhfunsettings_theme_accent_or_ff6600%(-1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Уголь:%bruhfunsettings_theme_highlight_or_ffff00% 5% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Лазурит:%bruhfunsettings_theme_highlight_or_ffff00% 5% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Редстоун:%bruhfunsettings_theme_highlight_or_ffff00% 5% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Железо:%bruhfunsettings_theme_highlight_or_ffff00% 4% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Золото:%bruhfunsettings_theme_highlight_or_ffff00% 3% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Алмазы:%bruhfunsettings_theme_highlight_or_ffff00% 2% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_primary_or_00ff00%1,890 ТК"
+      - "%bruhfunsettings_theme_accent_or_009900% ⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    material: paper
+    model_data:
+      floats: 71.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:mine_update_confirm ["[SET_PARAM] PRICE 1890", "[SET_PARAM] PRICE_FMT 1,890", "[SET_PARAM] MINE_CMD bruhfunmine:bruhfunmine update mine2", "[SET_PARAM] PREVIEW_MAT emerald", "[SET_PARAM] TIER_NAME Мифическая", "[SET_PARAM] TIER 2"]'
+    on_shift_left_click:
+      requirements:
+        balance:
+          type: math
+          expression: "%playerpoints_points% >= 1890"
+          deny_commands:
+            - "[MESSAGE] ${M_TOK3}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] points take %player_name% 1890"
+        - "[CONSOLE] bruhfunmine:bruhfunmine update mine2"
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] ${C_W}Шахта успешно обновлена!"
+        - "[CLOSE]"
+  d:
+    slot: 24
+    name: "[<gradient:#FF6666:#FFCC00>Легендарная</gradient>]"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥%bruhfunsettings_theme_text_or_ffffe6% Нажмите, чтобы %bruhfunsettings_theme_highlight_or_ffff00%обновить"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600% 🧪%bruhfunsettings_theme_highlight_or_ffff00% Содержимое:"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Камень:%bruhfunsettings_theme_highlight_or_ffff00% 27% %bruhfunsettings_theme_accent_or_ff6600%(-9%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Гранит:%bruhfunsettings_theme_highlight_or_ffff00% 22% %bruhfunsettings_theme_primary_or_00ff00%(+2%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Булыжник:%bruhfunsettings_theme_highlight_or_ffff00% 22% %bruhfunsettings_theme_primary_or_00ff00%(+2%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Уголь:%bruhfunsettings_theme_highlight_or_ffff00% 6% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Лазурит:%bruhfunsettings_theme_highlight_or_ffff00% 6% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Редстоун:%bruhfunsettings_theme_highlight_or_ffff00% 6% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Железо:%bruhfunsettings_theme_highlight_or_ffff00% 4%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Золото:%bruhfunsettings_theme_highlight_or_ffff00% 3%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Алмазы:%bruhfunsettings_theme_highlight_or_ffff00% 3% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Древние обломки:%bruhfunsettings_theme_highlight_or_ffff00% 1% %bruhfunsettings_theme_primary_or_00ff00%(+1%)"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_primary_or_00ff00%3,190 ТК"
+      - "%bruhfunsettings_theme_accent_or_009900% ⛁%bruhfunsettings_theme_text_or_ffffe6% Баланс: %bruhfunsettings_theme_accent_or_009900%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    material: paper
+    model_data:
+      floats: 72.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:mine_update_confirm ["[SET_PARAM] PRICE 3190", "[SET_PARAM] PRICE_FMT 3,190", "[SET_PARAM] MINE_CMD bruhfunmine:bruhfunmine update mine3", "[SET_PARAM] PREVIEW_MAT netherite_ingot", "[SET_PARAM] TIER_NAME Легендарная", "[SET_PARAM] TIER 3"]'
+    on_shift_left_click:
+      requirements:
+        balance:
+          type: math
+          expression: "%playerpoints_points% >= 3190"
+          deny_commands:
+            - "[MESSAGE] ${M_TOK3}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] points take %player_name% 3190"
+        - "[CONSOLE] bruhfunmine:bruhfunmine update mine3"
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] ${C_W}Шахта успешно обновлена!"
+        - "[CLOSE]"

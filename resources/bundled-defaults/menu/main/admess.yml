@@ -1,0 +1,113 @@
+id: main:admess
+provider: default
+type: chest
+size: 45
+title: '<font:minecraft:donmenu>%bruhfunsettings_theme_title%0B<white>1c1e2z2i</white></font>'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  sell:
+    material: gold_ingot
+    name: '%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_highlight_or_ffff00% Продажа %bruhfunsettings_theme_muted_or_8c8c8c%(/sell <текст>)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы ввести текст'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Чтобы успешнее продавать товар,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%необходимо о нем рассказать.'
+      - '%bruhfunsettings_theme_text_or_ffffe6%используйте это, чтобы выделиться'
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от: %bruhfunsettings_theme_primary_or_ff0000%Сквид'
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/sell ''>%bruhfunsettings_theme_accent%➥ /sell [текст]</click>'
+  buy:
+    material: diamond
+    name: '%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_highlight_or_ffff00% Покупка %bruhfunsettings_theme_muted_or_8c8c8c%(/buy <текст>)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы ввести текст'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Расскажите о желании купить'
+      - '%bruhfunsettings_theme_text_or_ffffe6%необходимый предмет у игроков'
+      - '%bruhfunsettings_theme_text_or_ffffe6%и Вам обязательно помогут!'
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от: %bruhfunsettings_theme_primary_or_ff0000%Сквид'
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/buy ''>%bruhfunsettings_theme_accent%➥ /buy [текст]</click>'
+  ad:
+    material: magenta_dye
+    name: '%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_highlight_or_ffff00% Реклама %bruhfunsettings_theme_muted_or_8c8c8c%(/ad <текст>)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы ввести текст'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Создавайте свою рекламу в чате'
+      - '%bruhfunsettings_theme_text_or_ffffe6%при помощи данной функции'
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от: %bruhfunsettings_theme_primary_or_ff0000%Сквид'
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/ad ''>%bruhfunsettings_theme_accent%➥ /ad [текст]</click>'
+  bc:
+    material: note_block
+    name: '%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_highlight_or_ffff00% Сделать объявление %bruhfunsettings_theme_muted_or_8c8c8c%(/bc <текст>)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы ввести текст'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Расскажите всему серверу'
+      - '%bruhfunsettings_theme_text_or_ffffe6%о каком-либо событии,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%а мы поможем Вам выделиться!'
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от: %bruhfunsettings_theme_primary_or_ff0000%Глава'
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/bc ''>%bruhfunsettings_theme_accent%➥ /bc [текст]</click>'
+  me:
+    material: redstone_lamp
+    name: '%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_highlight_or_ffff00% Сделать мини-объявление %bruhfunsettings_theme_muted_or_8c8c8c%(/me <текст>)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы ввести текст'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Менее заметный способ выделить'
+      - '%bruhfunsettings_theme_text_or_ffffe6%свое сообщение в чате'
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от: %bruhfunsettings_theme_primary_or_ff0000%Аспид'
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/me ''>%bruhfunsettings_theme_accent%➥ /me [текст]</click>'
+  back:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться...'
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      commands:
+        - '[SOUND] ENTITY_ARROW_SHOOT'
+        - '[OPEN] main:doncmd'
+animation:
+  - tick: 1
+    opcodes:
+      - set: back 32
+      - set: sell 20
+      - set: buy 21
+      - set: ad 22
+      - set: bc 23
+      - set: me 24
+      - set: back 30
+      - set: back 31

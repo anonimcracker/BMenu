@@ -1,0 +1,713 @@
+id: menu:donate
+provider: default
+type: chest
+size: 54
+title: "<font:donate>%bruhfunsettings_theme_title%0A<white>1B2z1C</white></font>"
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  current_rank_default:
+    slot: 0,1,2,3
+    priority: 0
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_00FF00%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% У Вас уже есть привилегия или роль."
+      - "%bruhfunsettings_theme_text%Её возможности и команды указаны"
+      - "%bruhfunsettings_theme_text%в описании привилегий ниже."
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+  current_rank_player:
+    slot: 0,1,2,3
+    priority: 2
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_accent%✘%bruhfunsettings_theme_text% У Вас еще нет привилегии!"
+      - "%bruhfunsettings_theme_text%Не беда, её можно приобрести на"
+      - "%bruhfunsettings_theme_text%нашем сайте %bruhfunsettings_theme_accent%%triton_site.domain%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Игрок"
+  current_rank_baron:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_5cffe5%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Барона %bruhfunsettings_theme_text_or_ff0000%/kit Барон"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить зарплату %bruhfunsettings_theme_text_or_ff0000%/salary"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Принять положение лежа %bruhfunsettings_theme_text_or_ff0000%/crawl"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%2"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%6"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%7 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Барон"
+  current_rank_strazh:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_cdff00%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Стража %bruhfunsettings_theme_text_or_ff0000%/kit Страж"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Покончить жизнь самоубийством %bruhfunsettings_theme_text_or_ff0000%/suicide"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Воспользоваться Донат-Чатом %bruhfunsettings_theme_text_or_ff0000%/dchat"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%2"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%7"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%6 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Страж"
+  current_rank_geroy:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_00ff66%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Героя %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Надеть блок на голову %bruhfunsettings_theme_text_or_ff0000%/hat"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Телепортация вверх %bruhfunsettings_theme_text_or_ff0000%/top"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%2"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%4"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%8"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%6 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Герой"
+  current_rank_aspid:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_00cdff%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Аспида %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Очистить инвентарь %bruhfunsettings_theme_text_or_ff0000%/clear"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Восстановить голод %bruhfunsettings_theme_text_or_ff0000%/feed"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Восстановить здоровье %bruhfunsettings_theme_text_or_ff0000%/heal"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат реакции %bruhfunsettings_theme_text_or_ff0000%/me"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%2"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%4"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%9"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%5 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Аспид"
+  current_rank_squid:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_00fff7%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Сквида %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Эндер Сундук %bruhfunsettings_theme_text_or_ff0000%/ec"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть портативный верстак %bruhfunsettings_theme_text_or_ff0000%/wbench"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат Рекламы %bruhfunsettings_theme_text_or_ff0000%/ad"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат Покупки %bruhfunsettings_theme_text_or_ff0000%/buy"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат Продажи %bruhfunsettings_theme_text_or_ff0000%/sell"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Сохранение %bruhfunsettings_theme_text_or_00FF00%опыта %bruhfunsettings_theme_text%при смерти"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможность писать Цветным"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%5"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%10"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%5 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Сквид"
+  current_rank_glava:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_ff7800%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Главы %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат Объявления %bruhfunsettings_theme_text_or_ff0000%/bc"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Потушить себя командой %bruhfunsettings_theme_text_or_ff0000%/eext"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Отключить Личные сообщения %bruhfunsettings_theme_text_or_ff0000%/msgtoggle"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Отключить получение платежей %bruhfunsettings_theme_text_or_ff0000%/paytoggle"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Отключить телепортации %bruhfunsettings_theme_text_or_ff0000%/tptoggle"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить бесплатный опыт %bruhfunsettings_theme_text_or_ff0000%/exp"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Покормить игрока %bruhfunsettings_theme_text_or_ff0000%/feed Ник"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Вылечить игрока %bruhfunsettings_theme_text_or_ff0000%/heal Ник"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%1%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%6"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%11"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%4 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Глава"
+  current_rank_elita:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_cd00ff%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Элиты %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить время %bruhfunsettings_theme_text_or_ff0000%/time"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить погоду %bruhfunsettings_theme_text_or_ff0000%/weather"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Ткацкий станок %bruhfunsettings_theme_text_or_ff0000%/loom"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Стол картографа %bruhfunsettings_theme_text_or_ff0000%/carttable"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%3%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%7"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%12"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%4 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Элита"
+  current_rank_titan:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_ff4600%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Титана %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Телепортация на Блок взгляда %bruhfunsettings_theme_text_or_ff0000%/jump"
+      - '%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить режим "Афк"%bruhfunsettings_theme_text_or_ff0000% /afk'
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить точку варпа %bruhfunsettings_theme_text_or_ff0000%/setwarp"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Удалить точку варпа %bruhfunsettings_theme_text_or_ff0000%/delwarp"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Не кикает за АФК"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%5%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%4"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%8"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%13"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%3 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Титан"
+  current_rank_prince:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_accent_or_ff2300%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Принца %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть стол Кузнеца %bruhfunsettings_theme_text_or_ff0000%/smithtable"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Камнерез %bruhfunsettings_theme_text_or_ff0000%/stonecutter"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Точило %bruhfunsettings_theme_text_or_ff0000%/grindstone"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%9%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%5"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%9"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%14"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%3 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Принц"
+  current_rank_knyaz:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_accent_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_primary%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Князя %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Включить режим полёта %bruhfunsettings_theme_text_or_ff0000%/fly"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Выдать мут игроку %bruhfunsettings_theme_text_or_ff0000%/amute Ник"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Размутить игрока %bruhfunsettings_theme_text_or_ff0000%/unmute Ник"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Зачаровать предмет в руке %bruhfunsettings_theme_text_or_ff0000%/enchant"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть портативную Наковальню %bruhfunsettings_theme_text_or_ff0000%/anvil"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить скорость передвижения %bruhfunsettings_theme_text_or_ff0000%/speed"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ ⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%18%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%7"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%10"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%15"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%2 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Князь"
+  current_rank_gercog:
+    slot: 0,1,2,3
+    priority: 3
+    name: "%bruhfunsettings_theme_accent_or_ff0000%❖%bruhfunsettings_theme_text% Ваш ранг: %bruhfunsettings_theme_primary%%luckperms_primary_group_name%"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Герцога %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить зарплату %bruhfunsettings_theme_text_or_ff0000%/salary"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить бесплатный опыт %bruhfunsettings_theme_text_or_ff0000%/exp"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Вход на заполненный сервер"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Нет задержки телепортации"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%27%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%10"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%15"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%15"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%0 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+      - ""
+      - "&x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_muted_or_aaaaaa%%bruhfunsettings_theme_text_or_00aaaa%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%⚠ &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_highlight_or_ffff55%%bruhfunsettings_theme_text_or_ffaa00%Закончится через: &x%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%bruhfunsettings_theme_text_or_000000%%expirytime_auto%"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_view:
+      requirements:
+        group:
+          type: string equals
+          input: "%luckperms_primary_group_name%"
+          output: "Герцог"
+  cases:
+    slot: 4
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent%Кейсы"
+    lore:
+      - "%bruhfunsettings_theme_accent%➥ Нажми%bruhfunsettings_theme_text%, чтобы посмотреть"
+      - ""
+      - "%bruhfunsettings_theme_text_or_eff255%Много%bruhfunsettings_theme_text% видов кейсов,"
+      - "%bruhfunsettings_theme_text%с разным наполнением."
+      - "%bruhfunsettings_theme_text%Выбирай сам тот кейс,"
+      - "%bruhfunsettings_theme_text%который тебе нужен!"
+    model_data: {floats: 29.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] case:main'
+  glava:
+    slot: 5,6,7,8
+    name: "%bruhfunsettings_theme_primary_or_ff7800%[Глава] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_ff7800% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%2100р</st>%bruhfunsettings_theme_primary_or_00FF00% 59 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Главы %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат Объявления %bruhfunsettings_theme_text_or_ff0000%/bc"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Потушить себя командой %bruhfunsettings_theme_text_or_ff0000%/eext"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Отключить Личные сообщения %bruhfunsettings_theme_text_or_ff0000%/msgtoggle"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Отключить получение платежей %bruhfunsettings_theme_text_or_ff0000%/paytoggle"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Отключить телепортации %bruhfunsettings_theme_text_or_ff0000%/tptoggle"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить бесплатный опыт %bruhfunsettings_theme_text_or_ff0000%/exp"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Покормить игрока %bruhfunsettings_theme_text_or_ff0000%/feed Ник"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Вылечить игрока %bruhfunsettings_theme_text_or_ff0000%/heal Ник"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%1%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%6"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%11"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%4 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  baron:
+    slot: 9,10,11,12
+    name: "%bruhfunsettings_theme_primary_or_5cffe5%[Барон] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_5cffe5% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%270р</st>%bruhfunsettings_theme_primary_or_00FF00% 0 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Барона %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить зарплату %bruhfunsettings_theme_text_or_ff0000%/salary"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Принять положение лежа %bruhfunsettings_theme_text_or_ff0000%/crawl"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%2"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%6"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%7 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  elita:
+    slot: 14,15,16,17
+    name: "%bruhfunsettings_theme_primary_or_cd00ff%[Элита] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_cd00ff% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%2940р</st>%bruhfunsettings_theme_primary_or_00FF00% 89 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Элиты %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить время %bruhfunsettings_theme_text_or_ff0000%/time"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить погоду %bruhfunsettings_theme_text_or_ff0000%/weather"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Ткацкий станок %bruhfunsettings_theme_text_or_ff0000%/loom"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Стол картографа %bruhfunsettings_theme_text_or_ff0000%/carttable"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%3%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%7"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%12"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%4 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  strazh:
+    slot: 18,19,20,21
+    name: "%bruhfunsettings_theme_primary_or_cdff00%[Страж] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_cdff00% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%450р</st>%bruhfunsettings_theme_primary_or_00FF00% 0 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Стража %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Покончить жизнь самоубийством %bruhfunsettings_theme_text_or_ff0000%/suicide"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Воспользоваться Донат-Чатом %bruhfunsettings_theme_text_or_ff0000%/dchat"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%2"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%7"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%6 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  how_to_buy:
+    slot: 22
+    name: "%bruhfunsettings_theme_primary_or_cc0000%[?] %bruhfunsettings_theme_accent%Как купить?"
+    lore:
+      - "%bruhfunsettings_theme_accent%1.%bruhfunsettings_theme_text% Заходим на сайт%bruhfunsettings_theme_text_or_eff255% %bruhfunsettings_theme_accent%%triton_site.domain%"
+      - "%bruhfunsettings_theme_accent%2.%bruhfunsettings_theme_text% Выбираем услугу"
+      - "%bruhfunsettings_theme_accent%3.%bruhfunsettings_theme_text% Вводим информацию"
+      - "%bruhfunsettings_theme_accent%4.%bruhfunsettings_theme_text% Выбираем способ оплаты"
+      - "%bruhfunsettings_theme_accent%5.%bruhfunsettings_theme_text% Оплачиваем и ждем%bruhfunsettings_theme_text_or_eff255% 2 сек"
+      - "%bruhfunsettings_theme_accent%6.%bruhfunsettings_theme_text_or_00FF00% Готово!%bruhfunsettings_theme_text% Донат у Вас!"
+    model_data: {floats: 28.0, flags: [], colors: [], strings: []}
+    material: paper
+  titan:
+    slot: 23,24,25,26
+    name: "%bruhfunsettings_theme_primary_or_ff4600%[Титан] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_ff4600% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%4200р</st>%bruhfunsettings_theme_primary_or_00FF00% 119 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Титана %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Телепортация на Блок взгляда %bruhfunsettings_theme_text_or_ff0000%/jump"
+      - '%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить режим "Афк"%bruhfunsettings_theme_text_or_ff0000% /afk'
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить точку варпа %bruhfunsettings_theme_text_or_ff0000%/setwarp"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Удалить точку варпа %bruhfunsettings_theme_text_or_ff0000%/delwarp"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Не кикает за АФК"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%5%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%4"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%8"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%13"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%3 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  geroy:
+    slot: 27,28,29,30
+    name: "%bruhfunsettings_theme_primary_or_00ff66%[Герой] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_00ff66% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%540р</st>%bruhfunsettings_theme_primary_or_00FF00% 0 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Героя %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Надеть блок на голову %bruhfunsettings_theme_text_or_ff0000%/hat"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Телепортация вверх %bruhfunsettings_theme_text_or_ff0000%/top"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%2"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%4"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%8"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%6 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  prince:
+    slot: 32,33,34,35
+    name: "%bruhfunsettings_theme_primary_or_ff2300%[Принц] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_ff2300% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%5400р</st>%bruhfunsettings_theme_primary_or_00FF00% 149 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Принца %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть стол Кузнеца %bruhfunsettings_theme_text_or_ff0000%/smithtable"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Камнерез %bruhfunsettings_theme_text_or_ff0000%/stonecutter"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Точило %bruhfunsettings_theme_text_or_ff0000%/grindstone"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%9%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%5"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%9"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%14"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%3 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  aspid:
+    slot: 36,37,38,39
+    name: "%bruhfunsettings_theme_primary_or_00cdff%[Аспид] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_00cdff% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%900р</st>%bruhfunsettings_theme_primary_or_00FF00% 0 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Аспида %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Очистить инвентарь %bruhfunsettings_theme_text_or_ff0000%/clear"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Восстановить голод %bruhfunsettings_theme_text_or_ff0000%/feed"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Восстановить здоровье %bruhfunsettings_theme_text_or_ff0000%/heal"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат реакции %bruhfunsettings_theme_text_or_ff0000%/me"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%2"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%4"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%9"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%5 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  tokens:
+    slot: 40
+    name: "%bruhfunsettings_theme_primary_or_009900%[⛁] %bruhfunsettings_theme_accent_or_00FF00%Токены"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_00FF00%➥ Нажми%bruhfunsettings_theme_text%, чтобы посмотреть"
+      - ""
+      - "%bruhfunsettings_theme_text_or_00FF00%Донат-валюта%bruhfunsettings_theme_text% сервера,"
+      - "%bruhfunsettings_theme_text%за которую можно купить"
+      - "%bruhfunsettings_theme_text%почти всё: %bruhfunsettings_theme_text_or_7dfcd1%Кит наборы%bruhfunsettings_theme_text%,"
+      - "%bruhfunsettings_theme_text_or_eff255%Донат-вещи%bruhfunsettings_theme_text%,%bruhfunsettings_theme_text_or_eff255% Кейсы %bruhfunsettings_theme_text%и т.д"
+    model_data: {floats: 30.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:main'
+  knyaz:
+    slot: 41,42,43,44
+    name: "%bruhfunsettings_theme_primary%[Князь] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%7200р</st>%bruhfunsettings_theme_primary_or_00FF00% 199 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Князя %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Включить режим полёта %bruhfunsettings_theme_text_or_ff0000%/fly"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Выдать мут игроку %bruhfunsettings_theme_text_or_ff0000%/amute Ник"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Размутить игрока %bruhfunsettings_theme_text_or_ff0000%/unmute Ник"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Зачаровать предмет в руке %bruhfunsettings_theme_text_or_ff0000%/enchant"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть портативную Наковальню %bruhfunsettings_theme_text_or_ff0000%/anvil"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Установить скорость передвижения %bruhfunsettings_theme_text_or_ff0000%/speed"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ ⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%18%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%7"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%10"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%15"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%2 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  squid:
+    slot: 45,46,47,48
+    name: "%bruhfunsettings_theme_primary_or_00fff7%[Сквид] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_00fff7% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%1500р</st>%bruhfunsettings_theme_primary_or_00FF00% 39 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Сквида %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть Эндер Сундук %bruhfunsettings_theme_text_or_ff0000%/ec"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Открыть портативный верстак %bruhfunsettings_theme_text_or_ff0000%/wbench"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат Рекламы %bruhfunsettings_theme_text_or_ff0000%/ad"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат Покупки %bruhfunsettings_theme_text_or_ff0000%/buy"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Написать в чат Продажи %bruhfunsettings_theme_text_or_ff0000%/sell"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Сохранение %bruhfunsettings_theme_text_or_00FF00%опыта %bruhfunsettings_theme_text%при смерти"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможность писать Цветным"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%3"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%5"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%10"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%5 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'
+  gercog:
+    slot: 50,51,52,53
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[Герцог] %bruhfunsettings_theme_text%%player_name%%bruhfunsettings_theme_primary_or_ff0000% %bruhfunsettings_theme_text%⇨ от <st>%bruhfunsettings_theme_primary_or_fc6565%14400р</st>%bruhfunsettings_theme_primary_or_00FF00% 419 руб"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ff0000%╔══════════════════"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Команды:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить наборы Герцога %bruhfunsettings_theme_text_or_ff0000%/kit"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить зарплату %bruhfunsettings_theme_text_or_ff0000%/salary"
+      - "%bruhfunsettings_theme_text_or_ff0000%║%bruhfunsettings_theme_text% Получить бесплатный опыт %bruhfunsettings_theme_text_or_ff0000%/exp"
+      - "%bruhfunsettings_theme_text_or_ff0000%╠╣%bruhfunsettings_theme_text_or_fc6565% <b>Возможности:"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Вход на заполненный сервер"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Нет задержки телепортации"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_accent%⚒%bruhfunsettings_theme_text% Починка предметов: %bruhfunsettings_theme_highlight_or_ffff00%27%bruhfunsettings_theme_text_or_8c8c8c% (/fix)"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_7dfcd1%☘%bruhfunsettings_theme_text% Точек дома: %bruhfunsettings_theme_text_or_7dfcd1%10"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_ff0000%✠%bruhfunsettings_theme_text% Блоков Региона: %bruhfunsettings_theme_text_or_ff0000%15"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_916fd8%❖%bruhfunsettings_theme_text% Слотов на аукционе: %bruhfunsettings_theme_text_or_916fd8%15"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_6500fc%৩%bruhfunsettings_theme_text% Задержка Телепорта: %bruhfunsettings_theme_text_or_6500fc%0 сек"
+      - "%bruhfunsettings_theme_text_or_ff0000%║ %bruhfunsettings_theme_text_or_00FF00%✔%bruhfunsettings_theme_text% Возможности привилегии ниже"
+      - "%bruhfunsettings_theme_text_or_ff0000%╚══════════════════"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╔══════════════════╗'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ║%bruhfunsettings_theme_text% Покупка на сайте %bruhfunsettings_theme_success%%triton_site.domain%%bruhfunsettings_theme_danger%  ║'
+        - '[MESSAGE] %bruhfunsettings_theme_danger%   ╚══════════════════╝'
+        - '[SOUND] BLOCK_NOTE_BLOCK_PLING'
+        - '[CLOSE]'

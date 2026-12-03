@@ -1,0 +1,362 @@
+id: main:doncmd
+provider: default
+type: chest
+size: 45
+title: '<font:minecraft:donmenu>%bruhfunsettings_theme_title%0B<white>1c2z2d</white></font>'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться...'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[SOUND] ENTITY_ARROW_SHOOT'
+        - '[OPEN] main:donmenu'
+  profile:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Открыть профиль %bruhfunsettings_theme_muted_or_8c8c8c%(/profile)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Изучайте других игроков и'
+      - '%bruhfunsettings_theme_text_or_ffffe6%и взаимодействуйте с ними'
+    model_data: {floats: 329.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] profile'
+  settings:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚒]%bruhfunsettings_theme_accent_or_ff6600% Настройки %bruhfunsettings_theme_muted_or_8c8c8c%(/settings)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти'
+    model_data: {floats: 330.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] settings'
+  flyspeed:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Скорость полета %bruhfunsettings_theme_muted_or_8c8c8c%(/flyspeed)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы изменить'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Переходите на ультразвук'
+      - '%bruhfunsettings_theme_text_or_ffffe6%при своих перелётах'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    model_data: {floats: 323.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:flyspeed'
+  rename:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Изменить имя предмета %bruhfunsettings_theme_muted_or_8c8c8c%(/name)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы изменить'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Кастомизируйте свои предметы,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%давая им красочные имена'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Сквид'
+    model_data: {floats: 328.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/name ''>%bruhfunsettings_theme_accent%➥ /name [новое имя предмета]</click>'
+  warp:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Установить варп %bruhfunsettings_theme_muted_or_8c8c8c%(/setwarp || /delwarp)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы создать'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ff0000%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% установить %bruhfunsettings_theme_accent_or_ff6600%Варп'
+      - '%bruhfunsettings_theme_primary_or_ff0000%[ПКМ]%bruhfunsettings_theme_text_or_ffffe6% удалить %bruhfunsettings_theme_accent_or_ff6600%Варп'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Создавайте телепорты,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%которые доступны всем'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Титан'
+    model_data: {floats: 331.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_left_click:
+      commands:
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/setwarp ''>%bruhfunsettings_theme_accent%➥ /setwarp [название варпа]</click>'
+    on_right_click:
+      commands:
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/delwarp ''>%bruhfunsettings_theme_accent%➥ /delwarp [название варпа]</click>'
+  rubbish:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Очистка мусора %bruhfunsettings_theme_muted_or_8c8c8c%(/rubbish)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Любите порядок в инвентаре?'
+      - '%bruhfunsettings_theme_text_or_ffffe6%Меню поможет Вам его навести!'
+    model_data: {floats: 336.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[OPEN] main:rubbish'
+  advert:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Реклама в чате'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Выделяйте свои сообщения в чате:'
+      - '%bruhfunsettings_theme_text_or_ffffe6%продажа, покупка, реклама,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%объявления и мини-объявления.'
+    model_data: {floats: 315.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[OPEN] main:admess'
+  craft:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Виртуальный верстак %bruhfunsettings_theme_muted_or_8c8c8c%(/craft)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Сквид'
+    model_data: {floats: 337.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] craft'
+  enderchest:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Виртуальный эндер-сундук %bruhfunsettings_theme_muted_or_8c8c8c%(/ec)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Сквид'
+    model_data: {floats: 321.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] eec'
+  anvil:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Виртуальная наковальня %bruhfunsettings_theme_muted_or_8c8c8c%(/anvil)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Князь'
+    model_data: {floats: 317.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] anvil %player_name%'
+  grindstone:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Виртуальное точило %bruhfunsettings_theme_muted_or_8c8c8c%(/grindstone)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Принц'
+    model_data: {floats: 324.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] grindstone'
+  smithing:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Виртуальный стол кузнеца %bruhfunsettings_theme_muted_or_8c8c8c%(/smithtable)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Принц'
+    model_data: {floats: 332.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] smithingtable'
+  stonecutter:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Виртуальная камнерезка %bruhfunsettings_theme_muted_or_8c8c8c%(/stonecutter)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Принц'
+    model_data: {floats: 333.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] stonecutter'
+  loom:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Виртуальный ткацкий станок %bruhfunsettings_theme_muted_or_8c8c8c%(/loom)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Элита'
+    model_data: {floats: 326.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] loom'
+  cartography:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Виртуальный стол картографа %bruhfunsettings_theme_muted_or_8c8c8c%(/carttable)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Элита'
+    model_data: {floats: 327.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] cartographytable'
+  top:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Телепортация вверх %bruhfunsettings_theme_muted_or_8c8c8c%(/top)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Герой'
+    model_data: {floats: 335.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] top'
+        - '[CLOSE]'
+  previous:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% К прошлому месту %bruhfunsettings_theme_muted_or_8c8c8c%(/back)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы вернуться'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Сквид'
+    model_data: {floats: 318.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] back'
+        - '[CLOSE]'
+  afk:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Режим афк %bruhfunsettings_theme_muted_or_8c8c8c%(/afk)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти в режим'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Титан'
+    model_data: {floats: 316.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] afk'
+        - '[CLOSE]'
+  heal:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Исцелиться %bruhfunsettings_theme_muted_or_8c8c8c%(/heal)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы исцелиться'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ff0000%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% исцелить %bruhfunsettings_theme_accent_or_ff6600%себя'
+      - '%bruhfunsettings_theme_primary_or_ff0000%[ПКМ]%bruhfunsettings_theme_text_or_ffffe6% исцелить %bruhfunsettings_theme_accent_or_ff6600%другого игрока'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Восполните единицы здоровья'
+      - '%bruhfunsettings_theme_text_or_ffffe6%себе и своим друзьям'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Аспид'
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Другому игроку от:%bruhfunsettings_theme_primary_or_ff0000% Глава'
+    model_data: {floats: 325.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_left_click:
+      commands:
+        - '[CLOSE]'
+        - '[PLAYER] heal'
+    on_right_click:
+      commands:
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/heal ''>%bruhfunsettings_theme_accent%➥ /heal [ник игрока]</click>'
+  feed:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Покушать %bruhfunsettings_theme_muted_or_8c8c8c%(/feed)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы покушать'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ff0000%[ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% покормить %bruhfunsettings_theme_accent_or_ff6600%себя'
+      - '%bruhfunsettings_theme_primary_or_ff0000%[ПКМ]%bruhfunsettings_theme_text_or_ffffe6% покормить %bruhfunsettings_theme_accent_or_ff6600%другого игрока'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Заботьтесь о своем питании'
+      - '%bruhfunsettings_theme_text_or_ffffe6%и спасайте от голода других'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Аспид'
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Другому игроку от:%bruhfunsettings_theme_primary_or_ff0000% Глава'
+    model_data: {floats: 322.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_left_click:
+      commands:
+        - '[CLOSE]'
+        - '[PLAYER] feed'
+    on_right_click:
+      commands:
+        - '[CLOSE]'
+        - '[MESSAGE] <click:suggest_command:''/feed ''>%bruhfunsettings_theme_accent%➥ /feed [ник игрока]</click>'
+  extinguish:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Потушить себя %bruhfunsettings_theme_muted_or_8c8c8c%(/eext)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы потушить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Глава'
+    model_data: {floats: 320.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] eext'
+        - '[CLOSE]'
+  suicide:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[●]%bruhfunsettings_theme_accent_or_ff6600% Самоубийство %bruhfunsettings_theme_muted_or_8c8c8c%(/suicide)'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы выполнить'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%⚠%bruhfunsettings_theme_text_or_ffffe6% Доступно от:%bruhfunsettings_theme_primary_or_ff0000% Страж'
+    model_data: {floats: 334.0, flags: [], colors: [], strings: []}
+    item_flags: [HIDE_PLACED_ON, HIDE_ADDITIONAL_TOOLTIP, HIDE_ENCHANTS, HIDE_ARMOR_TRIM, HIDE_UNBREAKABLE, HIDE_ATTRIBUTES, HIDE_DYE, HIDE_DESTROYS]
+    on_click:
+      commands:
+        - '[PLAYER] suicide'
+        - '[CLOSE]'
+animation:
+  - tick: 1
+    opcodes:
+      - set: back 3
+      - set: back 4
+      - set: back 5
+      - set: profile 10
+      - set: settings 11
+      - set: flyspeed 12
+      - set: rename 13
+      - set: warp 14
+      - set: rubbish 15
+      - set: advert 16
+      - set: craft 18
+      - set: enderchest 19
+      - set: anvil 20
+      - set: grindstone 21
+      - set: smithing 23
+      - set: stonecutter 24
+      - set: loom 25
+      - set: cartography 26
+      - set: top 28
+      - set: previous 29
+      - set: afk 30
+      - set: heal 31
+      - set: feed 32
+      - set: extinguish 33
+      - set: suicide 34

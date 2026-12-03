@@ -1,0 +1,46 @@
+id: main:free_kits
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:free>%bruhfunsettings_theme_title%0B<white>1G2z2</white></font><font:minecraft:default>󐀨</font><font:minecraft:title><white>БЕСПЛАТНЫЙ
+  НАБОР</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  gift:
+    slot: 12,13,14,21,22,23,30,31,32
+    material: paper
+    name: '%bruhfunsettings_theme_accent%PvP-набор Князя'
+    lore:
+    - '%bruhfunsettings_theme_text%Бесплатный боевой набор для игры.'
+    - '%bruhfunsettings_theme_text%Получение: %bruhfunsettings_theme_highlight%раз
+      в 24 часа'
+    - '%bruhfunsettings_theme_text%Статус: %bruhfunsettings_theme_success%%bruhfungreatkits_freegift_status%'
+    - ''
+    - '%bruhfunsettings_theme_text%Освободите место для всего набора.'
+    - '%bruhfunsettings_theme_accent%➥ Нажмите на подарок, чтобы получить'
+    all_flags: true
+    on_click:
+      commands:
+      - '[CONSOLE] bruhfungreatkits:bruhfreekit %player_name%'
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+  back:
+    slot: '4'
+    material: paper
+    name: '%bruhfunsettings_theme_text%Назад к подаркам'
+    all_flags: true
+    on_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] main:free'
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []

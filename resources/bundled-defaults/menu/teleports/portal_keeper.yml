@@ -1,0 +1,74 @@
+id: bparser:9f9270ea-94f1-471a-92ae-34a646366ddd
+provider: default
+type: chest
+size: 27
+title: <b>%bruhfunsettings_theme_primary%● %bruhfunsettings_theme_accent%Хранитель портала
+items:
+  b:
+    name: '%bruhfunsettings_theme_outer_name%'
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: '%bruhfunsettings_theme_outer_name%'
+    lore: []
+    material: '%bruhfunsettings_theme_inner_material%'
+  d:
+    name: '%bruhfunsettings_theme_primary%●%bruhfunsettings_theme_accent% Адская резня'
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text% Где спавнится?'
+      - '%bruhfunsettings_theme_primary%  ⏵%bruhfunsettings_theme_text% Отдельный мир, в который можно'
+      - '%bruhfunsettings_theme_primary%  %bruhfunsettings_theme_text% попасть через портал на спавне'
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%❱❱%bruhfunsettings_theme_text% Информация'
+      - '%bruhfunsettings_theme_primary%  ⏵ Спавнит%bruhfunsettings_theme_text% сильных мобов,'
+      - '%bruhfunsettings_theme_text%  с которых падают монеты и ресы'
+    material: soul_lantern
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] event delay'
+        - '[CLOSE]'
+animation:
+  - tick: 0
+    opcodes:
+      - sound: minecraft:ui.button.click 1.0 1.0
+      - sound: minecraft:block.glass.place 1.0 1.0
+  - tick: 0
+    opcodes:
+      - set: b 0,1,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26
+      - set: c 2,10
+      - sound: minecraft:ui.button.click 1.0 1.0
+      - sound: minecraft:block.glass.place 1.0 1.0
+  - tick: 2
+    opcodes:
+      - remove: 3,11
+      - sound: minecraft:block.glass.place 1.0 1.0
+  - tick: 3
+    opcodes:
+      - remove: 4,12
+      - set: c 20
+      - sound: minecraft:block.glass.place 1.0 1.0
+  - tick: 5
+    opcodes:
+      - remove: 5,21
+      - set: d 13
+      - sound: minecraft:block.glass.place 1.0 1.0
+  - tick: 6
+    opcodes:
+      - remove: 14,22
+      - set: c 6
+      - sound: minecraft:block.glass.place 1.0 1.0
+  - tick: 7
+    opcodes:
+      - remove: 15,23
+  - tick: 10
+    opcodes:
+      - set: c 16,24
+  - tick: 9
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

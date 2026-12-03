@@ -1,0 +1,300 @@
+id: donshop:books_7
+provider: default
+type: CHEST
+size: 54
+title: '%bruhfunsettings_theme_primary_or_ff0000%&l❖ ${LO2}&lМагазин:%bruhfunsettings_theme_primary_or_ff0000% &lКниги'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+args:
+  LO2: '%bruhfunsettings_theme_accent_or_ff6600%'
+  LW2: '%bruhfunsettings_theme_text_or_ffffe6%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+items:
+  b:
+    name: ${RPN}
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    material: '%bruhfunsettings_theme_inner_material%'
+  d:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:default'
+    color: "#FF0000"
+  e:
+    name: "%bruhfunsettings_theme_highlight_or_ff0066%[✦]%bruhfunsettings_theme_accent_or_ff6600% Уникальные чары"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Чары, которых нет'
+      - '%bruhfunsettings_theme_text_or_ffffe6%в обычном Minecraft'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%21"
+    material: NETHER_STAR
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_6'
+  f:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚔]%bruhfunsettings_theme_accent_or_ff6600% Чары для Оружия"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Меч, топор, лук и арбалет'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%21"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%6"
+    material: NETHERITE_SWORD
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_1'
+  g:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚓]%bruhfunsettings_theme_accent_or_ff6600% Чары для Трезубца"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Трезубец'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%17"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%10"
+    material: TRIDENT
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_2'
+  h:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✶]%bruhfunsettings_theme_accent_or_ff6600% Чары для Булавы"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Булава'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%4"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%4"
+    material: MACE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_5'
+  i:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✠]%bruhfunsettings_theme_accent_or_ff6600% Чары для Брони"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Шлем, нагрудник, поножи'
+      - '%bruhfunsettings_theme_text_or_ffffe6%и ботинки'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%13"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%2"
+    material: NETHERITE_CHESTPLATE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_3'
+  j:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⛏]%bruhfunsettings_theme_accent_or_ff6600% Чары для Инструментов"
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Кирка, топор, лопата,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%мотыга и удочка'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Книг в продаже: %bruhfunsettings_theme_highlight_or_ffffe6%14"
+      - "%bruhfunsettings_theme_accent_or_ff6600%✦%bruhfunsettings_theme_text_or_ffffe6% Из них уникальных: %bruhfunsettings_theme_highlight_or_ffff00%7"
+    material: NETHERITE_PICKAXE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_4'
+  k:
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[ℹ]%bruhfunsettings_theme_accent_or_ff6600% Справка"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Максимальные уровни чар'
+      - '%bruhfunsettings_theme_text_or_ffffe6%и проклятия'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Раздел: %bruhfunsettings_theme_success_or_00ff00%[Открыт]"
+    material: KNOWLEDGE_BOOK
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:books_7'
+  l:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Макс. уровни: обычные чары"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Любой чар вне списков: X'
+      - ''
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Острота VII'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Прочность V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Защита V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Защита от снарядов V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Взрывоустойчивость V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Огнеупорность V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Проворство V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Добыча V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Разящий клинок V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Плотность V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Сила V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Удача V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Приманка V'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Подводник III'
+    material: BOOK
+  m:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Макс. уровни: обычные чары"
+    lore:
+      - ''
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Подводная ходьба III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Скорость души III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Шипы III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Пробитие III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Заговор огня III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Починка II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Ледоход II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Отдача II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Быстрая перезарядка II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Откидывание II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Бесконечность I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Воспламенение I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Тройной выстрел I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Шёлковое касание I'
+    material: BOOK
+  n:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Макс. уровни: уникальные чары"
+    lore:
+      - ''
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Штопор III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Детекция III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Мощность III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Яд III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Скаут III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Опытный III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Ступор III'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Бульдозер II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Тяжёлый II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Дровосек II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Окисление II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Притяжение II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Нестабильный II'
+    material: BOOK
+  o:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Макс. уровни: уникальные чары"
+    lore:
+      - ''
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Вампиризм II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Снайпер II'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Мощный удар I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Подрывник I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Попрыгун I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Лаваход I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Магнит I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Мега-бульдозер I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Пингер I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Возвращение I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Авто-Плавка I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Божье касание I'
+      - ' %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% Паутина I'
+    material: BOOK
+  p:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[☠]%bruhfunsettings_theme_accent_or_ff6600% Тяжёлый (проклятие)"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%При использовании предмета'
+      - '%bruhfunsettings_theme_text_or_ffffe6%вы получаете эффект'
+      - '%bruhfunsettings_theme_text_or_ffffe6%Утомления'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Инструменты"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%II"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%⛁ Магазин: [Не продаётся]'
+    material: ENCHANTED_BOOK
+  q:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[☠]%bruhfunsettings_theme_accent_or_ff6600% Нестабильный (проклятие)"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Предмет с этим чаром'
+      - '%bruhfunsettings_theme_text_or_ffffe6%ломается быстрее'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%⚒%bruhfunsettings_theme_text_or_ffffe6% Подходит: %bruhfunsettings_theme_highlight_or_ffff00%Любой предмет"
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% Макс. уровень: %bruhfunsettings_theme_highlight_or_ffff00%II"
+      - "%bruhfunsettings_theme_accent_or_ff6600%❖%bruhfunsettings_theme_text_or_ffffe6% Чародейский стол: %bruhfunsettings_theme_success_or_00ff00%[Попадается]"
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%⛁ Магазин: [Не продаётся]'
+    material: ENCHANTED_BOOK
+  r:
+    name: "%bruhfunsettings_theme_danger_or_ff0000%[ℹ]%bruhfunsettings_theme_accent_or_ff6600% Как применить книгу"
+    lore:
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%① Купите нужную книгу'
+      - '%bruhfunsettings_theme_text_or_ffffe6%② Положите предмет и книгу'
+      - '%bruhfunsettings_theme_text_or_ffffe6%   в наковальню'
+      - '%bruhfunsettings_theme_text_or_ffffe6%③ Заберите зачарованный предмет'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Одинаковые чары объединяются'
+      - '%bruhfunsettings_theme_text_or_ffffe6%до максимального уровня'
+      - ''
+      - "%bruhfunsettings_theme_accent_or_ff6600%★%bruhfunsettings_theme_text_or_ffffe6% От Князя: %bruhfunsettings_theme_highlight_or_ffff00%зачарование"
+      - '%bruhfunsettings_theme_text_or_ffffe6%без книг по команде /ench'
+    material: ANVIL
+animation:
+  - tick: 0
+    opcodes:
+      - set: b 0,1,2,3,5,6,7,8,9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53
+      - set: d 4
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 37,38,39,40,41,42,43
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 28,29,30,31,32,33,34
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 19,20,21,22,23,24,25
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 10,11,12,13,14,15,16
+  - tick: 5
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: e 10
+      - set: f 11
+      - set: g 12
+      - set: h 13
+      - set: i 14
+      - set: j 15
+      - set: k 16
+  - tick: 6
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 20,22,24
+      - set: l 19
+      - set: m 21
+      - set: n 23
+      - set: o 25
+  - tick: 7
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 28,29,31,33,34
+      - set: p 30
+      - set: q 32
+  - tick: 8
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 37,38,39,41,42,43
+      - set: r 40

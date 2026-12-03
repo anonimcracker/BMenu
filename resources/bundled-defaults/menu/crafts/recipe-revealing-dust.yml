@@ -1,0 +1,61 @@
+id: crafts:Kraft-Yavnaya-pyl
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:craft>%bruhfunsettings_theme_title%0A<white>1D2z2E</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  a:
+    slot: 11,13,29,31
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сахар</gradient>'
+    lore: []
+    material: sugar
+  b:
+    slot: 12,20,22,30
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Порох</gradient>'
+    lore: []
+    material: gunpowder
+  c:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Око Эндера</gradient>'
+    lore: ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы открыть рецепт'
+    material: ender_eye
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] crafts:Kraft-Dezorientatsiya'
+  ft-ftid-sheerdust:
+    slot: 25
+    name: '%bruhfunsettings_theme_primary_or_aqua%[%bruhfunsettings_theme_gradient_accent_55fff5_55ffcf_55ffa8_55ff82%★] Явная пыль</gradient>'
+    lore:
+    - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы скрафтить'
+    - ''
+    - '%bruhfunsettings_theme_accent%❖%bruhfunsettings_theme_text% Требуется:'
+    - ' %bruhfuncraftutil_mark_Kraft-Yavnaya-pyl_1%%bruhfunsettings_theme_text% Сахар%bruhfunsettings_theme_highlight_or_ffff00% x4'
+    - ' %bruhfuncraftutil_mark_Kraft-Yavnaya-pyl_2%%bruhfunsettings_theme_text% Порох%bruhfunsettings_theme_highlight_or_ffff00% x4'
+    - ' %bruhfuncraftutil_mark_Kraft-Yavnaya-pyl_3%%bruhfunsettings_theme_text% Око Эндера%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    tick_speed: 20
+    on_tick: '[update]'
+    material: sugar
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] bruhfuncraftutil Kraft-Yavnaya-pyl'
+  d:
+    slot: 36
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[BACK_OR_OPEN] crafts:Vse-dlya-PvP'

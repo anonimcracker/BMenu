@@ -1,0 +1,171 @@
+id: rtp
+provider: default
+type: chest
+size: 54
+title: "<font:minecraft:rtp>%bruhfunsettings_theme_title%0A<white>1B2z2C</white></font>"
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  small:
+    slot: 0,1,2,3,4,9,10,11,12,13
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Маленькая территория'
+    lore:
+      - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, для телепортации'
+      - ''
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Случайная точка рядом со спавном'
+      - ''
+      - '%bruhfunsettings_theme_accent%＄ %bruhfunsettings_theme_text%Цена: %bruhfunsettings_theme_success_or_00ff00%Бесплатно'
+      - ''
+      - '%bruhfunsettings_theme_muted_or_8c8c8c%Команда: /rtp small'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    all_flags: true
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[CONSOLE] rtpnoaccept small %player_name%'
+  copper:
+    slot: 5,6,7,8,14,15,16,17
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Медный данж'
+    lore:
+      - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, для телепортации'
+      - ''
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Подземелье с медными комнатами'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ffff00%＄ %bruhfunsettings_theme_text%Цена: %bruhfunsettings_theme_text_or_ffff00%250,000 Монет'
+      - ''
+      - '%bruhfunsettings_theme_muted_or_8c8c8c%Команда: /rtp copper_dungeon'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    all_flags: true
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[CONSOLE] rtpnoaccept copper_dungeon %player_name%'
+  big:
+    slot: 18,19,20,21,22,27,28,29,30,31
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Большая территория'
+    lore:
+      - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, для телепортации'
+      - ''
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Случайная точка на большой территории'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ffff00%＄ %bruhfunsettings_theme_text%Цена: %bruhfunsettings_theme_text_or_ffff00%250,000 Монет'
+      - ''
+      - '%bruhfunsettings_theme_muted_or_8c8c8c%Команда: /rtp big'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    all_flags: true
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[CONSOLE] rtpnoaccept big %player_name%'
+  warden:
+    slot: 23,24,25,26,32,33,34,35
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Город Вардена'
+    lore:
+      - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, для телепортации'
+      - ''
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Древний город с Варденами'
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Будьте осторожны'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ffff00%＄ %bruhfunsettings_theme_text%Цена: %bruhfunsettings_theme_text_or_ffff00%250,000 Монет'
+      - ''
+      - '%bruhfunsettings_theme_muted_or_8c8c8c%Команда: /rtp warden_city'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    all_flags: true
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[CONSOLE] rtpnoaccept warden_city %player_name%'
+  event:
+    slot: 36,37,38,39,40
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Ближе к ивенту'
+    lore:
+      - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, для телепортации'
+      - ''
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Переносит вас к месту серверного ивента'
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Работает только пока ивент идёт'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ffff00%＄ %bruhfunsettings_theme_text%Цена: %bruhfunsettings_theme_text_or_ffff00%250,000 Монет'
+      - ''
+      - '%bruhfunsettings_theme_muted_or_8c8c8c%Команда: /rtp event'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    all_flags: true
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[CONSOLE] rtpnoaccept event %player_name%'
+  nether:
+    slot: 41,42,43,44
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Нижний мир'
+    lore:
+      - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, для телепортации'
+      - ''
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Случайная точка в Нижнем мире'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ffff00%＄ %bruhfunsettings_theme_text%Цена: %bruhfunsettings_theme_text_or_ffff00%250,000 Монет'
+      - ''
+      - '%bruhfunsettings_theme_muted_or_8c8c8c%Команда: /rtp nether'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    all_flags: true
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[CONSOLE] rtpnoaccept nether %player_name%'
+  near_player:
+    slot: 45,46,47,48,49
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Ближе к игроку'
+    lore:
+      - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, для телепортации'
+      - ''
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Переносит вас примерно за 100 блоков'
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%от случайного игрока в мире world'
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Работает, когда онлайн от 3 игроков'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ffff00%＄ %bruhfunsettings_theme_text%Цена: %bruhfunsettings_theme_text_or_ffff00%100,000 Монет'
+      - '%bruhfunsettings_theme_accent%⌛ %bruhfunsettings_theme_text%Задержка: %bruhfunsettings_theme_text_or_ffff00%5 минут'
+      - '%bruhfunsettings_theme_accent%✔ %bruhfunsettings_theme_text%Доступно от: %bruhfunsettings_theme_text_or_ffff00%Аспид'
+      - ''
+      - '%bruhfunsettings_theme_muted_or_8c8c8c%Команда: /rtp near_player'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    all_flags: true
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[CONSOLE] rtpnoaccept near_player %player_name%'
+  near_base:
+    slot: 50,51,52,53
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Ближе к базе'
+    lore:
+      - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, для телепортации'
+      - ''
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%Переносит вас примерно за 100 блоков'
+      - '%bruhfunsettings_theme_accent%❖ %bruhfunsettings_theme_text%от случайной чужой базы'
+      - ''
+      - '%bruhfunsettings_theme_primary_or_ffff00%＄ %bruhfunsettings_theme_text%Цена: %bruhfunsettings_theme_text_or_ffff00%500,000 Монет'
+      - '%bruhfunsettings_theme_accent%⌛ %bruhfunsettings_theme_text%Задержка: %bruhfunsettings_theme_text_or_ffff00%6 часов'
+      - '%bruhfunsettings_theme_accent%✔ %bruhfunsettings_theme_text%Доступно от: %bruhfunsettings_theme_text_or_ffff00%Принц'
+      - ''
+      - '%bruhfunsettings_theme_muted_or_8c8c8c%Команда: /rtp near_base'
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    all_flags: true
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CLOSE]'
+        - '[CONSOLE] rtpnoaccept near_base %player_name%'

@@ -1,0 +1,220 @@
+id: kitdetail:gercog_trim_color
+provider: default
+type: CHEST
+size: 45
+title: '%bruhfunsettings_theme_primary_or_ff0000%&l● ${LO2}&lВыберите цвет узора'
+args:
+  LO2: '%bruhfunsettings_theme_accent%'
+  LW2: '%bruhfunsettings_theme_text%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+  THORNS: '0'
+  PATTERN: sentry
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] LO2 &#D74444'
+          - '[SET_PARAM] LW2 &#C3C3A9'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] OP black'
+          - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+defaults:
+  col:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+items:
+  b:
+    name: ${RPN}
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    material: '%bruhfunsettings_theme_inner_material%'
+  d:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Изумруд'
+    material: EMERALD
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} emerald'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  e:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Редстоун'
+    material: REDSTONE
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} redstone'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  f:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Алмаз'
+    material: DIAMOND
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} diamond'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  g:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Железный слиток'
+    material: IRON_INGOT
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} iron'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  h:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Золотой слиток'
+    material: GOLD_INGOT
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} gold'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  i:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Медный слиток'
+    material: COPPER_INGOT
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} copper'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  j:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Незеритовый слиток'
+    material: NETHERITE_INGOT
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} netherite'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  k:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Аметист'
+    material: AMETHYST_SHARD
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} amethyst'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  l:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Кварц Нижнего мира'
+    material: QUARTZ
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} quartz'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  m:
+    lore: ${LO2} ➥ Нажмите${LW2}, чтобы выбрать цвет узора
+    item_flags:
+      - HIDE_ATTRIBUTES
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_accent_or_ffffff%Лазурит'
+    material: LAPIS_LAZULI
+    on_click:
+      commands:
+        - '[PLAYER] kit gercog_pvp trim ${THORNS} ${PATTERN} lapis'
+        - '[CONSOLE] lp user %player_name% permission settemp kit.gercog_pvp.cd true 1d'
+        - '[SOUND] ENTITY_PLAYER_LEVELUP 1.0 1.0'
+        - '[CLOSE]'
+  n:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] kitdetail:gercog_trim_pattern ["[SET_PARAM] THORNS ${THORNS}"]'
+    color: "#FF0000"
+animation:
+  - tick: 0
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: b 0,1,7,8,9,17,18,26,27,35,36,37,43,44
+      - set: c 38,39,40,41,42
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: c 28,29,30,31,32,33,34
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: c 19,20,21,22,23,24,25
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: c 10,11,12,13,14,15,16
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: c 2,3,4,5,6
+  - tick: 5
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - remove: 30,31,32
+      - set: d 30
+      - set: e 31
+      - set: f 32
+  - tick: 6
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - remove: 20,21,23,24
+      - set: g 20
+      - set: h 21
+      - set: i 23
+      - set: j 24
+  - tick: 7
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - remove: 12,13,14
+      - set: k 12
+      - set: l 13
+      - set: m 14
+  - tick: 8
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - remove: 4
+      - set: n 4

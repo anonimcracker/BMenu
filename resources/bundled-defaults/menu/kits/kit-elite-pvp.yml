@@ -1,0 +1,258 @@
+id: kitdetail:elite_pvp
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1S2z<font:minecraft:default>󏾇<font:minecraft:title>Набор ПВП</font></font></font>
+items:
+  i0:
+    slot: 6
+    material: sugar
+    amount: 2
+    name: <aqua>[<#55FFF5>★<#55FFEC>]<#55FFE2> <#55FFD9>Я<#55FFCF>в<#55FFC5>н<#55FFBC>а<#55FFB2>я<#55FFA8> <#55FF9F>п<#55FF95>ы<#55FF8C>л<#55FF82>ь
+    lore:
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Каст: <blue>Световая вспышка"
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Радиус: <blue>10 блоков"
+      - ""
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Эффекты для противников:"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Свечение (00:30)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Слепота (00:01)"
+      - ""
+      - <gray>Чем ближе цель, тем дольше
+      - <gray>длительность эффектов
+  i1:
+    slot: 0
+    material: diamond_helmet
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный шлем</gradient>"
+    lore: []
+    enchantments:
+      protection: 5
+      unbreaking: 3
+      thorns: 2
+    damage: 0
+  i2:
+    slot: 1
+    material: diamond_chestplate
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный нагрудник</gradient>"
+    lore: []
+    enchantments:
+      protection: 5
+      unbreaking: 3
+      thorns: 2
+    damage: 0
+  i3:
+    slot: 2
+    material: diamond_leggings
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазные поножи</gradient>"
+    lore: []
+    enchantments:
+      protection: 5
+      unbreaking: 3
+      thorns: 2
+    damage: 0
+  i4:
+    slot: 3
+    material: diamond_boots
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазные ботинки</gradient>"
+    lore: []
+    enchantments:
+      protection: 5
+      unbreaking: 3
+      thorns: 2
+    damage: 0
+  i5:
+    slot: 4
+    material: diamond_sword
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный меч</gradient>"
+    lore: []
+    enchantments:
+      unbreaking: 3
+      looting: 2
+      sharpness: 6
+      fire_aspect: 2
+    damage: 0
+  i6:
+    slot: 8
+    material: potion
+    amount: 4
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x4"
+    lore: []
+    potion_contents:
+      speed: 3600 2
+    max_stack_size: 64
+  i7:
+    slot: 9
+    material: potion
+    amount: 4
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x4"
+    lore: []
+    potion_contents:
+      strength: 3600 2
+    max_stack_size: 64
+  i8:
+    slot: 10
+    material: potion
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+    potion: strong_healing
+    max_stack_size: 64
+  i9:
+    slot: 11
+    material: golden_apple
+    amount: 8
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотое яблоко</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x8"
+    lore: []
+  i10:
+    slot: 12
+    material: enchanted_golden_apple
+    amount: 3
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зачарованное золотое яблоко</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x3"
+    lore: []
+    enchantment_glint_override: true
+  i11:
+    slot: 13
+    material: golden_carrot
+    amount: 24
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотая морковь</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x24"
+    lore: []
+  i12:
+    slot: 14
+    material: stone
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Камень</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i13:
+    slot: 15
+    material: obsidian
+    amount: 32
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Обсидиан</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x32"
+    lore: []
+  i14:
+    slot: 16
+    material: diamond_pickaxe
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазная кирка</gradient>"
+    lore: []
+    enchantments:
+      efficiency: 5
+      unbreaking: 3
+      fortune: 3
+    damage: 0
+  i15:
+    slot: 17
+    material: chorus_fruit
+    amount: 32
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Плод хоруса</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x32"
+    lore: []
+  i16:
+    slot: 18
+    material: ender_pearl
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Эндер-жемчуг</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+  i17:
+    slot: 7
+    material: fire_charge
+    amount: 3
+    name: <#A50000>[<#B10000>★<#BD0000>]<#C90000> <#D50000>О<#E10000>г<#ED0000>н<#F90000>е<#FF0700>н<#FF1600>н<#FF2500>ы<#FF3400>й<#FF4300> <#FF5200>ш<#FF6100>а<#FF7000>р
+    lore:
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Каст: <blue>Огненный шар"
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Радиус взрыва: <blue>5 блоков"
+      - ""
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Эффекты для игроков:"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Поджог"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Слабость и медлительность"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Урон по прочности брони"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Отбрасывание"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Взрыв блоков"
+      - ""
+      - <gray>Чем ближе к эпицентру, тем сильнее
+      - <gray>эффекты, поджог и отбрасывание
+  i18:
+    slot: 19
+    material: bow
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Лук</gradient>"
+    lore: []
+    enchantments:
+      power: 5
+      unbreaking: 3
+      infinity: 1
+    damage: 0
+  i19:
+    slot: 20
+    material: arrow
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Стрела</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i20:
+    slot: 21
+    material: totem_of_undying
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Тотем бессмертия</gradient>"
+    lore: []
+  i21:
+    slot: 46,47,48
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_00FF00%[Получить набор]"
+    lore:
+      - "%bruhfungreatkits_status_elite_pvp%"
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[PLAYER] kit elite_pvp"
+        - "[CONSOLE] lp user %player_name% permission settemp kit.elite_pvp.cd true 1d"
+        - "[CLOSE]"
+  i22:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:elite"
+  i23:
+    slot: 53
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Следующий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:elite_event"
+  i24:
+    slot: 5
+    material: ender_eye
+    name: <#00E45D>[<#00D971>★<#00CE86>]<#00C29A> <#00B7AE>Д<#00ACC2>е<#00A1D7>з<#0095EB>о<#008AFF>р<#1479F7>и<#2868F0>е<#3C56E8>н<#5145E1>т<#6534D9>а<#7923D1>ц<#8D11CA>и<#A100C2>я
+    lore:
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Каст: <blue>Звуковая волна"
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Радиус: <blue>10 блоков"
+      - ""
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Эффекты для противников:"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Иссушение III (00:10)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Замедление V (00:05)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Утомление V (00:05)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Слепота (00:03)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Тошнота (00:03)"
+      - ""
+      - <gray>Чем ближе цель, тем дольше
+      - <gray>длительность эффектов
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

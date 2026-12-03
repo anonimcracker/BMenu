@@ -1,0 +1,246 @@
+id: main:exp_op
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:donmenu>%bruhfunsettings_theme_title%0B<white>1E2z2F</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+  M_EXP: "%bruhfunsettings_theme_primary%[✘] Ошибка!${C_W} У Вас не хватает%bruhfunsettings_theme_highlight_or_ffff00% Опыта"
+  M_BOT: "%bruhfunsettings_theme_primary%[✘] Ошибка!${C_W} У Вас не хватает%bruhfunsettings_theme_highlight_or_ffff00% Бутылочки"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 12
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[⚕]%bruhfunsettings_theme_highlight_or_ffff00% Заполнить на%bruhfunsettings_theme_accent_or_ff6600% 15%bruhfunsettings_theme_highlight_or_ffff00% Уровней"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы заполнить!"
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Заполнить%bruhfunsettings_theme_highlight_or_ffff00% все"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%Требуется:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%✘ %bruhfunsettings_theme_text_or_ffffe6%Бутылочка%bruhfunsettings_theme_primary_or_ff0000% 1x"
+      - "%bruhfunsettings_theme_primary_or_ff0000%✘ %bruhfunsettings_theme_text_or_ffffe6%Уровень опыта %bruhfunsettings_theme_primary_or_ff0000%15 ур."
+    material: experience_bottle
+    amount: 15
+    enchantment_glint_override: true
+    on_click:
+      requirements:
+        level:
+          type: math
+          expression: "%player_level% >= 15"
+          deny_commands:
+            - "[MESSAGE] ${M_EXP}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        bottle:
+          type: math
+          expression: "%checkitem_amount_mat:glass_bottle% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_BOT}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CONSOLE] bottleexp fill 15 %player_name%"
+        - "[CLOSE]"
+    on_shift_left_click:
+      requirements:
+        level:
+          type: math
+          expression: "%player_level% >= 15"
+          deny_commands:
+            - "[MESSAGE] ${M_EXP}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        bottle:
+          type: math
+          expression: "%checkitem_amount_mat:glass_bottle% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_BOT}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CONSOLE] bottleexp fillall 15 %player_name%"
+        - "[CLOSE]"
+  b:
+    slot: 14
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[⚕]%bruhfunsettings_theme_highlight_or_ffff00% Заполнить на%bruhfunsettings_theme_accent_or_ff6600% 25%bruhfunsettings_theme_highlight_or_ffff00% Уровней"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы заполнить!"
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Заполнить%bruhfunsettings_theme_highlight_or_ffff00% все"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%Требуется:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%✘ %bruhfunsettings_theme_text_or_ffffe6%Бутылочка%bruhfunsettings_theme_primary_or_ff0000% 1x"
+      - "%bruhfunsettings_theme_primary_or_ff0000%✘ %bruhfunsettings_theme_text_or_ffffe6%Уровень опыта %bruhfunsettings_theme_primary_or_ff0000%25 ур."
+    material: experience_bottle
+    amount: 25
+    enchantment_glint_override: true
+    on_click:
+      requirements:
+        level:
+          type: math
+          expression: "%player_level% >= 25"
+          deny_commands:
+            - "[MESSAGE] ${M_EXP}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        bottle:
+          type: math
+          expression: "%checkitem_amount_mat:glass_bottle% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_BOT}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CONSOLE] bottleexp fill 25 %player_name%"
+        - "[CLOSE]"
+    on_shift_left_click:
+      requirements:
+        level:
+          type: math
+          expression: "%player_level% >= 25"
+          deny_commands:
+            - "[MESSAGE] ${M_EXP}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        bottle:
+          type: math
+          expression: "%checkitem_amount_mat:glass_bottle% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_BOT}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CONSOLE] bottleexp fillall 25 %player_name%"
+        - "[CLOSE]"
+  c:
+    slot: 30
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[⚕]%bruhfunsettings_theme_highlight_or_ffff00% Заполнить на%bruhfunsettings_theme_accent_or_ff6600% 50%bruhfunsettings_theme_highlight_or_ffff00% Уровней"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы заполнить!"
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Заполнить%bruhfunsettings_theme_highlight_or_ffff00% все"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%Требуется:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%✘ %bruhfunsettings_theme_text_or_ffffe6%Бутылочка%bruhfunsettings_theme_primary_or_ff0000% 1x"
+      - "%bruhfunsettings_theme_primary_or_ff0000%✘ %bruhfunsettings_theme_text_or_ffffe6%Уровень опыта %bruhfunsettings_theme_primary_or_ff0000%50 ур."
+    material: experience_bottle
+    amount: 50
+    enchantment_glint_override: true
+    on_click:
+      requirements:
+        level:
+          type: math
+          expression: "%player_level% >= 50"
+          deny_commands:
+            - "[MESSAGE] ${M_EXP}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        bottle:
+          type: math
+          expression: "%checkitem_amount_mat:glass_bottle% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_BOT}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CONSOLE] bottleexp fill 50 %player_name%"
+        - "[CLOSE]"
+    on_shift_left_click:
+      requirements:
+        level:
+          type: math
+          expression: "%player_level% >= 50"
+          deny_commands:
+            - "[MESSAGE] ${M_EXP}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        bottle:
+          type: math
+          expression: "%checkitem_amount_mat:glass_bottle% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_BOT}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CONSOLE] bottleexp fillall 50 %player_name%"
+        - "[CLOSE]"
+  d:
+    slot: 32
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[⚕]%bruhfunsettings_theme_highlight_or_ffff00% Заполнить на%bruhfunsettings_theme_accent_or_ff6600% 100%bruhfunsettings_theme_highlight_or_ffff00% Уровней"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы заполнить!"
+      - "%bruhfunsettings_theme_accent_or_ff6600%[ШИФТ+ЛКМ]%bruhfunsettings_theme_text_or_ffffe6% Заполнить%bruhfunsettings_theme_highlight_or_ffff00% все"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%Требуется:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%✘ %bruhfunsettings_theme_text_or_ffffe6%Бутылочка%bruhfunsettings_theme_primary_or_ff0000% 1x"
+      - "%bruhfunsettings_theme_primary_or_ff0000%✘ %bruhfunsettings_theme_text_or_ffffe6%Уровень опыта %bruhfunsettings_theme_primary_or_ff0000%100 ур."
+    material: experience_bottle
+    amount: 64
+    enchantment_glint_override: true
+    on_click:
+      requirements:
+        level:
+          type: math
+          expression: "%player_level% >= 100"
+          deny_commands:
+            - "[MESSAGE] ${M_EXP}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        bottle:
+          type: math
+          expression: "%checkitem_amount_mat:glass_bottle% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_BOT}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CONSOLE] bottleexp fill 100 %player_name%"
+        - "[CLOSE]"
+    on_shift_left_click:
+      requirements:
+        level:
+          type: math
+          expression: "%player_level% >= 100"
+          deny_commands:
+            - "[MESSAGE] ${M_EXP}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+        bottle:
+          type: math
+          expression: "%checkitem_amount_mat:glass_bottle% >= 1"
+          deny_commands:
+            - "[MESSAGE] ${M_BOT}"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] ENTITY_ITEM_PICKUP"
+        - "[CONSOLE] bottleexp fillall 100 %player_name%"
+        - "[CLOSE]"
+  e:
+    slot: 37,38,39
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[⚕]%bruhfunsettings_theme_highlight_or_ffff00% Бесплатный опыт"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] exp_free"

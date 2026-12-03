@@ -1,0 +1,347 @@
+id: kitdetail:zloveshiy
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu><white>0A1T2z<font:minecraft:default>󏽵<font:minecraft:title>Набор Зловещий</font></font></font>
+items:
+  i0:
+    slot: 14
+    material: sugar
+    amount: 16
+    name: <aqua>[<#55FFF5>★<#55FFEC>]<#55FFE2> <#55FFD9>Я<#55FFCF>в<#55FFC5>н<#55FFBC>а<#55FFB2>я<#55FFA8> <#55FF9F>п<#55FF95>ы<#55FF8C>л<#55FF82>ь
+    lore:
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Каст: <blue>Световая вспышка"
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Радиус: <blue>10 блоков"
+      - ""
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Эффекты для противников:"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Свечение (00:30)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Слепота (00:01)"
+      - ""
+      - <gray>Чем ближе цель, тем дольше
+      - <gray>длительность эффектов
+  i1:
+    slot: 15
+    material: basehead-ewogICJ0aW1lc3RhbXAiIDogMTc1MDI3ODYwODUyOCwKICAicHJvZmlsZUlkIiA6ICJkMTQ4NjFiM2UwZmM0Njk5OTFlMTcyNTllMzdiZjZhZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJyYXhpdG9jbCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83NzFhOWE0OThiNGZhNWVjNDkzNjJmOWJjODhlZGE0ZjUyYjA0ZGU0OWQ3NWFhM2NhMzMyYTFmZWExYWEwZTU3IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Сфера Сатира"
+    lore:
+      - <gray>Шёпот Сатира звучит,
+      - <gray>Ускоряя расправу,
+      - <gray>Но сковывая прыжок.
+    attributes:
+      - name: minecraft:d9bfbef4-9ce8-362b-aa34-93c5ce9b6e9c
+        attribute: minecraft:attack_damage
+        amount: 2
+        operation: add_number
+        slot: off_hand
+      - name: minecraft:fa99f3b2-fb63-37ee-9d79-d14ad072d728
+        attribute: minecraft:jump_strength
+        amount: -0.1
+        operation: add_scalar
+        slot: off_hand
+      - name: minecraft:a6bcda2d-866d-30b1-85fa-b79785664c98
+        attribute: minecraft:attack_speed
+        amount: 0.15
+        operation: add_scalar
+        slot: off_hand
+    max_stack_size: 1
+    enchantment_glint_override: true
+  i2:
+    slot: 5
+    material: crossbow
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#F80000> Арбалет К</gradient><#ED0000>р<gradient:#E20000:#950000>ушителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - <#950000>[<#9E0000>★<#A80000>]<#B10000> <#BA0000>О<#C30000>р<#CC0000>и<#D60000>г<#DF0000>и<#E80000>н<#F10000>а<#FA0000>ль<#F10000>н<#E80000>ы<#DF0000>й<#D60000> <#CC0000>п<#C30000>р<#BA0000>е<#B10000>д<#A80000>м<#9E0000>е<#950000>т
+    enchantments:
+      quick_charge: 3
+      unbreaking: 3
+      mending: 1
+      multishot: 1
+      piercing: 5
+    damage: 0
+  i3:
+    slot: 0
+    material: netherite_helmet
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#EA0000> Шлем К</gradient><#F80000>ру<gradient:#EA0000:#950000>шителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - <#950000>[<#9E0000>★<#A80000>]<#B10000> <#BA0000>О<#C30000>р<#CC0000>и<#D60000>г<#DF0000>и<#E80000>н<#F10000>а<#FA0000>ль<#F10000>н<#E80000>ы<#DF0000>й<#D60000> <#CC0000>п<#C30000>р<#BA0000>е<#B10000>д<#A80000>м<#9E0000>е<#950000>т
+    enchantments:
+      projectile_protection: 5
+      unbreaking: 5
+      aqua_affinity: 1
+      respiration: 3
+      protection: 5
+      blast_protection: 5
+      mending: 1
+      fire_protection: 5
+    damage: 0
+    trim:
+      material: redstone
+      pattern: raiser
+  i4:
+    slot: 6
+    material: enchanted_golden_apple
+    amount: 12
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зачарованное золотое яблоко</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x12"
+    lore: []
+    enchantment_glint_override: true
+  i5:
+    slot: 7
+    material: golden_apple
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотое яблоко</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+  i6:
+    slot: 8
+    material: golden_carrot
+    amount: 48
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотая морковь</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x48"
+    lore: []
+  i7:
+    slot: 9
+    material: chorus_fruit
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Плод хоруса</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i8:
+    slot: 10
+    material: ender_pearl
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Эндер-жемчуг</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+  i9:
+    slot: 16
+    material: netherite_pickaxe
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Топ Кирка</gradient>"
+    lore: []
+    enchantments:
+      efficiency: 7
+      unbreaking: 3
+      fortune: 3
+    damage: 0
+  i10:
+    slot: 2
+    material: netherite_leggings
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#EC0000> Поножи </gradient><#F90000>Кр<gradient:#EC0000:#950000>ушителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - <#950000>[<#9E0000>★<#A80000>]<#B10000> <#BA0000>О<#C30000>р<#CC0000>и<#D60000>г<#DF0000>и<#E80000>н<#F10000>а<#FA0000>ль<#F10000>н<#E80000>ы<#DF0000>й<#D60000> <#CC0000>п<#C30000>р<#BA0000>е<#B10000>д<#A80000>м<#9E0000>е<#950000>т
+    enchantments:
+      blast_protection: 5
+      mending: 1
+      fire_protection: 5
+      unbreaking: 5
+      protection: 5
+      projectile_protection: 5
+    damage: 0
+    trim:
+      material: redstone
+      pattern: raiser
+  i11:
+    slot: 17
+    material: obsidian
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Обсидиан</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+  i12:
+    slot: 11
+    material: dried_kelp
+    amount: 16
+    name: <#3D0072>[<#450084>★<#4D0095>]<#5500A7> <#5E00B9>П<#6600CA>л<#6E00DC>а<#7600ED>с<#7E00FF>т
+    lore:
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Каст: <blue>Нерушимая стена"
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Длительность:"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <gray>Вертикальный: <blue>20 секунд"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <gray>Горизонтальный: <blue>60 секунд"
+  i13:
+    slot: 18
+    material: diamond_ore
+    amount: 3
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазная руда</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x3"
+    lore: []
+  i14:
+    slot: 19
+    material: potion
+    amount: 16
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x16"
+    lore: []
+    potion_contents:
+      instant_health: 0 1
+      regeneration: 600 0
+    color: "#FF0000"
+    max_stack_size: 64
+  i15:
+    slot: 20
+    material: potion
+    amount: 4
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x4"
+    lore: []
+    potion_contents:
+      invisibility: 18000 0
+    color: "#FF0000"
+    max_stack_size: 64
+  i16:
+    slot: 21
+    material: potion
+    amount: 24
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зелье</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x24"
+    lore: []
+    potion_contents:
+      speed: 7200 2
+      strength: 3600 2
+    color: "#FF0000"
+    max_stack_size: 64
+  i17:
+    slot: 22,23,24,25,26
+    material: experience_bottle
+    amount: 64
+    name: "%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Пузырёк опыта</gradient>%bruhfunsettings_theme_accent_or_ff6600% %bruhfunsettings_theme_highlight_or_ffff00%x64"
+    lore: []
+    enchantment_glint_override: true
+  i18:
+    slot: 49
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%К списку наборов"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kits:paid_pvp"
+  i19:
+    slot: 1
+    material: netherite_chestplate
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#F90000> Нагрудник </gradient><#EF0000>К<gradient:#E50000:#950000>рушителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - <#950000>[<#9E0000>★<#A80000>]<#B10000> <#BA0000>О<#C30000>р<#CC0000>и<#D60000>г<#DF0000>и<#E80000>н<#F10000>а<#FA0000>ль<#F10000>н<#E80000>ы<#DF0000>й<#D60000> <#CC0000>п<#C30000>р<#BA0000>е<#B10000>д<#A80000>м<#9E0000>е<#950000>т
+    enchantments:
+      blast_protection: 5
+      mending: 1
+      fire_protection: 5
+      unbreaking: 5
+      protection: 5
+      projectile_protection: 5
+    damage: 0
+    trim:
+      material: redstone
+      pattern: raiser
+  i20:
+    slot: 50,51,52
+    material: paper
+    name: "%bruhfunsettings_theme_primary%[Купить набор]"
+    lore:
+      - "%bruhfunsettings_theme_primary%<st>                         "
+      - "%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%37,900 ТК"
+      - "%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК"
+      - "%bruhfunsettings_theme_primary%<st>                         "
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] confirm:donkits_13"
+  i21:
+    slot: 53
+    material: paper
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Следующий набор"
+    lore: []
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] kitdetail:proklyatiy"
+  i22:
+    slot: 3
+    material: netherite_boots
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#F80000> Ботинки К</gradient><#ED0000>р<gradient:#E20000:#950000>ушителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - <#950000>[<#9E0000>★<#A80000>]<#B10000> <#BA0000>О<#C30000>р<#CC0000>и<#D60000>г<#DF0000>и<#E80000>н<#F10000>а<#FA0000>ль<#F10000>н<#E80000>ы<#DF0000>й<#D60000> <#CC0000>п<#C30000>р<#BA0000>е<#B10000>д<#A80000>м<#9E0000>е<#950000>т
+    enchantments:
+      projectile_protection: 5
+      unbreaking: 5
+      protection: 5
+      mending: 1
+      blast_protection: 5
+      fire_protection: 5
+      feather_falling: 4
+      depth_strider: 3
+      soul_speed: 3
+    damage: 0
+    trim:
+      material: redstone
+      pattern: raiser
+  i23:
+    slot: 12
+    material: netherite_scrap
+    amount: 6
+    name: <#5B0000>[<#6D0000>★<#7F0000>]<#920000> <#A40000>Т<#B60000>р<#C80000>а<#DB0000>п<#ED0000>к%bruhfunsettings_theme_primary_or_ff0000%а
+    lore:
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Каст: <blue>Нерушимая клетка"
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Длительность: <blue>15 секунд"
+      - ""
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Используйте скины: <blue>/tskins"
+  i24:
+    slot: 4
+    material: netherite_sword
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#F50000> Меч Кру</gradient><#E70000>ш<gradient:#DA0000:#950000>ителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - <gray>Опытный III
+      - <gray>Вампиризм II
+      - <gray>Окисление II
+      - <gray>Яд III
+      - <gray>Детекция III
+      - <#950000>[<#9E0000>★<#A80000>]<#B10000> <#BA0000>О<#C30000>р<#CC0000>и<#D60000>г<#DF0000>и<#E80000>н<#F10000>а<#FA0000>ль<#F10000>н<#E80000>ы<#DF0000>й<#D60000> <#CC0000>п<#C30000>р<#BA0000>е<#B10000>д<#A80000>м<#9E0000>е<#950000>т
+    enchantments:
+      unbreaking: 5
+      bane_of_arthropods: 7
+      sweeping_edge: 3
+      mending: 1
+      looting: 5
+      sharpness: 7
+      smite: 7
+      fire_aspect: 2
+    damage: 0
+  i25:
+    slot: 27
+    material: tipped_arrow
+    amount: 64
+    name: <#00BFFF>[★]<white> <#00C6FF>С<#00C1FF>т<#00BCFF>р<#00B7FF>е<#00B2FF>л<#00ADFF>а<#00A8FF> <#00A3FF>о<#009EFF>б<#009AFF>л<#0095FF>е<#0090FF>д<#008BFF>е<#0086FF>н<#0081FF>е<#007CFF>н<#0077FF>и<#0072FF>я
+    lore: []
+    potion_contents:
+      slowness: 800 9
+      mining_fatigue: 320 2
+    color: "#00FFFF"
+  i26:
+    slot: 13
+    material: ender_eye
+    amount: 16
+    name: <#00E45D>[<#00D971>★<#00CE86>]<#00C29A> <#00B7AE>Д<#00ACC2>е<#00A1D7>з<#0095EB>о<#008AFF>р<#1479F7>и<#2868F0>е<#3C56E8>н<#5145E1>т<#6534D9>а<#7923D1>ц<#8D11CA>и<#A100C2>я
+    lore:
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Каст: <blue>Звуковая волна"
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Радиус: <blue>10 блоков"
+      - ""
+      - "<dark_gray>●%bruhfunsettings_theme_muted_or_8c8c8c% <gray>Эффекты для противников:"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Иссушение III (00:10)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Замедление V (00:05)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Утомление V (00:05)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Слепота (00:03)"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Тошнота (00:03)"
+      - ""
+      - <gray>Чем ближе цель, тем дольше
+      - <gray>длительность эффектов
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

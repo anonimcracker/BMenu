@@ -1,0 +1,109 @@
+id: confirm:donshop_special_k
+provider: default
+type: CHEST
+size: 27
+title: '<font:minecraft:ts>%bruhfunsettings_theme_title%0B<white>1E2z2L</white></font>'
+args:
+  ERR_TOK: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  ERR_TOK2: '%bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+  K_BUY: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_CN: '%bruhfunsettings_theme_primary%'
+  K_PANE: '%bruhfunsettings_theme_confirm_name%'
+  K_GR3: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_GR4: '%bruhfunsettings_theme_accent_or_009900%'
+  K_W2: '%bruhfunsettings_theme_text%'
+  K_Y: '%bruhfunsettings_theme_highlight_or_ffff00%'
+  M_INV: '%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+  TITLE: '%bruhfunsettings_theme_success_or_00aa00%&l$ %bruhfunsettings_theme_muted_or_555555%&lПодтверждение покупки'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] TITLE <b><#D51515>$<#D74444> Подтверждение покупки'
+          - '[SET_PARAM] M_INV <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK2 <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+          - '[SET_PARAM] K_BUY &#009933'
+          - '[SET_PARAM] K_CN &#D51515'
+          - '[SET_PARAM] K_PANE <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] K_GR3 &#D74444'
+          - '[SET_PARAM] K_GR4 &#D74444'
+          - '[SET_PARAM] K_W2 &#C3C3A9'
+          - '[SET_PARAM] K_Y &#D74444'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  panel_cancel:
+    slot: 6,7,8,15,16,17,24,25,26
+    name: ${K_CN}[Отменить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] ENTITY_VILLAGER_NO'
+        - '[OPEN] donshop:special'
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отменить"
+  panel_buy:
+    slot: 0,1,2,9,10,11,18,19,20
+    name: ${K_BUY}[Купить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] ${M_INV}'
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[OPEN] donshop:special'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 47900'
+          deny_commands:
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}  '
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[OPEN] donshop:special'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% 47900'
+        - '[CONSOLE] minecraft:give %player_name% chain_command_block[custom_name=''["",{"text":"[★] ","color":"#51E147","italic":false},{"text":"Регион 25x25","color":"#A3FF32","italic":false}]'',lore=[''["",{"text":"❖","color":"#51E147","italic":false},{"text":" Размер: ","color":"#FFFFE6","italic":false},{"text":"25x25","color":"#A3FF32","italic":false},{"text":" блоков","color":"#FFFFE6","italic":false}]'',''{"text":""}'',''["",{"text":"ℹ","color":"#51E147","italic":false},{"text":" Поставь блок, чтобы","color":"#FFFFE6","italic":false}]'',''{"text":"создать регион","color":"#FFFFE6","italic":false}'',''{"text":""}'',''["",{"text":"⚠","color":"#FFFF00","italic":false},{"text":" Не выпадает после взрыва!","color":"#FFFFE6","italic":false}]'']] 1'
+        - '[MESSAGE] ${K_GR4}[✔] ${K_GR3}Успешная покупка!'
+        - '[OPEN] donshop:special'
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы подтвердить покупку"
+  preview:
+    slot: 13
+    name: '%bruhfunsettings_theme_primary_or_51e147%[★] %bruhfunsettings_theme_accent_or_a3ff32%Регион 25x25'
+    lore:
+      - '%bruhfunsettings_theme_text_or_51e147%❖${K_W2} Размер: %bruhfunsettings_theme_text_or_a3ff32%25x25${K_W2} блоков'
+      - ''
+      - '%bruhfunsettings_theme_text_or_51e147%ℹ${K_W2} Поставь блок, чтобы'
+      - ${K_W2}создать регион
+      - ''
+      - ${K_Y}⚠${K_W2} Не выпадает после взрыва!
+      - '%bruhfunsettings_theme_primary%&m                        '
+      - '${K_GR3} $${K_W2} Цена: ${K_GR3}47,900 ТК'
+      - '${K_GR4} ⛁${K_W2} Баланс: ${K_GR4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%&m                        '
+      - ""
+      - ${K_BUY}❰❰❰ [Зелёное стекло]${K_W2} Купить
+      - "    ${K_CN}[Красное стекло]${K_W2} Отменить ${K_CN}❱❱❱"
+    material: chain_command_block
+    max_stack_size: 1

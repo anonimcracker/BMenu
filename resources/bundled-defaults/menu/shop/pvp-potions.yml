@@ -1,0 +1,896 @@
+id: donshop:pvp_potions
+provider: default
+type: chest
+size: 54
+title: <b>%bruhfunsettings_theme_primary%＄ ${C_O}Всё для PvP:%bruhfunsettings_theme_primary% Зелья
+args:
+  OK_MSG: '%bruhfunsettings_theme_primary_or_00ff00%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  C_O: '%bruhfunsettings_theme_accent%'
+  C_W: '%bruhfunsettings_theme_text%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+  ERR_TOK: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  ERR_TOK2: '%bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+  C_G1: '%bruhfunsettings_theme_primary_or_00ff00%'
+  C_G2: '%bruhfunsettings_theme_accent_or_009900%'
+  M_INV: '%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] OK_MSG <#D74444>[✔] <#C3C3A9>Успешная покупка!'
+          - '[SET_PARAM] M_INV <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+          - '[SET_PARAM] C_G1 <#D74444>'
+          - '[SET_PARAM] C_G2 <#D74444>'
+          - '[SET_PARAM] C_O <#D74444>'
+          - '[SET_PARAM] C_W <#C3C3A9>'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] OP black'
+          - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+          - '[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK2 <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  b:
+    name: ${RPN}
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    lore: []
+    material: '%bruhfunsettings_theme_inner_material%'
+  d:
+    name: <b>%bruhfunsettings_theme_primary_or_fff73a%[★] %bruhfunsettings_theme_gradient_accent_fff73a_eef366_c4edbf_93ff3e%Зелье Радиации</gradient>
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%2,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#0032CD32'
+    potion_contents:
+      poison: 1200 1
+      wither: 1200 1
+      slowness: 1800 2
+      hunger: 1200 4
+      glowing: 2400 0
+    material: splash_potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_d'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 2490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 2490'
+        - '[CONSOLE] ei give %player_name% zelie-radiacii 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  e:
+    name: <b>%bruhfunsettings_theme_primary_or_3f0d9a%[★] %bruhfunsettings_theme_gradient_accent_3f0d9a_2332a5_2371c4_6992e9%Снотворное</gradient>
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%2,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#000000FF'
+    potion_contents:
+      weakness: 1800 1
+      mining_fatigue: 200 1
+      wither: 1800 2
+      blindness: 200 0
+    material: splash_potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_e'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 2490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 2490'
+        - '[CONSOLE] ei give %player_name% snotvornoe 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  f:
+    name: <b>%bruhfunsettings_theme_primary_or_ff1493%[★] %bruhfunsettings_theme_gradient_accent_ff1493_ff3f3d_dbe21d_00ffcc%Хлопушка</gradient>
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#00FF69B4'
+    potion_contents:
+      slowness: 200 9
+      speed: 400 4
+      blindness: 100 9
+      glowing: 3600 0
+    material: splash_potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_i'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] ei give %player_name% hlopushka 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  g:
+    name: <b>%bruhfunsettings_theme_primary_or_ffffcb%[★] %bruhfunsettings_theme_gradient_accent_ffffcb_ffffbc_ffffac_fffe32%Святая вода</gradient>
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#00FFFFFF'
+    potion_contents:
+      regeneration: 900 1
+      invisibility: 12000 1
+      instant_health: 0 1
+    material: splash_potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_j'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1790'
+        - '[CONSOLE] ei give %player_name% svyataya-voda 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  h:
+    name: <b>%bruhfunsettings_theme_primary_or_8b0000%[★] %bruhfunsettings_theme_gradient_accent_8b0000_b91c00_ff5300_ff8c00%Зелье Гнева</gradient>
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%8,900 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#00993333'
+    potion_contents:
+      strength: 600 4
+      slowness: 600 3
+    material: splash_potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_k'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 8900'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 8900'
+        - '[CONSOLE] ei give %player_name% zelie-gneva 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  i:
+    name: <b>%bruhfunsettings_theme_primary_or_d1ff5b%[★] %bruhfunsettings_theme_gradient_accent_d1ff5b_dbff7d_eeffc2_d1ff5b%Зелье Палладина</gradient>
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%2,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#0000FFFF'
+    potion_contents:
+      resistance: 12000 0
+      fire_resistance: 12000 0
+      health_boost: 1200 2
+      invisibility: 18000 0
+    material: splash_potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_l'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 2490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 2490'
+        - '[CONSOLE] ei give %player_name% zelie-palladina 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  j:
+    name: <b>%bruhfunsettings_theme_primary_or_414345%[★] %bruhfunsettings_theme_gradient_accent_414345_463e40_4b393a_800000%Зелье Ассасина</gradient>
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%2,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#00333333'
+    potion_contents:
+      strength: 1200 3
+      speed: 6000 2
+      haste: 1200 0
+      instant_damage: 0 1
+    material: splash_potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_m'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 2490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 2490'
+        - '[CONSOLE] ei give %player_name% zelie-assasina 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  k:
+    max_stack_size: 64
+    name: '%bruhfunsettings_theme_primary%[$] ${C_O}Зелье ночного зрения'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}3 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#000346FF'
+    potion_contents:
+      night_vision: 18000 0
+    amount: 3
+    material: potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_h'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] ei give %player_name% potion_h 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  l:
+    max_stack_size: 64
+    name: '%bruhfunsettings_theme_primary%[$] ${C_O}Зелье огнестойкости'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}3 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#00FF8903'
+    potion_contents:
+      fire_resistance: 18000 0
+    amount: 3
+    material: potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_g'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] ei give %player_name% potion_g 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  m:
+    max_stack_size: 64
+    name: '%bruhfunsettings_theme_primary%[$] ${C_O}Зелье водного дыхания'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}3 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#000000FF'
+    potion_contents:
+      water_breathing: 18000 0
+    amount: 3
+    material: potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_f'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] ei give %player_name% potion_f 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  n:
+    max_stack_size: 64
+    name: '%bruhfunsettings_theme_primary%[$] ${C_O}Зелье силы'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,790 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}3 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#00D70202'
+    potion_contents:
+      strength: 6000 2
+    amount: 3
+    material: potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_u'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1790'
+        - '[CONSOLE] ei give %player_name% potion_u 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  o:
+    max_stack_size: 64
+    name: '%bruhfunsettings_theme_primary%[$] ${C_O}Зелье невидимости'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}3 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#0000B3FF'
+    potion_contents:
+      invisibility: 18000 0
+    amount: 3
+    material: potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_v'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] ei give %player_name% potion_v 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  p:
+    max_stack_size: 64
+    name: '%bruhfunsettings_theme_primary%[$] ${C_O}Зелье скорости'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}3 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#005EDAFF'
+    potion_contents:
+      speed: 7200 2
+    amount: 3
+    material: potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_w'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] ei give %player_name% potion_w 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  q:
+    max_stack_size: 64
+    name: '%bruhfunsettings_theme_primary%[$] ${C_O}Зелье прыгучести'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}3 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#005EFFC5'
+    potion_contents:
+      jump_boost: 7200 0
+    amount: 3
+    material: potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_x'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] ei give %player_name% potion_x 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  r:
+    max_stack_size: 64
+    name: '%bruhfunsettings_theme_primary%[$] ${C_O}Зелье регенерации'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}3 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    color: '#00EF58FF'
+    potion_contents:
+      regeneration: 600 0
+    amount: 3
+    material: potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_y'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] ei give %player_name% potion_y 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  s:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:main'
+    color: "#FF0000"
+  t:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary%[🗡] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Оружие</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    enchantments:
+      smite: 7
+      unbreaking: 5
+      bane_of_arthropods: 7
+      looting: 5
+      sharpness: 7
+      sweeping_edge: 3
+      fire_aspect: 2
+      mending: 1
+    all_flags: true
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 7.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -2.4000000953674316
+        operation: add_number
+        slot: HAND
+    material: netherite_sword
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_weapons'
+  u:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary%[🔥] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Броня</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    enchantments:
+      protection: 5
+      fire_protection: 5
+      projectile_protection: 5
+      unbreaking: 5
+      mending: 1
+      blast_protection: 5
+    all_flags: true
+    attributes:
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor
+        amount: 8.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: chest
+    trim:
+      pattern: raiser
+      material: redstone
+    material: netherite_chestplate
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_armor'
+  v:
+    name: '%bruhfunsettings_theme_primary%[🎣] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Еда и расходники</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    all_flags: true
+    material: golden_carrot
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_food'
+  w:
+    name: '%bruhfunsettings_theme_primary%[🧪] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Зелья</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[✔ Раздел открыт]'
+    color: '#00333333'
+    potion_contents:
+      strength: 1200 3
+      speed: 6000 2
+      haste: 1200 0
+      instant_damage: 0 1
+    material: splash_potion
+  x:
+    name: '%bruhfunsettings_theme_primary%[✥] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Стрелы</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    color: '#00000000'
+    potion_contents:
+      slowness: 800 2
+      wither: 800 2
+      poison: 800 2
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_arrows'
+  y:
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Талисманы и Сферы</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    all_flags: true
+    material: totem_of_undying
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_talismans'
+    model_data:
+      floats: 6.0
+      flags: []
+      colors: []
+      strings: []
+    enchantment_glint_override: true
+animation:
+  - tick: 0
+    opcodes:
+      - sound: UI_BUTTON_CLICK 1.0 1.0
+  - tick: 0
+    opcodes:
+      - set: b 1,8,9,10,11,12,13,14,15,16,17,18,26,27,35,36,44,45,53
+      - set: c 46,47,48,49,50,51,52
+  - tick: 1
+    opcodes:
+      - set: c 37,38,39,40,41,42,43
+  - tick: 2
+    opcodes:
+      - set: c 28,29,30,31,32,33,34
+  - tick: 3
+    opcodes:
+      - set: c 19,20,21,22,23,24,25
+  - tick: 4
+    opcodes:
+      - set: c 0,2,3,4,5,6,7
+  - tick: 5
+    opcodes:
+      - remove: 46,47,48,49,50,51,52
+  - tick: 6
+    opcodes:
+      - remove: 37,38,39,40,41,42,43
+  - tick: 7
+    opcodes:
+      - remove: 28,29,30,31,32,33,34
+  - tick: 8
+    opcodes:
+      - remove: 19,20,21,22,23,24,25
+  - tick: 9
+    opcodes:
+      - remove: 0,2,3,4,5,6,7
+  - tick: 10
+    opcodes:
+      - set: d 48
+      - set: e 50
+  - tick: 11
+    opcodes:
+      - set: f 38
+      - set: g 39
+      - set: h 40
+      - set: i 41
+      - set: j 42
+  - tick: 12
+    opcodes:
+      - set: k 30
+      - set: l 31
+      - set: m 32
+  - tick: 13
+    opcodes:
+      - set: p 22
+      - set: q 23
+      - set: r 24
+      - set: n 20
+      - set: o 21
+  - tick: 14
+    opcodes:
+      - set: s 0
+      - set: t 2
+      - set: u 3
+      - set: v 4
+      - set: w 5
+      - set: x 6
+      - set: y 7

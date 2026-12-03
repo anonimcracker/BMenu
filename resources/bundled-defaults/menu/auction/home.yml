@@ -1,0 +1,141 @@
+include: [
+  "./lots_items.yml"
+]
+id: bruhfunauction:home
+provider: bruhfunauction:home
+title: "<font:minecraft:auction>%bruhfunsettings_theme_title%0A<white>{category_glyph}z{title_caption}{search_input}{page_offset}<font:minecraft:title_6><gold>{current_page}<gray>/<gold>{max_page}"
+caption: '2D'
+search_caption: ''
+search_line: '<font:minecraft:title><white>漢 {input}'
+player_lots_line: '<font:minecraft:title>%bruhfunsettings_theme_text_or_ffffff%АУКЦИОН: {input}'
+title_center: 88
+cursor_after_caption: 179
+cursor_after_search_caption: 186
+page_digit_width: 5
+page_slash_width: 6
+search_max_width: 148
+char_width_default: 6
+char_widths:
+  ' ,;:|': 2
+  '![]`': 3
+  '-"()': 4
+  'Т1IT=<>т𛄀itຐຠະ{}': 5
+  'ИЛЦЪ~%+илцъເ໐ກ/Й^ˇ£€&ມйັແ໑ຂຒNGng?\': 7
+  'ДМ#дмຑMWmw': 8
+  'ЖФШЫЮ漢漣жфшыю@': 9
+  'Щщ': 10
+  '№': 11
+slots: 0-44
+
+category_line:
+  if_selected: '%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_accent_or_ffaa00%✔ <lang:bruhfunauction.categories.{id}.name>'
+  else: '<white>%bruhfunsettings_theme_highlight_or_9cf9ff%●<white> <lang:bruhfunauction.categories.{id}.name>'
+sorting_line:
+  if_selected: '%bruhfunsettings_theme_text_or_ffffff%%bruhfunsettings_theme_accent_or_ffaa00%✔ <lang:bruhfunauction.sorting.{id}.name>'
+  else: '<white>%bruhfunsettings_theme_highlight_or_9cf9ff%●<white> <lang:bruhfunauction.sorting.{id}.name>'
+
+items:
+  research:
+    slot: 45
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Обновить"
+    lore: &research_lore
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы обновить"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Эта кнопка позволяет"
+      - "%bruhfunsettings_theme_text_or_ffffe6%обновить список товаров"
+    all_flags: true
+    material: paper
+    model_data: {floats: 16.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'entity.ender_eye.launch 1 1'
+      - '[research]'
+
+  vault:
+    slot: 46
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[☃]%bruhfunsettings_theme_accent_or_ff6600% Хранилище"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Здесь хранятся товары,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%которые Вы продаете, или"
+      - "%bruhfunsettings_theme_text_or_ffffe6%ваши купленные предметы"
+    all_flags: true
+    material: paper
+    model_data: {floats: 17.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: 'bruhfunauction:vault'
+
+  previous_page:
+    slot: 47
+    material: paper
+    all_flags: true
+    oneOf:
+      - on_view: '{current_page} != 1'
+        model_data: {floats: 59.0, flags: [], colors: [], strings: []}
+        name: "%bruhfunsettings_theme_primary_or_ff0000%[«]%bruhfunsettings_theme_accent_or_ff6600% Предыдущая страница"
+        on_click:
+          - sound: 'entity.ender_eye.launch 1 1'
+          - previous_page: ''
+      - model_data: {floats: 20.0, flags: [], colors: [], strings: []}
+        name: "%bruhfunsettings_theme_primary_or_ff0000%[«]%bruhfunsettings_theme_accent_or_ff6600% Такой страницы нет.."
+
+  filler:
+    slot: 48,49,50
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Обновить"
+    lore: *research_lore
+    all_flags: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'entity.ender_eye.launch 1 1'
+      - '[research]'
+
+  next_page:
+    slot: 51
+    material: paper
+    all_flags: true
+    oneOf:
+      - on_view: '{has_next_page} == true'
+        model_data: {floats: 60.0, flags: [], colors: [], strings: []}
+        name: "%bruhfunsettings_theme_primary_or_ff0000%[»]%bruhfunsettings_theme_accent_or_ff6600% Следующая страница"
+        on_click:
+          - sound: 'entity.ender_eye.launch 1 1'
+          - next_page: ''
+      - model_data: {floats: 21.0, flags: [], colors: [], strings: []}
+        name: "%bruhfunsettings_theme_primary_or_ff0000%[»]%bruhfunsettings_theme_accent_or_ff6600% Такой страницы нет..."
+
+  categories:
+    slot: 52
+    on_view: '{searching} == false'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[❖]%bruhfunsettings_theme_accent_or_ff6600% Категории"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%В этом меню можно"
+      - "%bruhfunsettings_theme_text_or_ffffe6%удобно отсортировать"
+      - "%bruhfunsettings_theme_text_or_ffffe6%товары по категориям"
+    all_flags: true
+    material: paper
+    model_data: {floats: 14.0, flags: [], colors: [], strings: []}
+    on_left_click:
+      - sound: 'ui.button.click 1 1'
+      - open: 'bruhfunauction:select_category'
+    on_right_click:
+      - sound: 'ui.button.click 1 1'
+      - next_sorting: ''
+
+  rent:
+    slot: 53
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[☃]%bruhfunsettings_theme_accent_or_ff6600% Аренда слотов"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Здесь можно арендовать,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%дополнительные слоты"
+    all_flags: true
+    material: paper
+    model_data: {floats: 58.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: 'auc_rent:home'

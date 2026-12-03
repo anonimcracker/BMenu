@@ -1,0 +1,60 @@
+id: bruhfunauction:container_view
+provider: bruhfunauction:container_view
+title: "<font:minecraft:auction>%bruhfunsettings_theme_title%0X<white>1{container_glyph}2z4<font:minecraft:title>Подтверждение покупки</font></font>"
+type: chest
+size: 36
+
+container_glyphs:
+  default: 'b'
+  shulker_box: 'b'
+  black_shulker_box: 'c'
+  blue_shulker_box: 'd'
+  brown_shulker_box: 'e'
+  cyan_shulker_box: 'f'
+  gray_shulker_box: 'g'
+  green_shulker_box: 'h'
+  light_blue_shulker_box: 'i'
+  light_gray_shulker_box: 'j'
+  lime_shulker_box: 'k'
+  magenta_shulker_box: 'l'
+  orange_shulker_box: 'm'
+  pink_shulker_box: 'n'
+  purple_shulker_box: 'o'
+  red_shulker_box: 'p'
+  white_shulker_box: 'q'
+  yellow_shulker_box: 'r'
+
+items:
+  a:
+    slot: 32
+    name: "%bruhfunsettings_theme_success_or_00ff00%[Кyпить]"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%$%bruhfunsettings_theme_text_or_ffffe6% Ценa:%bruhfunsettings_theme_highlight_or_ffff00% $%bruhfunsettings_theme_highlight_or_ffff00%{price}"
+      - "%bruhfunsettings_theme_primary_or_ff0000%⭐%bruhfunsettings_theme_text_or_ffffe6% Продавец: %bruhfunsettings_theme_accent_or_ff6600%{seller_name}"
+      - ""
+    all_flags: true
+    material: paper
+    model_data: {floats: 57.0, flags: [], colors: [], strings: []}
+    on_click:
+      - back_or_close: ''
+      - buy_lot: ''
+  b:
+    slot: 30
+    name: "%bruhfunsettings_theme_danger_or_ff0066%[Вернуться]"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ffffe6%Отказаться от покупки"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и вернуться в меню"
+    all_flags: true
+    material: paper
+    model_data: {floats: 13.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - back_or_close: ''
+  c:
+    slot: 27,28,29,31,33,34,35
+    name: ""
+    all_flags: true
+    hide_tooltip: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}

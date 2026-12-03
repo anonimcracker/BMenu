@@ -1,0 +1,131 @@
+id: auto_gen:9bbbc2cd-c93f-487f-81dc-009836ce0e51
+provider: default
+type: chest
+size: 54
+title: "<font:minecraft:warp>%bruhfunsettings_theme_title%0A<white>1B2z2C</white></font>"
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  mine:
+    slot: 5,6,14,15
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Авто-шахта"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp mine'
+  enchant:
+    slot: 23,24,32,33
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Зачарка"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp char'
+  stash:
+    slot: 43,44,52,53
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Тайники"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp stash'
+  pvp:
+    slot: 36,37,45,46
+    name: "%bruhfunsettings_theme_accent_or_ff6600%PVP Арена"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] else:pvp'
+  shop:
+    slot: 2,3,11,12
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Рынок"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp shop'
+  portal:
+    slot: 38,39,47,48
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Портал"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp portal'
+  cases:
+    slot: 0,1,9,10
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Кейсы"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp case'
+  casino:
+    slot: 41,42,50,51
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Мини-игры"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp games'
+  palach:
+    slot: 25,26,34,35
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Палач"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp palach'
+  buyer:
+    slot: 18,19,27,28
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Скупщик"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp buyer'
+  fishing:
+    slot: 20,21,29,30
+    name: "%bruhfunsettings_theme_accent_or_ff6600%Рыбалка"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы телепортироваться"
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    material: paper
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp fisher'

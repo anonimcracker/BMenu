@@ -1,0 +1,149 @@
+id: main:help_money
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:help>%bruhfunsettings_theme_title%0A<white>3H4z2I</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 0,1,2,3
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚓]%bruhfunsettings_theme_accent_or_ff6600% Аукцион"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%Аукцион%bruhfunsettings_theme_text_or_ffffe6% — самый главный"
+      - "%bruhfunsettings_theme_text_or_ffffe6%инструмент экономики."
+      - "%bruhfunsettings_theme_text_or_ffffe6%Позволяет покупать необходимые"
+      - "%bruhfunsettings_theme_text_or_ffffe6%предметы и продавать свои."
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Выставляя предмет на"
+      - "%bruhfunsettings_theme_text_or_ffffe6%продажу, его смогут"
+      - "%bruhfunsettings_theme_text_or_ffffe6%купить игроки со %bruhfunsettings_theme_highlight_or_ffff00%всех"
+      - "%bruhfunsettings_theme_text_or_ffffe6%серверов режима!"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6% Выставить предмет:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%/ah sell \\<сумма>"
+      - "%bruhfunsettings_theme_text_or_ffffe6% Поиск по аукциону:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%/ah search \\<предмет>"
+      - "%bruhfunsettings_theme_text_or_ffffe6% Перенос предметов:"
+      - "%bruhfunsettings_theme_primary_or_ff0000%/ah dsell \\<сумма>"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] ah"
+  b:
+    slot: 5,6,7,8
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[🔥]%bruhfunsettings_theme_accent_or_ff6600% Биржа баланса"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Здесь можно приобрести"
+      - "%bruhfunsettings_theme_text_or_ffffe6%почти любые донат-услуги"
+      - "%bruhfunsettings_theme_text_or_ffffe6%в обмен на обычные %bruhfunsettings_theme_primary_or_ff0000%Монеты%bruhfunsettings_theme_text_or_ffffe6%."
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Выставите своё предложение"
+      - "%bruhfunsettings_theme_text_or_ffffe6%по выгодной цене и,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%возможно, кто-то из игроков"
+      - "%bruhfunsettings_theme_text_or_ffffe6%возьмёт Вам Донат за монеты."
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] dm"
+  c:
+    slot: 9,10,11,12
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚘]%bruhfunsettings_theme_accent_or_ff6600% Магазин сервера%bruhfunsettings_theme_muted_or_8c8c8c% (/shop)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%В Магазине сервера остался"
+      - "%bruhfunsettings_theme_text_or_ffffe6%только %bruhfunsettings_theme_highlight_or_ffff00%изумруд%bruhfunsettings_theme_text_or_ffffe6%. Все другие"
+      - "%bruhfunsettings_theme_text_or_ffffe6%товары Вы можете"
+      - "%bruhfunsettings_theme_text_or_ffffe6%найти у %bruhfunsettings_theme_primary_or_ff0000%жителей%bruhfunsettings_theme_text_or_ffffe6% в деревнях"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и торговаться за %bruhfunsettings_theme_highlight_or_ffff00%изумруды"
+      - "%bruhfunsettings_theme_muted_or_8c8c8c%(Либо купить на аукционе /ah)"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] shop:server"
+  d:
+    slot: 18,19,20,21
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Скупщик"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%Скупщик%bruhfunsettings_theme_text_or_ffffe6% — NPC, скупающий"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Ваши ресурсы по фиксированной"
+      - "%bruhfunsettings_theme_text_or_ffffe6%ставке, которую можно"
+      - "%bruhfunsettings_theme_text_or_ffffe6%увеличивать, %bruhfunsettings_theme_highlight_or_ffff00%прокачивая%bruhfunsettings_theme_text_or_ffffe6% скупщика."
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] buyer"
+  e:
+    slot: 27,28,29,30
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Элитный магазин"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%Донат-магазин%bruhfunsettings_theme_text_or_ffffe6%, где можно"
+      - "%bruhfunsettings_theme_text_or_ffffe6%купить почти всё, что"
+      - "%bruhfunsettings_theme_text_or_ffffe6%угодно за %bruhfunsettings_theme_highlight_or_ffff00%Токены"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] tshop"
+  f:
+    slot: 36
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] help"

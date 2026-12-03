@@ -1,0 +1,639 @@
+id: donshop:tools
+provider: default
+type: chest
+size: 54
+title: <b>%bruhfunsettings_theme_primary%❖ ${C_O}Магазин:%bruhfunsettings_theme_primary% Инструменты
+args:
+  OK_MSG: '%bruhfunsettings_theme_primary_or_00ff00%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  C_O: '%bruhfunsettings_theme_accent%'
+  C_W: '%bruhfunsettings_theme_text%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+  ERR_TOK: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  ERR_TOK2: '%bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+  C_G1: '%bruhfunsettings_theme_primary_or_00ff00%'
+  C_G2: '%bruhfunsettings_theme_accent_or_009900%'
+  M_INV: '%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] OK_MSG <#D74444>[✔] <#C3C3A9>Успешная покупка!'
+          - '[SET_PARAM] M_INV <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+          - '[SET_PARAM] C_G1 <#D74444>'
+          - '[SET_PARAM] C_G2 <#D74444>'
+          - '[SET_PARAM] C_O <#D74444>'
+          - '[SET_PARAM] C_W <#C3C3A9>'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] OP black'
+          - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+          - '[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK2 <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  b:
+    name: ${RPN}
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:main'
+    color: "#FF0000"
+  d:
+    name: ${OPN}
+    lore: []
+    material: '%bruhfunsettings_theme_inner_material%'
+  e:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary_or_ffff55%[★] %bruhfunsettings_theme_gradient_accent_ffff55_e55b94%Божье касание</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_text_or_gray%Божье касание'
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_5555ff%Может добыть спавнер,'
+      - '%bruhfunsettings_theme_highlight_or_5555ff%но только один раз'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,970 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 1.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -2.799999952316284
+        operation: add_number
+        slot: HAND
+    material: golden_pickaxe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_e'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3970'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3970'
+        - '[CONSOLE] bruhfunitems give BreakingItems SpawnerBreak %player_name% 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  f:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary_or_ff8600%[★] %bruhfunsettings_theme_gradient_accent_ff8600_fc7d0d_f9751a_e33081%Мощный удар</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_text_or_gray%Мощный удар'
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_5555ff%Может разрушить бедрок,'
+      - '%bruhfunsettings_theme_highlight_or_5555ff%но только один раз'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%990 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 1.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -2.799999952316284
+        operation: add_number
+        slot: HAND
+    material: golden_pickaxe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_f'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1190'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 990'
+        - '[CONSOLE] bruhfunitems give BreakingItems BedrockBreak %player_name% 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  g:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Мотыга</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      fortune: 3
+      efficiency: 10
+      unbreaking: 5
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 0.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: 0.0
+        operation: add_number
+        slot: HAND
+    material: netherite_hoe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_g'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] ei give %player_name% top-motiga 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  h:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Лопата</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      fortune: 3
+      efficiency: 10
+      unbreaking: 5
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 5.5
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -3.0
+        operation: add_number
+        slot: HAND
+    material: netherite_shovel
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_h'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] ei give %player_name% top-lopata 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  i:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Топор</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      fortune: 3
+      efficiency: 10
+      unbreaking: 5
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 9.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -3.0
+        operation: add_number
+        slot: HAND
+    material: netherite_axe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_i'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] ei give %player_name% top-topor 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  j:
+    damage: 0
+    name: <b><obf>%bruhfunsettings_theme_primary_or_950000%xxx</obf>%bruhfunsettings_theme_gradient_accent_950000_f70000% Кирка Кр</gradient>%bruhfunsettings_theme_accent_or_eb0000%у%bruhfunsettings_theme_gradient_accent_df0000_950000%шителя </gradient><obf>%bruhfunsettings_theme_accent_or_950000%xxx
+    lore:
+      - '%bruhfunsettings_theme_text_or_gray%Бульдозер II'
+      - '%bruhfunsettings_theme_text_or_gray%Опытный III'
+      - '%bruhfunsettings_theme_text_or_gray%Магнит'
+      - '%bruhfunsettings_theme_text_or_gray%Авто-Плавка'
+      - '%bruhfunsettings_theme_text_or_gray%Паутина'
+      - '%bruhfunsettings_theme_text_or_gray%Пингер'
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%6,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      fortune: 5
+      efficiency: 10
+      unbreaking: 5
+      mending: 1
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 5.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -2.799999952316284
+        operation: add_number
+        slot: HAND
+    material: netherite_pickaxe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_m'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 6790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 6790'
+        - '[CONSOLE] givekit kirka-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  k:
+    damage: 0
+    name: '<b>%bruhfunsettings_theme_gradient_accent_da0000_fa5f00_fa5f00_da0000%\\\\ Кирка Сатаны //</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_text_or_gray%Магнит'
+      - '%bruhfunsettings_theme_text_or_gray%Авто-Плавка'
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%4,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      fortune: 4
+      efficiency: 7
+      unbreaking: 4
+      mending: 1
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 5.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -2.799999952316284
+        operation: add_number
+        slot: HAND
+    material: netherite_pickaxe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_n'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 4790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 4790'
+        - '[CONSOLE] givekit kirka-satany %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  l:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Кирка</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      fortune: 3
+      efficiency: 7
+      unbreaking: 3
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 5.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -2.799999952316284
+        operation: add_number
+        slot: HAND
+    material: netherite_pickaxe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_o'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3790'
+        - '[CONSOLE] ei give %player_name% top-kirka 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  m:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary_or_ff4f00%[★] %bruhfunsettings_theme_gradient_accent_ff4f00_ffa100%Топ-Кирка</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      silk_touch: 1
+      efficiency: 7
+      unbreaking: 3
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 5.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -2.799999952316284
+        operation: add_number
+        slot: HAND
+    material: netherite_pickaxe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_p'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] ei give %player_name% top-kirka-silk 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  n:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary_or_d20e0e%[★]%bruhfunsettings_theme_accent_or_white% <b>%bruhfunsettings_theme_gradient_accent_d20e0e_6510ae%Молот Тора</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_text_or_gray%Магнит'
+      - '%bruhfunsettings_theme_text_or_gray%Мега-бульдозер'
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_5555ff%Вскапывает территорию'
+      - '%bruhfunsettings_theme_highlight_or_5555ff%размером 9x9x5 блоков'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,970 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    all_flags: true
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 5.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -2.799999952316284
+        operation: add_number
+        slot: HAND
+    material: netherite_pickaxe
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_tools_q'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3970'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3970'
+        - '[CONSOLE] bruhfunitems give BreakingItems MegaBuldozerItem %player_name% 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+animation:
+  - tick: 0
+    opcodes:
+      - sound: UI_BUTTON_CLICK 1.0 1.0
+  - tick: 0
+    opcodes:
+      - set: b 0,1,2,3,5,6,7,8,9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53
+      - set: c 4
+  - tick: 1
+    opcodes:
+      - set: d 37,38,39,40,41,42,43
+  - tick: 2
+    opcodes:
+      - set: d 28,29,30,31,32,33,34
+  - tick: 3
+    opcodes:
+      - set: d 19,20,21,22,23,24,25
+  - tick: 4
+    opcodes:
+      - set: d 10,11,12,13,14,15,16
+  - tick: 5
+    opcodes:
+      - set: e 29
+      - set: f 30
+      - set: g 31
+      - set: h 32
+      - set: i 33
+  - tick: 6
+    opcodes:
+      - set: j 20
+      - set: k 21
+      - set: l 22
+      - set: m 23
+      - set: n 24

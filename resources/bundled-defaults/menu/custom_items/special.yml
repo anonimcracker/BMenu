@@ -1,0 +1,529 @@
+id: donshop:special
+provider: default
+type: chest
+size: 54
+title: <b>%bruhfunsettings_theme_primary%❖ ${C_O}Магазин:%bruhfunsettings_theme_primary% Особые товары
+args:
+  OK_MSG: '%bruhfunsettings_theme_primary_or_00ff00%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  C_O: '%bruhfunsettings_theme_accent%'
+  C_W: '%bruhfunsettings_theme_text%'
+  LW: '%bruhfunsettings_theme_text%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+  ERR_TOK: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  ERR_TOK2: '%bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+  C_G1: '%bruhfunsettings_theme_primary_or_00ff00%'
+  C_G2: '%bruhfunsettings_theme_accent_or_009900%'
+  M_INV: '%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+  M_NA: '%bruhfunsettings_theme_primary%[✘] ${LW}Покупка этого товара пока не настроена.'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] OK_MSG <#D74444>[✔] <#C3C3A9>Успешная покупка!'
+          - '[SET_PARAM] M_INV <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+          - '[SET_PARAM] M_NA <#D51515>[✘] ${LW}Покупка этого товара пока не настроена.'
+          - '[SET_PARAM] C_G1 <#D74444>'
+          - '[SET_PARAM] C_G2 <#D74444>'
+          - '[SET_PARAM] C_O <#D74444>'
+          - '[SET_PARAM] C_W <#C3C3A9>'
+          - '[SET_PARAM] LW &#C3C3A9'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] OP black'
+          - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+          - '[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK2 <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  b:
+    name: ${RPN}
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:main'
+    color: "#FF0000"
+  d:
+    name: ${OPN}
+    lore: []
+    material: '%bruhfunsettings_theme_inner_material%'
+  e:
+    max_stack_size: 1
+    name: '%bruhfunsettings_theme_primary_or_ff4800%[★] %bruhfunsettings_theme_gradient_accent_ff4800_ff8600%Блок дамагер</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_text_or_dark_gray%●%bruhfunsettings_theme_text_or_white% %bruhfunsettings_theme_text_or_gray%Каст:%bruhfunsettings_theme_text_or_white% %bruhfunsettings_theme_highlight_or_5555ff%Нанесение урона'
+      - '%bruhfunsettings_theme_text_or_dark_gray%●%bruhfunsettings_theme_text_or_white% %bruhfunsettings_theme_text_or_gray%Радиус:%bruhfunsettings_theme_text_or_white% %bruhfunsettings_theme_highlight_or_5555ff%1,5 блока'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%4,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    material: jigsaw
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_special_e'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 4790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 4790'
+        - '[CONSOLE] bruhfunblocks give BlockItems Damager %player_name% 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  f:
+    max_stack_size: 1
+    name: '%bruhfunsettings_theme_primary_or_ffce00%[★] %bruhfunsettings_theme_gradient_accent_ffce00_ffc800_fa7002_99ff33%Прогрузчик чанков [1x1]</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_highlight_or_5555ff%Прогружает чанк, в котором'
+      - '%bruhfunsettings_theme_highlight_or_5555ff%находится этот прогрузчик.'
+      - ''
+      - '%bruhfunsettings_theme_text_or_gray%Активность в зоне:'
+      - '%bruhfunsettings_theme_text_or_00ff00%✔ %bruhfunsettings_theme_text_or_green%Рост культур и редстоун'
+      - '%bruhfunsettings_theme_text_or_00ff00%✔ %bruhfunsettings_theme_text_or_green%Работа спаунеров'
+      - '%bruhfunsettings_theme_primary%✘ %bruhfunsettings_theme_text_or_red%Натуральный спаун мобов'
+      - ''
+      - '%bruhfunsettings_theme_text_or_gray%Нажмите на него, чтобы на'
+      - '%bruhfunsettings_theme_text_or_gray%30 секунд увидеть границы'
+      - '%bruhfunsettings_theme_text_or_gray%прогружаемой области (1x1).'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    material: structure_block
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_special_f'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3490'
+        - '[CONSOLE] bruhfunblocks give BlockItems ChunksLoader1x1 %player_name% 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  g:
+    max_stack_size: 1
+    name: '%bruhfunsettings_theme_primary_or_ffce00%[★] %bruhfunsettings_theme_gradient_accent_ffce00_ffc800_fa7002_ffcc00%Прогрузчик чанков [3x3]</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_highlight_or_5555ff%Прогружает чанк, в котором'
+      - '%bruhfunsettings_theme_highlight_or_5555ff%находится этот прогрузчик.'
+      - ''
+      - '%bruhfunsettings_theme_text_or_gray%Активность в зоне:'
+      - '%bruhfunsettings_theme_text_or_00ff00%✔ %bruhfunsettings_theme_text_or_green%Рост культур и редстоун'
+      - '%bruhfunsettings_theme_text_or_00ff00%✔ %bruhfunsettings_theme_text_or_green%Работа спаунеров'
+      - '%bruhfunsettings_theme_primary%✘ %bruhfunsettings_theme_text_or_red%Натуральный спаун мобов'
+      - ''
+      - '%bruhfunsettings_theme_text_or_gray%Нажмите на него, чтобы на'
+      - '%bruhfunsettings_theme_text_or_gray%30 секунд увидеть границы'
+      - '%bruhfunsettings_theme_text_or_gray%прогружаемой области (3x3).'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%12,900 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    material: structure_block
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_special_g'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 12900'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 12900'
+        - '[CONSOLE] bruhfunblocks give BlockItems ChunksLoader3x3 %player_name% 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  h:
+    max_stack_size: 1
+    name: '%bruhfunsettings_theme_primary_or_ffce00%[★] %bruhfunsettings_theme_gradient_accent_ffce00_ffc800_fa7002_ff0066%Прогрузчик чанков [5x5]</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_highlight_or_5555ff%Прогружает чанк, в котором'
+      - '%bruhfunsettings_theme_highlight_or_5555ff%находится этот прогрузчик.'
+      - ''
+      - '%bruhfunsettings_theme_text_or_gray%Активность в зоне:'
+      - '%bruhfunsettings_theme_text_or_00ff00%✔ %bruhfunsettings_theme_text_or_green%Рост культур и редстоун'
+      - '%bruhfunsettings_theme_text_or_00ff00%✔ %bruhfunsettings_theme_text_or_green%Работа спаунеров'
+      - '%bruhfunsettings_theme_primary%✘ %bruhfunsettings_theme_text_or_red%Натуральный спаун мобов'
+      - ''
+      - '%bruhfunsettings_theme_text_or_gray%Нажмите на него, чтобы на'
+      - '%bruhfunsettings_theme_text_or_gray%30 секунд увидеть границы'
+      - '%bruhfunsettings_theme_text_or_gray%прогружаемой области (5x5).'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%23,900 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    material: structure_block
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_special_h'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 23900'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 23900'
+        - '[CONSOLE] bruhfunblocks give BlockItems ChunksLoader5x5 %player_name% 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  i:
+    damage: 0
+    unbreakable: true
+    name: '%bruhfunsettings_theme_primary%[⚒]${C_O} Нерушимые элитры'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      vanishing_curse: 1
+    material: elytra
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_special_l'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3490'
+        - '[CONSOLE] ei give %player_name% elitri-nerushimye 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  j:
+    name: '%bruhfunsettings_theme_primary_or_red%[★]%bruhfunsettings_theme_accent_or_white% %bruhfunsettings_theme_accent_or_yellow%Пузырёк опыта%bruhfunsettings_theme_accent_or_white% %bruhfunsettings_theme_accent_or_gold%[50 Ур.]'
+    lore:
+      - '%bruhfunsettings_theme_text_or_gray%Содержит: 50 Ур. опыта'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,790 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}8 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    amount: 8
+    material: experience_bottle
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_special_m'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1790'
+        - '[CONSOLE] bottleexp give 50 %player_name%'
+        - '[CONSOLE] bottleexp give 50 %player_name%'
+        - '[CONSOLE] bottleexp give 50 %player_name%'
+        - '[CONSOLE] bottleexp give 50 %player_name%'
+        - '[CONSOLE] bottleexp give 50 %player_name%'
+        - '[CONSOLE] bottleexp give 50 %player_name%'
+        - '[CONSOLE] bottleexp give 50 %player_name%'
+        - '[CONSOLE] bottleexp give 50 %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  k:
+    max_stack_size: 1
+    name: '%bruhfunsettings_theme_primary_or_51e147%[★] %bruhfunsettings_theme_gradient_accent_51e147_a3ff32%Регион 25x25</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_text_or_51e147%❖${C_W} Размер: %bruhfunsettings_theme_text_or_a3ff32%25x25${C_W} блоков'
+      - ''
+      - '%bruhfunsettings_theme_text_or_51e147%ℹ${C_W} Поставь блок, чтобы'
+      - ${C_W}создать регион
+      - ''
+      - '%bruhfunsettings_theme_highlight_or_ffff00%⚠${C_W} Не выпадает после взрыва!'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%47,900 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    material: chain_command_block
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_special_k'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 47900'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 47900'
+        - '[CONSOLE] minecraft:give %player_name% chain_command_block[custom_name=''["",{"text":"[★] ","color":"#51E147","italic":false},{"text":"Регион 25x25","color":"#A3FF32","italic":false}]'',lore=[''["",{"text":"❖","color":"#51E147","italic":false},{"text":" Размер: ","color":"#FFFFE6","italic":false},{"text":"25x25","color":"#A3FF32","italic":false},{"text":" блоков","color":"#FFFFE6","italic":false}]'',''{"text":""}'',''["",{"text":"ℹ","color":"#51E147","italic":false},{"text":" Поставь блок, чтобы","color":"#FFFFE6","italic":false}]'',''{"text":"создать регион","color":"#FFFFE6","italic":false}'',''{"text":""}'',''["",{"text":"⚠","color":"#FFFF00","italic":false},{"text":" Не выпадает после взрыва!","color":"#FFFFE6","italic":false}]'']] 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  l:
+    name: '%bruhfunsettings_theme_primary_or_00ffff%Алмазный регион'
+    lore:
+      - "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text_or_ffffe6% Размер: %bruhfunsettings_theme_highlight_or_ffff00%10x10%bruhfunsettings_theme_text_or_ffffe6% блоков"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%ℹ%bruhfunsettings_theme_text_or_ffffe6% Поставь блок, чтобы"
+      - "%bruhfunsettings_theme_text_or_ffffe6%создать регион"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                                            "
+      - "%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%790 ТК"
+      - "%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                                            "
+    material: diamond_ore
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_special_n'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 790'
+        - '[CONSOLE] minecraft:give %player_name% diamond_ore[custom_name=''["",{"text":"Алмазный регион","color":"#00FFFF","italic":false}]'',lore=[''{"text":"Создаёт регион","color":"#FFFFE6","italic":false}'',''["",{"text":"размером ","color":"#FFFFE6","italic":false},{"text":"10x10","color":"#00FFFF","italic":false}]'']] 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  m:
+    name: '%bruhfunsettings_theme_primary_or_00ff00%Изумрудный регион'
+    lore:
+      - "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_text_or_ffffe6% Размер: %bruhfunsettings_theme_highlight_or_ffff00%15x15%bruhfunsettings_theme_text_or_ffffe6% блоков"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%ℹ%bruhfunsettings_theme_text_or_ffffe6% Поставь блок, чтобы"
+      - "%bruhfunsettings_theme_text_or_ffffe6%создать регион"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                                            "
+      - "%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,490 ТК"
+      - "%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                                            "
+    material: emerald_ore
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_special_o'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] minecraft:give %player_name% emerald_ore[custom_name=''["",{"text":"Изумрудный регион","color":"#00FF00","italic":false}]'',lore=[''{"text":"Создаёт регион","color":"#FFFFE6","italic":false}'',''["",{"text":"размером ","color":"#FFFFE6","italic":false},{"text":"15x15","color":"#00FF00","italic":false}]'']] 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  n:
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_gradient_accent_ff0000_b30000%Мощные динамиты</gradient>'
+    lore: '%bruhfunsettings_theme_primary% ➥ Нажмите${C_W}, чтобы перейти'
+    material: tnt
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:tnt'
+  o:
+    name: '%bruhfunsettings_theme_primary_or_c861ff%[★] %bruhfunsettings_theme_gradient_accent_c861ff_e05048%Призывные ивенты</gradient>'
+    lore: '%bruhfunsettings_theme_primary% ➥ Нажмите${C_W}, чтобы перейти'
+    material: bell
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:events'
+  p:
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[★] %bruhfunsettings_theme_gradient_accent_ff0000_b30000%Модификаторы</gradient>'
+    lore: '%bruhfunsettings_theme_primary% ➥ Нажмите${C_W}, чтобы перейти'
+    material: nether_star
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:modifiers'
+    enchantment_glint_override: true
+animation:
+  - tick: 0
+    opcodes:
+      - sound: UI_BUTTON_CLICK 1.0 1.0
+  - tick: 0
+    opcodes:
+      - set: b 0,1,2,3,5,6,7,8,9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53
+      - set: c 4
+  - tick: 1
+    opcodes:
+      - set: d 37,38,39,40,41,42,43
+  - tick: 2
+    opcodes:
+      - set: d 28,29,30,31,32,33,34
+  - tick: 3
+    opcodes:
+      - set: d 19,20,21,22,23,24,25
+  - tick: 4
+    opcodes:
+      - set: d 10,11,12,13,14,15,16
+  - tick: 5
+    opcodes:
+      - set: e 40
+  - tick: 6
+    opcodes:
+      - set: f 30
+      - set: g 31
+      - set: h 32
+  - tick: 7
+    opcodes:
+      - set: i 20
+      - set: j 21
+      - set: k 22
+      - set: l 23
+      - set: m 24
+  - tick: 8
+    opcodes:
+      - set: p 14
+      - set: n 12
+      - set: o 13

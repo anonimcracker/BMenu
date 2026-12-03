@@ -1,0 +1,201 @@
+id: case:preview_resurses
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main_resurses'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%В этом Кейсе выпадают'
+    - '%bruhfunsettings_theme_text%все основные ресурсы'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    - '%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_text_or_00ff00%1,490 ТК'
+    - '%bruhfunsettings_theme_primary_or_009900% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_text_or_009900%%playerpoints_points% ТК'
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:confirm_resurses'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+            else: '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[CONSOLE] p take %player_name% 1490'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% resurses 1'
+      - '[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[REFRESH]'
+  coal:
+    slot: 0
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Уголь</gradient>%bruhfunsettings_theme_primary_or_ffff00% x249'
+    amount: 64
+    material: coal
+  redstone:
+    slot: 1
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоун</gradient>%bruhfunsettings_theme_primary_or_ffff00% x182'
+    amount: 64
+    material: redstone
+  lapis:
+    slot: 2
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Лазурит</gradient>%bruhfunsettings_theme_primary_or_ffff00% x72'
+    amount: 64
+    material: lapis_lazuli
+  iron:
+    slot: 3
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Железный слиток</gradient>%bruhfunsettings_theme_primary_or_ffff00% x62'
+    amount: 62
+    material: iron_ingot
+  copper:
+    slot: 4
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Медный слиток</gradient>%bruhfunsettings_theme_primary_or_ffff00% x141'
+    amount: 64
+    material: copper_ingot
+  gold:
+    slot: 5
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотой слиток</gradient>%bruhfunsettings_theme_primary_or_ffff00% x89'
+    amount: 64
+    material: gold_ingot
+  netherite:
+    slot: 6
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый слиток</gradient>%bruhfunsettings_theme_primary_or_ffff00% x5'
+    amount: 5
+    material: netherite_ingot
+  diamond:
+    slot: 7
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмаз</gradient>%bruhfunsettings_theme_primary_or_ffff00% x57'
+    amount: 57
+    material: diamond
+  emerald:
+    slot: 8
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Изумруд</gradient>%bruhfunsettings_theme_primary_or_ffff00% x29'
+    amount: 29
+    material: emerald
+  quartz:
+    slot: 9
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Кварц</gradient>%bruhfunsettings_theme_primary_or_ffff00% x143'
+    amount: 64
+    material: quartz
+  amethyst:
+    slot: 10
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Осколок аметиста</gradient>%bruhfunsettings_theme_primary_or_ffff00% x48'
+    amount: 48
+    material: amethyst_shard
+  bone:
+    slot: 11
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Кость</gradient>%bruhfunsettings_theme_primary_or_ffff00% x101'
+    amount: 64
+    material: bone
+  slime:
+    slot: 12
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сгусток слизи</gradient>%bruhfunsettings_theme_primary_or_ffff00% x34'
+    amount: 34
+    material: slime_ball
+  magma:
+    slot: 13
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Сгусток магмы</gradient>%bruhfunsettings_theme_primary_or_ffff00% x104'
+    amount: 64
+    material: magma_cream
+  leather:
+    slot: 14
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Кожа</gradient>%bruhfunsettings_theme_primary_or_ffff00% x212'
+    amount: 64
+    material: leather
+  gunpowder:
+    slot: 15
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Порох</gradient>%bruhfunsettings_theme_primary_or_ffff00% x53'
+    amount: 53
+    material: gunpowder
+  exp:
+    slot: 16
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Пузырек опыта</gradient>%bruhfunsettings_theme_primary_or_ffff00% x243'
+    amount: 64
+    material: experience_bottle
+  pearl:
+    slot: 17
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Эндер-жемчуг</gradient>%bruhfunsettings_theme_primary_or_ffff00% x8'
+    amount: 8
+    material: ender_pearl
+  eye:
+    slot: 18
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Око Эндера</gradient>%bruhfunsettings_theme_primary_or_ffff00% x12'
+    amount: 12
+    material: ender_eye
+  chorus:
+    slot: 19
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Плод хоруса</gradient>%bruhfunsettings_theme_primary_or_ffff00% x153'
+    amount: 64
+    material: chorus_fruit
+  ghast:
+    slot: 20
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Слеза гаста</gradient>%bruhfunsettings_theme_primary_or_ffff00% x14'
+    amount: 14
+    material: ghast_tear
+  breeze:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Стержень Бриза</gradient>%bruhfunsettings_theme_primary_or_ffff00% x187'
+    amount: 64
+    material: breeze_rod
+  blaze:
+    slot: 22
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Огненный стержень</gradient>%bruhfunsettings_theme_primary_or_ffff00% x129'
+    amount: 64
+    material: blaze_rod

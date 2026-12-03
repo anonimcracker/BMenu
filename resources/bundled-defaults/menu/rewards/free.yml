@@ -1,0 +1,64 @@
+id: main:free
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:free>%bruhfunsettings_theme_title%0B<white>1C2z2D</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  cases:
+    slot: 0,1,2,9,10,11
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Бесплатные
+      кейсы'
+    lore:
+    - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы
+      посмотреть'
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    all_flags: true
+    on_click:
+      commands:
+      - '[SOUND] ENTITY_ARROW_SHOOT'
+      - '[OPEN] main:free_case'
+  rewards:
+    slot: 3,4,5,12,13,14
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Награды
+      за время'
+    lore:
+    - '%bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы
+      посмотреть'
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    all_flags: true
+    on_click:
+      commands:
+      - '[SOUND] ENTITY_ARROW_SHOOT'
+      - '[OPEN] main:free_rewards'
+  free_kits:
+    slot: 6,7,8,15,16,17
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent%Бесплатные
+      наборы'
+    lore:
+    - '%bruhfunsettings_theme_text%PvP-набор Князя раз в 24 часа.'
+    - '%bruhfunsettings_theme_accent%➥ Нажмите, чтобы забрать подарок'
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    all_flags: true
+    on_click:
+      commands:
+      - '[SOUND] ENTITY_ARROW_SHOOT'
+      - '[OPEN] main:free_kits'

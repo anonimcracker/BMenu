@@ -1,0 +1,119 @@
+id: confirm:extra_tokens
+provider: default
+type: CHEST
+size: 27
+title: '<font:minecraft:ts>%bruhfunsettings_theme_title%0B<white>1E2z2L</white></font>'
+args:
+  K_PANE: '%bruhfunsettings_theme_confirm_name%'
+  ITEM_MATERIAL: STONE
+  ITEM_NAME: '%bruhfunsettings_theme_muted_or_aaaaaa%Предмет'
+  ITEM_LORE_1: '&r'
+  ITEM_LORE_2: '&r'
+  ITEM_LORE_3: '&r'
+  ITEM_LORE_4: '&r'
+  ITEM_LORE_5: '&r'
+  ITEM_LORE_6: '&r'
+  PRICE: '0'
+  PRICE_TEXT: 0 ТК
+  GIVE_COMMAND: say command_not_set
+  SLOTS: '1'
+  TITLE: ${K_GR4}&l＄ &
+  ERR_TOK_B: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  ERR_TOK2_B: '%bruhfunsettings_theme_text% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+  K_BUY: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_CN: '%bruhfunsettings_theme_primary%'
+  K_GR3: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_GR4: '%bruhfunsettings_theme_accent_or_009900%'
+  K_W2: '%bruhfunsettings_theme_text%'
+  K_Y: '%bruhfunsettings_theme_highlight_or_ffff00%'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] K_PANE <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] TITLE <b><#D51515>＄<#D74444> Подтверждение покупки'
+          - '[SET_PARAM] ERR_TOK_B <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK2_B <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+          - '[SET_PARAM] K_BUY &#009933'
+          - '[SET_PARAM] K_CN &#D51515'
+          - '[SET_PARAM] K_GR3 &#D74444'
+          - '[SET_PARAM] K_GR4 &#D74444'
+          - '[SET_PARAM] K_W2 &#C3C3A9'
+          - '[SET_PARAM] K_Y &#D74444'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  buy:
+    slot: 0,1,2,9,10,11,18,19,20
+    name: ${K_BUY}[Купить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= ${SLOTS}'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] Ошибка! ${K_W2}У Вас нет места в ${K_Y}Инвентаре${K_W2}!'
+            - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+            - '[BACK]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= ${PRICE}'
+          deny_commands:
+            - '[MESSAGE] ${ERR_TOK_B}'
+            - '[MESSAGE] ${ERR_TOK2_B}'
+            - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+            - '[BACK]'
+            - '[BREAK]'
+      commands:
+        - '[CONSOLE] p take %player_name% ${PRICE}'
+        - '[CONSOLE] ${GIVE_COMMAND}'
+        - '[MESSAGE] ${K_GR4}[✔] ${K_GR3}Успешная покупка!'
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[BACK]'
+  cancel:
+    slot: 6,7,8,15,16,17,24,25,26
+    name: ${K_CN}[Отменить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[BACK]'
+  preview:
+    slot: 13
+    name: ${ITEM_NAME}
+    lore:
+      - ${ITEM_LORE_1}
+      - ${ITEM_LORE_2}
+      - ${ITEM_LORE_3}
+      - ${ITEM_LORE_4}
+      - ${ITEM_LORE_5}
+      - ${ITEM_LORE_6}
+      - '%bruhfunsettings_theme_primary%&m                         '
+      - '${K_GR3}$ ${K_W2}Цена: ${K_GR3}${PRICE_TEXT}'
+      - '${K_GR4}⛁ ${K_W2}Баланс: ${K_GR4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%&m                         '
+      - ""
+      - ${K_BUY}❰❰❰ [Зелёное стекло]%bruhfunsettings_theme_text_or_ffffe6% Купить
+      - "    ${K_CN}[Красное стекло]%bruhfunsettings_theme_text_or_ffffe6% Отменить ${K_CN}❱❱❱"
+    material: ${ITEM_MATERIAL}
+    item_flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+      - HIDE_ADDITIONAL_TOOLTIP

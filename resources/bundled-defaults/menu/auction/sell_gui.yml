@@ -1,0 +1,51 @@
+id: bruhfunauction:sell_gui
+provider: bruhfunauction:sell_gui
+type: chest
+size: 45
+size_glyphs: 'VWXYZ'
+title: "<font:minecraft:auction>%bruhfunsettings_theme_title%0{size_glyph}<white>2z4<font:minecraft:title>Продажа: $<white>{price}</font></font>"
+
+blocked:
+  name: "%bruhfunsettings_theme_primary_or_ff0000%Слот недоступен"
+  lore:
+    - "%bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы арендовать"
+    - ""
+    - "%bruhfunsettings_theme_text_or_ffffe6%Не хватает слотов Аукциона"
+    - "%bruhfunsettings_theme_accent_or_ff6600%/ah rent%bruhfunsettings_theme_text_or_ffffe6% - Арендуйте слоты"
+  on_click:
+    - sound: 'ui.button.click 1 1'
+    - open: 'auc_rent:home'
+  all_flags: true
+  material: gray_dye
+
+confirm:
+  name: "%bruhfunsettings_theme_success_or_00ff00%Подтвердить"
+  lore:
+    - "%bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы подтвердить"
+    - ""
+    - "%bruhfunsettings_theme_text_or_ffffe6%Выставит все предметы"
+    - "%bruhfunsettings_theme_text_or_ffffe6%из меню на Аукцион"
+  all_flags: true
+  material: paper
+  model_data: {floats: 57.0, flags: [], colors: [], strings: []}
+  on_click:
+    - do_sell: ''
+
+cancel:
+  name: "%bruhfunsettings_theme_primary_or_ff0000%Отменить"
+  lore:
+    - "%bruhfunsettings_theme_text_or_ffffe6%Отказаться от продажи"
+    - "%bruhfunsettings_theme_text_or_ffffe6%и закрыть меню"
+  all_flags: true
+  material: paper
+  model_data: {floats: 13.0, flags: [], colors: [], strings: []}
+  on_click:
+    - sound: 'ui.button.click 1 1'
+    - close: ''
+
+filler:
+  name: ""
+  all_flags: true
+  hide_tooltip: true
+  material: paper
+  model_data: {floats: 1.0, flags: [], colors: [], strings: []}

@@ -1,0 +1,312 @@
+id: case:preview_default
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main_default'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%Кейс для тех, кто не'
+    - '%bruhfunsettings_theme_text%может определиться'
+    - '%bruhfunsettings_theme_text%и им нужно всё'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    - '%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_text_or_00ff00%990 ТК'
+    - '%bruhfunsettings_theme_primary_or_009900% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_text_or_009900%%playerpoints_points% ТК'
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:confirm_default'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 990'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+            else: '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[CONSOLE] p take %player_name% 990'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% default 1'
+      - '[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[REFRESH]'
+  godsaura:
+    slot: 0
+    name: '%bruhfunsettings_theme_primary_or_ffff55%[★] %bruhfunsettings_theme_gradient_accent_ffff55_e55b94%Божья аура x2</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_dark_gray%● %bruhfunsettings_theme_text_or_gray%Каст: %bruhfunsettings_theme_highlight_or_5555ff%Божественная аура'
+    - '%bruhfunsettings_theme_text_or_dark_gray%● %bruhfunsettings_theme_text_or_gray%Радиус: %bruhfunsettings_theme_highlight_or_5555ff%2 блока'
+    amount: 2
+    material: phantom_membrane
+  trapka:
+    slot: 1
+    name: '%bruhfunsettings_theme_primary_or_5b0000%[★] %bruhfunsettings_theme_gradient_accent_5b0000_ff0000%Трапка</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_dark_gray%● %bruhfunsettings_theme_text_or_gray%Каст: %bruhfunsettings_theme_highlight_or_5555ff%Нерушимая клетка'
+    - '%bruhfunsettings_theme_text_or_dark_gray%● %bruhfunsettings_theme_text_or_gray%Длительность: %bruhfunsettings_theme_highlight_or_5555ff%15 секунд'
+    material: netherite_scrap
+  dezor:
+    slot: 2
+    name: '%bruhfunsettings_theme_primary_or_00e45d%[★] %bruhfunsettings_theme_gradient_accent_00e45d_a100c2%Дезориентация x5</gradient>'
+    lore: []
+    amount: 5
+    material: ender_eye
+  plast:
+    slot: 3
+    name: '%bruhfunsettings_theme_primary_or_3d0072%[★] %bruhfunsettings_theme_gradient_accent_3d0072_7e00ff%Пласт x5</gradient>'
+    lore: []
+    amount: 5
+    material: dried_kelp
+  pyl:
+    slot: 4
+    name: '%bruhfunsettings_theme_primary_or_55ffff%[★] %bruhfunsettings_theme_gradient_accent_55ffff_55ff82%Явная пыль x5</gradient>'
+    lore: []
+    amount: 5
+    material: sugar
+  freeze:
+    slot: 5
+    name: '%bruhfunsettings_theme_primary_or_00ffc1%[★] %bruhfunsettings_theme_gradient_accent_00ffc1_01ddc3%Снежок заморозка x3</gradient>'
+    lore: []
+    amount: 3
+    material: snowball
+  silver:
+    slot: 6
+    name: '%bruhfunsettings_theme_primary_or_0099ff%[★] %bruhfunsettings_theme_gradient_accent_0099ff_3196ff_35a4ff_ffff00%Серебро x16</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_5555ff%Это валюта для покупки'
+    - '%bruhfunsettings_theme_highlight_or_5555ff%отмычек к тайникам'
+    - '%bruhfunsettings_theme_highlight_or_5555ff%у Знахаря (/warp stash)'
+    amount: 16
+    material: iron_nugget
+  d_pickaxe:
+    slot: 7
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазная кирка</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_text_or_gray%Опытный II'
+    - '%bruhfunsettings_theme_text_or_gray%Бульдозер I'
+    enchantments:
+      unbreaking: 1
+      fortune: 2
+      efficiency: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_pickaxe
+  d_sword:
+    slot: 8
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазный меч</gradient>'
+    lore: []
+    enchantments:
+      unbreaking: 1
+      looting: 1
+      sharpness: 3
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: diamond_sword
+  elytra:
+    slot: 9
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Элитры</gradient>'
+    lore: []
+    item_flags:
+    - HIDE_ATTRIBUTES
+    material: elytra
+  star:
+    slot: 10
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Звезда Незера</gradient>'
+    lore: []
+    material: nether_star
+  netherite:
+    slot: 11
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Незеритовый слиток</gradient>'
+    lore: []
+    material: netherite_ingot
+  golden_apple:
+    slot: 12
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зачарованное яблоко</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: []
+    enchantments:
+      unbreaking: 1
+    all_flags: true
+    amount: 3
+    material: enchanted_golden_apple
+  totem:
+    slot: 13
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Тотем бессмертия</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: []
+    material: totem_of_undying
+  red_shulker:
+    slot: 14
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Красный шалкер-ящик</gradient>'
+    lore: []
+    material: red_shulker_box
+  purple_shulker:
+    slot: 15
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Фиолетовый шалкер-ящик</gradient>'
+    lore: []
+    material: purple_shulker_box
+  blue_shulker:
+    slot: 16
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Синий шалкер-ящик</gradient>'
+    lore: []
+    material: blue_shulker_box
+  dragon_head:
+    slot: 17
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Голова дракона</gradient>'
+    lore: []
+    material: dragon_head
+  wither_skull:
+    slot: 18
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Череп визер-скелета</gradient>%bruhfunsettings_theme_primary_or_ffff00% x2'
+    lore: []
+    amount: 2
+    material: wither_skeleton_skull
+  diamond_ore:
+    slot: 19
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмазная руда</gradient>%bruhfunsettings_theme_primary_or_ffff00% x5'
+    lore: []
+    amount: 5
+    material: diamond_ore
+  diamond:
+    slot: 20
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Алмаз</gradient>%bruhfunsettings_theme_primary_or_ffff00% x64'
+    lore: []
+    amount: 64
+    material: diamond
+  emerald:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Изумруд</gradient>%bruhfunsettings_theme_primary_or_ffff00% x48'
+    lore: []
+    amount: 48
+    material: emerald
+  gold_block:
+    slot: 22
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотой блок</gradient>%bruhfunsettings_theme_primary_or_ffff00% x24'
+    lore: []
+    amount: 24
+    material: gold_block
+  iron_block:
+    slot: 23
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Железный блок</gradient>%bruhfunsettings_theme_primary_or_ffff00% x24'
+    lore: []
+    amount: 24
+    material: iron_block
+  redstone_block:
+    slot: 24
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Редстоуновый блок</gradient>%bruhfunsettings_theme_primary_or_ffff00% x16'
+    lore: []
+    amount: 16
+    material: redstone_block
+  lapis_block:
+    slot: 25
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Лазуритовый блок</gradient>%bruhfunsettings_theme_primary_or_ffff00% x16'
+    lore: []
+    amount: 16
+    material: lapis_block
+  crying_obsidian:
+    slot: 26
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Плачущий обсидиан</gradient>%bruhfunsettings_theme_primary_or_ffff00% x192'
+    lore: []
+    amount: 64
+    material: crying_obsidian
+  obsidian:
+    slot: 27
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Обсидиан</gradient>%bruhfunsettings_theme_primary_or_ffff00% x192'
+    lore: []
+    amount: 64
+    material: obsidian
+  ender_chest:
+    slot: 28
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Эндер-сундук</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: []
+    amount: 3
+    material: ender_chest
+  enchant_table:
+    slot: 29
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Чародейский стол</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: []
+    amount: 3
+    material: enchanting_table
+  anvil:
+    slot: 30
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Наковальня</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: []
+    amount: 3
+    material: anvil
+  beacon_apple:
+    slot: 31
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотое яблоко</gradient>%bruhfunsettings_theme_primary_or_ffff00% x12'
+    lore: []
+    amount: 12
+    material: golden_apple
+  golden_carrot:
+    slot: 32
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Золотая морковь</gradient>%bruhfunsettings_theme_primary_or_ffff00% x48'
+    lore: []
+    amount: 48
+    material: golden_carrot
+  exp:
+    slot: 33
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Пузырек опыта</gradient>%bruhfunsettings_theme_primary_or_ffff00% x192'
+    lore: []
+    amount: 64
+    material: experience_bottle
+  tnt:
+    slot: 34
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Динамит</gradient>%bruhfunsettings_theme_primary_or_ffff00% x12'
+    lore: []
+    amount: 12
+    material: tnt

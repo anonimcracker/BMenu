@@ -1,0 +1,184 @@
+id: main:new_enchants_other
+provider: default
+type: chest
+size: 45
+title: <b>%bruhfunsettings_theme_primary%●${C_O} Прочие чары
+args:
+  C_O: '%bruhfunsettings_theme_accent%'
+  C_O2: '%bruhfunsettings_theme_accent_or_ff6600%'
+  C_W: '%bruhfunsettings_theme_text%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] C_O <#D74444>'
+          - '[SET_PARAM] C_O2 <#D74444>'
+          - '[SET_PARAM] C_W <#C3C3A9>'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] OP black'
+          - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  b:
+    name: ${RPN}
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    lore: []
+    material: '%bruhfunsettings_theme_inner_material%'
+  back:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[BACK_OR_OPEN] enchanter:description'
+    color: "#FF0000"
+  weapons:
+    name: '%bruhfunsettings_theme_primary%● ${C_O2}Чары для Оружия'
+    lore:
+      - ${C_O2}➥ Нажмите${C_W}, чтобы посмотреть
+    material: netherite_sword
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:new_enchants_weapons'
+  trident:
+    name: '%bruhfunsettings_theme_primary%● ${C_O2}Чары для Трезубца'
+    lore:
+      - ${C_O2}➥ Нажмите${C_W}, чтобы посмотреть
+    material: trident
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:new_enchants_trident'
+  tools:
+    name: '%bruhfunsettings_theme_primary%● ${C_O2}Чары для Инструментов'
+    lore:
+      - ${C_O2}➥ Нажмите${C_W}, чтобы посмотреть
+    material: netherite_pickaxe
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:new_enchants_tools'
+  armor:
+    name: '%bruhfunsettings_theme_primary%● ${C_O2}Чары для Брони'
+    lore:
+      - ${C_O2}➥ Нажмите${C_W}, чтобы посмотреть
+    material: netherite_chestplate
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:new_enchants_armor'
+  max_level:
+    name: '%bruhfunsettings_theme_primary%● ${C_O2}Максимальный уровень чар'
+    lore:
+      - ${C_O2}➥ Нажмите${C_W}, чтобы посмотреть
+      - ''
+      - ${C_W}На сервере увеличины лимиты
+      - ${C_W}уровней обычных чар!
+      - ${C_W}Можно создать %bruhfunsettings_theme_text_or_fbfb13%Эффективность X${C_W},
+      - '%bruhfunsettings_theme_text_or_fbfb13%Удачу V ${C_W}и так далее'
+    material: book
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:new_enchants_max'
+  other_nav:
+    name: '%bruhfunsettings_theme_primary_or_fc0065%●${C_O} Информация'
+    lore:
+      - ${C_W}В этом разделе
+      - ${C_W}описаны все
+      - ${C_W}оставшиеся зачарования
+    all_flags: true
+    material: netherite_ingot
+    glow: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] main:new_enchants'
+    enchantment_glint_override: true
+  heavy:
+    name: '%bruhfunsettings_theme_primary_or_fc0065%⏵${C_O} Тяжелый III'
+    lore:
+      - ${C_W}При использовании предмета
+      - ${C_W}с этим зачарованием Вы
+      - ${C_W}получите эффект медлительности
+      - '%bruhfunsettings_theme_highlight_or_ffff00%[Чар на Инструменты]'
+      - ''
+      - '%bruhfunsettings_theme_text_or_fc0065%⚠${C_W} Попадается в чародейском столе'
+    all_flags: true
+    material: enchanted_book
+    enchantment_glint_override: true
+  unstable:
+    name: '%bruhfunsettings_theme_primary_or_fc0065%⏵${C_O} Нестабильный III'
+    lore:
+      - ${C_W}Предмет с этим зачарованием
+      - ${C_W}Будет быстрее ломаться
+      - '%bruhfunsettings_theme_highlight_or_ffff00%[Чар на Всё]'
+      - ''
+      - '%bruhfunsettings_theme_text_or_fc0065%⚠${C_W} Попадается в чародейском столе'
+    all_flags: true
+    material: enchanted_book
+    enchantment_glint_override: true
+animation:
+  - tick: 0
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: b 0,1,7,8,9,17,18,26,27,35,36,37,43,44
+      - set: c 38,39,40,41,42
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 28,29,30,31,32,33,34
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 19,20,21,22,23,24,25
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 10,11,12,13,14,15,16
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 2,3,4,5,6
+  - tick: 5
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: other_nav 40
+  - tick: 6
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 29,30,31,32,33
+  - tick: 7
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 20,22,24
+      - set: heavy 21
+      - set: unstable 23
+  - tick: 8
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 11,12,13,14,15
+  - tick: 9
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: back 4

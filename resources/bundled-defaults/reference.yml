@@ -1,0 +1,162 @@
+---
+
+extends:
+  - ./file.yml
+  - ../file.yml
+  - /file.yml
+
+include: [
+  "./file.yml",
+  "../file.yml",
+  "/file.yml",
+]
+
+click_cooldown: 100
+id: <namespace>:<id>
+provider: <namespace>:<id>
+type: chest
+size: 27
+title: '&7Menu title'
+
+---
+clicks:
+  on_click:
+    - 'msg'
+    - if: '100 == 100'
+      do:
+        - '100 == 100'
+      else:
+        - '100 != 100'
+    - if: '%vault_eco_balance% > 1000'
+      do:
+        console: 'eco take %player_name% 1000'
+    - if: '99 == 99'
+      do:
+        if: '88 == 88'
+        do: 'Вложенный if'
+  on_left_click:
+    - oneOf:
+        - if: '%vault_eco_balance% < 1000'
+          do: 'У Вас не достаточно монет!'
+        - if: '%player_name% == _By1337_'
+          do: 'Вы не _By1337_'
+        - do:
+            - 'Вы _By1337_ с 1000 монет!'
+  on_view:
+    - if: '%vault_eco_balance% > 1000'
+      else: 'Ты слишком бедный, чтобы видеть этот предмет('
+  on_right_click:
+    - if-all:
+        - '%vault_eco_balance% > 1000'
+        - '%player_name% == _By1337%'
+      do: 'Все условия верны'
+    - if-one:
+        - '%vault_eco_balance% > 1000'
+        - '100 < -1'
+      do: 'Как минимум одно условие верно!'
+---
+
+commands-list:
+  example-1:
+    weight: 1.0
+    commands:
+      - '&7Это команда из example-1'
+  example-2:
+    weight: 1.0
+    commands:
+      - '&7Это команда из example-1'
+
+menu-events:
+  on_open:
+    - 'Меню открыто!'
+  on_reopen:
+    - 'Меню открыто заново!'
+  on_close:
+    - 'Меню закрыто!'
+
+
+items:
+  itemID:
+    slot: 10
+    slot:
+      - '10'
+      - '11'
+      - '12-20'
+    slot: 10-15,20-25,53
+    amount: 1
+    oneOf:
+      - material: diamond
+        on_view: '100 == 100'
+      - material: gold_block
+
+    args:
+      PARAM_1: 'value'
+      PARAM_2: 'value'
+      PARAM_3: 'value'
+    local_args:
+      lParam_1: 'value'
+      lParam_2: 'value'
+      lParam_3: 'value'
+    on_view: '100 > 100'
+    on_view:
+      - '100 == 100'
+      - '90 - 90 == 0'
+    on_view:
+      - if: '100 == 100'
+        do: 'msg'
+    on_left_click:
+      - if: '100 == 100'
+        do:
+          - console: op %player_name%
+    tick_speed: 20
+    on_tick:
+      - if: '{tick} % 3 == 0'
+        do: '[message] tick!'
+        else: '[update]'
+
+---
+commands:
+  - '&7Просто сообщение'
+  - message: '&7Тоже сообщение'
+  - sound: <sound> <?volume> <?pitch>
+  - title_all: '<"Title\nSubTitle"> <?fadeIn> <?stay> <?fadeOut>'
+  - set_title: '&7Title'
+  - title: '<"Title\nSubTitle"> <?fadeIn> <?stay> <?fadeOut>'
+  - action_bar_all: '<msg>'
+  - action_bar: '<msg>'
+  - broadcast: '<msg>'
+  - console: 'op %player_name%'
+  - player: 'msg _By1337_ привет?'
+  - chat: '/rtp'
+  - open: '<menu:id> <?commands>'
+  - close: ''
+  - back: '<?commands>'
+  - back_or_close: '<?commands>'
+  - back_to_or_close: '<menu:id> <?commands>'
+  - back_or_open: '<menu:id> <?commands>'
+  - connect: '<server>'
+  - givemoney: '<count>'
+  - takemoney: '<count>'
+  - update: ''
+  - update_slots: '<slots>'
+  - die: ''
+  - die_slots: '<slots>'
+  - layer: '<layer> set <item> <slots>'
+  - layer: '<layer> remove <slots>'
+  - layer: '<layer> move <layer2> <from> <to>'
+  - layer: '<layer> copy <layer2> <from> <to>'
+  - layer: '<layer> clear'
+  - simulate: 'click slot'
+  - set_animation: '<animation>'
+  - animation_tick: ''
+  - animation_force_end: ''
+  - set_param: '<arg> <value>'
+  - import_params: '<item>'
+  - set_local: <name> <value>
+  - run: '<id>'
+  - run_rand: ''
+  - delay: '<delay> <cmd>'
+  - up: ''
+  - down: ''
+  - import_from_down: ''
+

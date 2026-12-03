@@ -1,0 +1,317 @@
+id: case:preview_eggs
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main_eggs'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%В этом Кейсе выпадают'
+    - '%bruhfunsettings_theme_text%много разных ценных'
+    - '%bruhfunsettings_theme_text%яиц призыва мобов'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    - '%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_text_or_00ff00%3,790 ТК'
+    - '%bruhfunsettings_theme_primary_or_009900% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_text_or_009900%%playerpoints_points% ТК'
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:confirm_eggs'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3790'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+            else: '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[CONSOLE] p take %player_name% 3790'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% eggs 1'
+      - '[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[REFRESH]'
+  villager:
+    slot: 0
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Житель</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    material: villager_spawn_egg
+  trader:
+    slot: 1
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Странствующий торговец</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    material: wandering_trader_spawn_egg
+  creeper:
+    slot: 2
+    name: ''
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[100% шанс в спавнере]'
+    material: creeper_spawn_egg
+  enderman:
+    slot: 3
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Эндермен</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    material: enderman_spawn_egg
+  warden:
+    slot: 4
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Хранитель</gradient>'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    material: warden_spawn_egg
+  spider:
+    slot: 5
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Паук</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: spider_spawn_egg
+  cave_spider:
+    slot: 6
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Пещерный паук</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: cave_spider_spawn_egg
+  zombie:
+    slot: 7
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зомби</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: zombie_spawn_egg
+  skeleton:
+    slot: 8
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Скелет</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: skeleton_spawn_egg
+  slime:
+    slot: 9
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Слизень</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: slime_spawn_egg
+  breeze:
+    slot: 10
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Бриз</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: breeze_spawn_egg
+  shulker:
+    slot: 11
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шалкер</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: shulker_spawn_egg
+  drowned:
+    slot: 12
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Утопленник</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: drowned_spawn_egg
+  wskelly:
+    slot: 13
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Визер-скелет</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    amount: 3
+    material: wither_skeleton_spawn_egg
+  stray:
+    slot: 14
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зимогор</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: stray_spawn_egg
+  blaze:
+    slot: 15
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Ифрит</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: blaze_spawn_egg
+  guardian:
+    slot: 16
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Страж</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: guardian_spawn_egg
+  endermite:
+    slot: 17
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Эндермит</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    amount: 3
+    material: endermite_spawn_egg
+  evoker:
+    slot: 18
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Вызыватель</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    amount: 3
+    material: evoker_spawn_egg
+  magma_cube:
+    slot: 19
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Лавовый куб</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: magma_cube_spawn_egg
+  silverfish:
+    slot: 20
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Чешуйница</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: silverfish_spawn_egg
+  vindicator:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Поборник</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: vindicator_spawn_egg
+  zombievill:
+    slot: 22
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Зомби-житель</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    amount: 3
+    material: zombie_villager_spawn_egg
+  parrot:
+    slot: 23
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Попугай</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: parrot_spawn_egg
+  ocelot:
+    slot: 24
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Оцелот</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: ocelot_spawn_egg
+  horse:
+    slot: 25
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Лошадь</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: horse_spawn_egg
+  sniffer:
+    slot: 26
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Нюхач</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    amount: 3
+    material: sniffer_spawn_egg
+  snow_golem:
+    slot: 27
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Снежный голем</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    amount: 3
+    material: snow_golem_spawn_egg
+  iron_golem:
+    slot: 28
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Железный голем</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore:
+    - '%bruhfunsettings_theme_highlight_or_ffff00%⚠ Внимание! %bruhfunsettings_theme_text%Этого моба'
+    - '%bruhfunsettings_theme_text%нельзя установить в спавнер'
+    amount: 3
+    material: iron_golem_spawn_egg
+  sheep:
+    slot: 29
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Овца</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: sheep_spawn_egg
+  cat:
+    slot: 30
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Кошка</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: cat_spawn_egg
+  wolf:
+    slot: 31
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Волк</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: wolf_spawn_egg
+  chicken:
+    slot: 32
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Курица</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: chicken_spawn_egg
+  panda:
+    slot: 33
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Панда</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: panda_spawn_egg
+  cow:
+    slot: 34
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Корова</gradient>%bruhfunsettings_theme_primary_or_ffff00% x3'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[Можно установить в спавнер]'
+    amount: 3
+    material: cow_spawn_egg
+  reward_0:
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Яйцо призыва крипера</gradient>'
+    lore: []
+    material: creeper_spawn_egg
+    slot: 2

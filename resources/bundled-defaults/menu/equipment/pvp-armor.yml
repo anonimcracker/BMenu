@@ -1,0 +1,1579 @@
+id: donshop:pvp_armor
+provider: default
+type: chest
+size: 54
+title: <b>%bruhfunsettings_theme_primary%＄ ${C_O}Всё для PvP:%bruhfunsettings_theme_primary% Броня
+args:
+  OK_MSG: '%bruhfunsettings_theme_primary_or_00ff00%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  C_O: '%bruhfunsettings_theme_accent%'
+  C_W: '%bruhfunsettings_theme_text%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+  ERR_TOK: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  ERR_TOK2: '%bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+  C_G1: '%bruhfunsettings_theme_primary_or_00ff00%'
+  C_G2: '%bruhfunsettings_theme_accent_or_009900%'
+  M_INV: '%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] OK_MSG <#D74444>[✔] <#C3C3A9>Успешная покупка!'
+          - '[SET_PARAM] M_INV <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+          - '[SET_PARAM] C_G1 <#D74444>'
+          - '[SET_PARAM] C_G2 <#D74444>'
+          - '[SET_PARAM] C_O <#D74444>'
+          - '[SET_PARAM] C_W <#C3C3A9>'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] OP black'
+          - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+          - '[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK2 <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  bc:
+    damage: 0
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: head
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor_toughness
+        amount: 2.0
+        operation: add_number
+        slot: head
+    material: diamond_helmet
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_y'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 490'
+        - '[CONSOLE] give %player_name% diamond_helmet 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Алмазный шлем"
+  kc:
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Талисманы и Сферы</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    all_flags: true
+    material: totem_of_undying
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_talismans'
+    model_data:
+      floats: 6.0
+      flags: []
+      colors: []
+      strings: []
+    enchantment_glint_override: true
+  ic:
+    name: '%bruhfunsettings_theme_primary%[🧪] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Зелья</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    color: '#00333333'
+    potion_contents:
+      strength: 1200 3
+      speed: 6000 2
+      haste: 1200 0
+      instant_damage: 0 1
+    material: splash_potion
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_potions'
+  ec:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:main'
+    color: "#FF0000"
+  gc:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary%[🔥] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Броня</gradient>'
+    lore: '%bruhfunsettings_theme_text_or_00ff00%[✔ Раздел открыт]'
+    enchantments:
+      blast_protection: 5
+      fire_protection: 5
+      unbreaking: 5
+      mending: 1
+      protection: 5
+      projectile_protection: 5
+    all_flags: true
+    attributes:
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor
+        amount: 8.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: chest
+    trim:
+      pattern: raiser
+      material: redstone
+    material: netherite_chestplate
+  cc:
+    name: '%bruhfunsettings_theme_primary%[★]${C_O} Набор%bruhfunsettings_theme_primary% Крушителя'
+    lore:
+      - ''
+      - ${C_W} Купить набор дешевле,
+      - ${C_W} чем покупать отдельно
+      - ''
+      - ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    material: black_shulker_box
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] kitdetail:krush'
+  b:
+    name: ${RPN}
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  ac:
+    damage: 0
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: head
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: head
+      - name: minecraft:armor.helmet
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: head
+    material: netherite_helmet
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_x'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] give %player_name% netherite_helmet 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Незеритовый шлем"
+  c:
+    name: ${OPN}
+    lore: []
+    material: '%bruhfunsettings_theme_inner_material%'
+  d:
+    damage: 0
+    name: '%bruhfunsettings_theme_gradient_accent_00ff80_09ff0e_2fff0b_a0ff00%Изумрудные ботинки</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      protection: 3
+    trim:
+      material: emerald
+      pattern: dune
+    attributes:
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: feet
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor_toughness
+        amount: 2.0
+        operation: add_number
+        slot: feet
+    material: diamond_boots
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_d'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 790'
+        - '[CONSOLE] givekit izumrud-botinki %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  e:
+    damage: 0
+    name: '<b>%bruhfunsettings_theme_gradient_accent_da0000_fa5f00_fa5f00_da0000%\\\\ Ботинки Сатаны //</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      feather_falling: 4
+      soul_speed: 3
+      protection: 5
+      unbreaking: 5
+      thorns: 3
+      mending: 1
+    attributes:
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: feet
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: feet
+      - name: minecraft:armor.boots
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: feet
+    material: netherite_boots
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_e'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3790'
+        - '[CONSOLE] ei give %player_name% satany-botinki 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  f:
+    damage: 0
+    name: <b><obf>%bruhfunsettings_theme_primary_or_950000%xxx</obf>%bruhfunsettings_theme_gradient_accent_950000_f80000% Ботинки К</gradient>%bruhfunsettings_theme_accent_or_ed0000%р%bruhfunsettings_theme_gradient_accent_e20000_950000%ушителя </gradient><obf>%bruhfunsettings_theme_accent_or_950000%xxx
+    lore:
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%5,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      feather_falling: 4
+      soul_speed: 3
+      protection: 5
+      unbreaking: 5
+      depth_strider: 3
+      blast_protection: 5
+      fire_protection: 5
+      projectile_protection: 5
+      mending: 1
+    attributes:
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: feet
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: feet
+      - name: minecraft:armor.boots
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: feet
+    material: netherite_boots
+    trim:
+      material: redstone
+      pattern: raiser
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:armor_boots_krush'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 5790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 5790'
+        - '[CONSOLE] givekit botinki-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  g:
+    damage: 0
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: feet
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: feet
+      - name: minecraft:armor.boots
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: feet
+    material: netherite_boots
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_g'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] give %player_name% netherite_boots 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Незеритовые ботинки"
+  h:
+    damage: 0
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: feet
+      - name: minecraft:armor.boots
+        attribute: minecraft:armor_toughness
+        amount: 2.0
+        operation: add_number
+        slot: feet
+    material: diamond_boots
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_h'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 490'
+        - '[CONSOLE] give %player_name% diamond_boots 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Алмазные ботинки"
+  i:
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,490 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}4 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    amount: 4
+    material: eye_armor_trim_smithing_template
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_trim_eye'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] give %player_name% eye_armor_trim_smithing_template 4'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Отделка «Око»"
+  j:
+    damage: 0
+    name: '%bruhfunsettings_theme_gradient_accent_00ff80_00ff0f_28ff0b_a0ff00%Изумрудные поножи</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      protection: 3
+    trim:
+      material: emerald
+      pattern: dune
+    attributes:
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor
+        amount: 6.0
+        operation: add_number
+        slot: legs
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor_toughness
+        amount: 2.0
+        operation: add_number
+        slot: legs
+    material: diamond_leggings
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_o'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 790'
+        - '[CONSOLE] givekit izumrud-ponozhi %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  k:
+    damage: 0
+    name: '<b>%bruhfunsettings_theme_gradient_accent_da0000_fa5f00_fa5f00_da0000%\\\\ Поножи Сатаны //</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      protection: 5
+      unbreaking: 5
+      thorns: 3
+      mending: 1
+    attributes:
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor
+        amount: 6.0
+        operation: add_number
+        slot: legs
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: legs
+      - name: minecraft:armor.leggings
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: legs
+    material: netherite_leggings
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_p'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3790'
+        - '[CONSOLE] ei give %player_name% satany-ponozhi 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  l:
+    damage: 0
+    name: <b><obf>%bruhfunsettings_theme_primary_or_950000%xxx</obf>%bruhfunsettings_theme_gradient_accent_950000_ec0000% Поножи </gradient>%bruhfunsettings_theme_accent_or_f90000%Кр%bruhfunsettings_theme_gradient_accent_ec0000_950000%ушителя </gradient><obf>%bruhfunsettings_theme_accent_or_950000%xxx
+    lore:
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%5,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      protection: 5
+      fire_protection: 5
+      projectile_protection: 5
+      unbreaking: 5
+      mending: 1
+      blast_protection: 5
+    attributes:
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor
+        amount: 6.0
+        operation: add_number
+        slot: legs
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: legs
+      - name: minecraft:armor.leggings
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: legs
+    material: netherite_leggings
+    trim:
+      material: redstone
+      pattern: raiser
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:armor_leggings_krush'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 5790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 5790'
+        - '[CONSOLE] givekit ponozhi-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  m:
+    damage: 0
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor
+        amount: 6.0
+        operation: add_number
+        slot: legs
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: legs
+      - name: minecraft:armor.leggings
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: legs
+    material: netherite_leggings
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_r'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] give %player_name% netherite_leggings 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Незеритовые поножи"
+  n:
+    damage: 0
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor
+        amount: 6.0
+        operation: add_number
+        slot: legs
+      - name: minecraft:armor.leggings
+        attribute: minecraft:armor_toughness
+        amount: 2.0
+        operation: add_number
+        slot: legs
+    material: diamond_leggings
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_s'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 490'
+        - '[CONSOLE] give %player_name% diamond_leggings 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Алмазные поножи"
+  o:
+    name: '%bruhfunsettings_theme_primary%[★]${C_O} Лучшие наборы%bruhfunsettings_theme_primary% для PvP'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    material: orange_shulker_box
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] kits:paid_pvp'
+  p:
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,490 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}4 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    amount: 4
+    material: raiser_armor_trim_smithing_template
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_trim_raiser'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] give %player_name% raiser_armor_trim_smithing_template 4'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Отделка «Собиратель»"
+  q:
+    damage: 0
+    name: '%bruhfunsettings_theme_gradient_accent_00ff80_08ff0e_2aff0b_a0ff00%Изумрудный нагрудник</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      protection: 3
+    trim:
+      material: emerald
+      pattern: dune
+    attributes:
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor
+        amount: 8.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor_toughness
+        amount: 2.0
+        operation: add_number
+        slot: chest
+    material: diamond_chestplate
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_i'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 790'
+        - '[CONSOLE] givekit izumrud-nagrudnik %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  r:
+    damage: 0
+    name: '<b>%bruhfunsettings_theme_gradient_accent_da0000_fa5f00_fa5f00_da0000%\\\\ Нагрудник Сатаны //</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      protection: 5
+      unbreaking: 5
+      thorns: 3
+      mending: 1
+    attributes:
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor
+        amount: 8.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: chest
+    material: netherite_chestplate
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_j'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3790'
+        - '[CONSOLE] ei give %player_name% satany-nagrudnik 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  s:
+    damage: 0
+    name: <b><obf>%bruhfunsettings_theme_primary_or_950000%xxx</obf>%bruhfunsettings_theme_gradient_accent_950000_f90000% Нагрудник </gradient>%bruhfunsettings_theme_accent_or_ef0000%К%bruhfunsettings_theme_gradient_accent_e50000_950000%рушителя </gradient><obf>%bruhfunsettings_theme_accent_or_950000%xxx
+    lore:
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%5,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      protection: 5
+      fire_protection: 5
+      projectile_protection: 5
+      unbreaking: 5
+      mending: 1
+      blast_protection: 5
+    attributes:
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor
+        amount: 8.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: chest
+    material: netherite_chestplate
+    trim:
+      material: redstone
+      pattern: raiser
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:armor_chestplate_krush'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 5790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 5790'
+        - '[CONSOLE] givekit nagrudnik-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  t:
+    damage: 0
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,390 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor
+        amount: 8.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: chest
+    material: netherite_chestplate
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_l'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] give %player_name% netherite_chestplate 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Незеритовый нагрудник"
+  u:
+    damage: 0
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%490 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    attributes:
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor
+        amount: 8.0
+        operation: add_number
+        slot: chest
+      - name: minecraft:armor.chestplate
+        attribute: minecraft:armor_toughness
+        amount: 2.0
+        operation: add_number
+        slot: chest
+    material: diamond_chestplate
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_m'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 490'
+        - '[CONSOLE] give %player_name% diamond_chestplate 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Алмазный нагрудник"
+  v:
+    name: '%bruhfunsettings_theme_primary%[★]${C_O} Набор%bruhfunsettings_theme_primary% Сатаны'
+    lore:
+      - ''
+      - ${C_W} Купить набор дешевле,
+      - ${C_W} чем покупать отдельно
+      - ''
+      - ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    material: red_shulker_box
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] kitdetail:satana'
+  w:
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,490 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}4 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    amount: 4
+    material: rib_armor_trim_smithing_template
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_trim_rib'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] give %player_name% rib_armor_trim_smithing_template 4'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Отделка «Ребро»"
+  x:
+    damage: 0
+    name: '%bruhfunsettings_theme_gradient_accent_00ff80_00ff0f_2eff0b_a0ff00%Изумрудный шлем</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      protection: 3
+    trim:
+      material: emerald
+      pattern: dune
+    attributes:
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: head
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor_toughness
+        amount: 2.0
+        operation: add_number
+        slot: head
+    material: diamond_helmet
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_u'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 790'
+        - '[CONSOLE] givekit izumrud-shlem %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  y:
+    damage: 0
+    name: '<b>%bruhfunsettings_theme_gradient_accent_da0000_fa5f00_fa5f00_da0000%\\\\ Шлем Сатаны //</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      aqua_affinity: 1
+      protection: 5
+      respiration: 3
+      unbreaking: 5
+      thorns: 3
+      mending: 1
+    attributes:
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: head
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: head
+      - name: minecraft:armor.helmet
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: head
+    material: netherite_helmet
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_v'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3790'
+        - '[CONSOLE] ei give %player_name% satany-shlem 1'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  jc:
+    name: '%bruhfunsettings_theme_primary%[✥] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Стрелы</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    color: '#00000000'
+    potion_contents:
+      slowness: 800 2
+      wither: 800 2
+      poison: 800 2
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_arrows'
+  z:
+    damage: 0
+    name: <b><obf>%bruhfunsettings_theme_primary_or_950000%xxx</obf>%bruhfunsettings_theme_gradient_accent_950000_ea0000% Шлем К</gradient>%bruhfunsettings_theme_accent_or_f80000%ру%bruhfunsettings_theme_gradient_accent_ea0000_950000%шителя </gradient><obf>%bruhfunsettings_theme_accent_or_950000%xxx
+    lore:
+      - '%bruhfunsettings_theme_primary_or_950000%[★] %bruhfunsettings_theme_gradient_accent_950000_f10000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%5,790 ТК'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    enchantments:
+      aqua_affinity: 1
+      protection: 5
+      respiration: 3
+      unbreaking: 5
+      blast_protection: 5
+      fire_protection: 5
+      projectile_protection: 5
+      mending: 1
+    attributes:
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor
+        amount: 3.0
+        operation: add_number
+        slot: head
+      - name: minecraft:armor.helmet
+        attribute: minecraft:armor_toughness
+        amount: 3.0
+        operation: add_number
+        slot: head
+      - name: minecraft:armor.helmet
+        attribute: minecraft:knockback_resistance
+        amount: 0.10000000149011612
+        operation: add_number
+        slot: head
+    material: netherite_helmet
+    trim:
+      material: redstone
+      pattern: raiser
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:armor_helmet_krush'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 5790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 5790'
+        - '[CONSOLE] givekit shlem-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  hc:
+    name: '%bruhfunsettings_theme_primary%[🎣] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Еда и расходники</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    all_flags: true
+    material: golden_carrot
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_food'
+  fc:
+    damage: 0
+    name: '%bruhfunsettings_theme_primary%[🗡] %bruhfunsettings_theme_gradient_accent_ff3a00_ff9600%Оружие</gradient>'
+    lore: ${C_O}➥ Нажмите${C_W}, чтобы перейти
+    enchantments:
+      smite: 7
+      unbreaking: 5
+      bane_of_arthropods: 7
+      looting: 5
+      sharpness: 7
+      sweeping_edge: 3
+      fire_aspect: 2
+      mending: 1
+    all_flags: true
+    attributes:
+      - name: minecraft:base_attack_damage
+        attribute: minecraft:attack_damage
+        amount: 7.0
+        operation: add_number
+        slot: HAND
+      - name: minecraft:base_attack_speed
+        attribute: minecraft:attack_speed
+        amount: -2.4000000953674316
+        operation: add_number
+        slot: HAND
+    material: netherite_sword
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_weapons'
+  dc:
+    lore:
+      - '%bruhfunsettings_theme_primary%<st>                         '
+      - '%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,790 ТК'
+      - '${C_O} ⚕%bruhfunsettings_theme_text% Кол-во: ${C_O}4 шт.'
+      - '%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_primary%<st>                         '
+    amount: 4
+    material: silence_armor_trim_smithing_template
+    on_left_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_trim_silence'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1790'
+        - '[CONSOLE] give %player_name% silence_armor_trim_smithing_template 4'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$] %bruhfunsettings_theme_accent_or_ff6600%Отделка «Тишина»"
+animation:
+  - tick: 0
+    opcodes:
+      - sound: UI_BUTTON_CLICK 1.0 1.0
+  - tick: 0
+    opcodes:
+      - set: b 1,8,9,10,11,12,13,14,15,16,17,18,26,27,35,36,44,45,53
+  - tick: 1
+    opcodes:
+      - set: c 46,47,48,49,50,51,52
+  - tick: 2
+    opcodes:
+      - set: c 37,38,39,40,41,42,43
+  - tick: 3
+    opcodes:
+      - set: c 28,29,30,31,32,33,34
+  - tick: 4
+    opcodes:
+      - set: c 19,20,21,22,23,24,25
+  - tick: 5
+    opcodes:
+      - set: c 0,2,3,4,5,6,7
+  - tick: 6
+    opcodes:
+      - remove: 46,47,48,49,50,51,52
+  - tick: 7
+    opcodes:
+      - remove: 37,38,39,40,41,42,43
+  - tick: 8
+    opcodes:
+      - remove: 28,29,30,31,32,33,34
+  - tick: 9
+    opcodes:
+      - remove: 19,20,21,22,23,24,25
+  - tick: 10
+    opcodes:
+      - remove: 0,2,3,4,5,6,7
+  - tick: 11
+    opcodes:
+      - set: d 46
+      - set: e 47
+      - set: f 48
+      - set: g 49
+      - set: h 50
+      - set: i 52
+  - tick: 12
+    opcodes:
+      - set: p 43
+      - set: j 37
+      - set: k 38
+      - set: l 39
+      - set: m 40
+      - set: n 41
+      - set: o 42
+  - tick: 13
+    opcodes:
+      - set: q 28
+      - set: r 29
+      - set: s 30
+      - set: t 31
+      - set: u 32
+      - set: v 33
+      - set: w 34
+  - tick: 14
+    opcodes:
+      - set: cc 24
+      - set: bc 23
+      - set: ac 22
+      - set: x 19
+      - set: y 20
+      - set: z 21
+      - set: dc 25
+  - tick: 15
+    opcodes:
+      - set: kc 7
+      - set: jc 6
+      - set: ic 5
+      - set: hc 4
+      - set: gc 3
+      - set: fc 2
+      - set: ec 0

@@ -1,0 +1,1214 @@
+id: donshop:arena
+provider: default
+type: CHEST
+size: 54
+title: '%bruhfunsettings_theme_primary_or_FF0000%&l❖ ${LO2}&lМагазин: %bruhfunsettings_theme_accent_or_FF0000%&lСтраж Арены'
+args:
+  OK_MSG: '%bruhfunsettings_theme_primary_or_00ff00%[✔] %bruhfunsettings_theme_primary_or_00ff00%Успешная покупка!'
+  LO2: '%bruhfunsettings_theme_accent_or_ff6600%'
+  LW2: '%bruhfunsettings_theme_text_or_ffffe6%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+  ERR_TOK: '%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+  ERR_TOK2: '%bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+  C_LG3: '%bruhfunsettings_theme_primary_or_00ff00%'
+  C_LG4: '%bruhfunsettings_theme_accent_or_009900%'
+  M_INV: '%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] OK_MSG <#D74444>[✔] <#C3C3A9>Успешная покупка!'
+          - '[SET_PARAM] M_INV <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+          - '[SET_PARAM] C_LG3 &#D74444'
+          - '[SET_PARAM] C_LG4 &#D74444'
+          - '[SET_PARAM] LO2 &#D74444'
+          - '[SET_PARAM] LW2 &#C3C3A9'
+          - '[SET_PARAM] RP black'
+          - '[SET_PARAM] OP black'
+          - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+          - '[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+          - '[SET_PARAM] ERR_TOK2 <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  b:
+    name: ${RPN}
+    lore: []
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    material: '%bruhfunsettings_theme_inner_material%'
+  aa:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] donshop:pvp_armor'
+    color: "#FF0000"
+  bc:
+    name: '%bruhfunsettings_theme_primary_or_5b0000%[★] %bruhfunsettings_theme_gradient_accent_5b0000_920000_b60000_ed0000%Трапк</gradient>%bruhfunsettings_theme_primary%а'
+    lore:
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Каст: %bruhfunsettings_theme_highlight_or_5555ff%Нерушимая клетка"
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Длительность: %bruhfunsettings_theme_highlight_or_5555ff%15 секунд"
+      - ""
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Используйте скины: %bruhfunsettings_theme_highlight_or_5555ff%/tskins"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - " ${C_LG3}$ ${LW2}Цена: ${C_LG3}3,490 ТК"
+      - " ${LO2}⚕ ${LW2}Кол-во: ${LO2}16 шт."
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    amount: 16
+    material: NETHERITE_SCRAP
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_weapons_h'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 3490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 3490'
+        - '[CONSOLE] bruhfunweapons give SchematicItems Trap %player_name% 16'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  cc:
+    name: '%bruhfunsettings_theme_primary_or_ffff55%[★] %bruhfunsettings_theme_gradient_accent_ffff55_ffbc55_f57d6d_e55b94%Божья аура</gradient>'
+    lore:
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Каст: %bruhfunsettings_theme_highlight_or_5555ff%Божественная аура"
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Радиус: %bruhfunsettings_theme_highlight_or_5555ff%2 блока"
+      - ""
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Эффекты для союзников:"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_highlight_or_5555ff%Снятие всех эффектов"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_highlight_or_5555ff%Невидимость (04:00)"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_highlight_or_5555ff%Сила II (03:00)"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_highlight_or_5555ff%Скорость II (03:00)"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_primary_or_00ff00%790 ТК"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ⚕%bruhfunsettings_theme_text_or_ffffe6% Кол-во: %bruhfunsettings_theme_accent_or_ff6600%3 шт."
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    amount: 3
+    material: PHANTOM_MEMBRANE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_weapons_y'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1580'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 790'
+        - '[CONSOLE] bruhfunweapons give EffectItems God %player_name% 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  ac:
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#EA0000> Шлем К</gradient><#F80000>ру<gradient:#EA0000:#950000>шителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - '%bruhfunsettings_theme_primary_or_930000%[★] %bruhfunsettings_theme_gradient_accent_930000_d80000_d20000_930000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}5,790 ТК'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    enchantments:
+      - aqua_affinity;1
+      - blast_protection;5
+      - fire_protection;5
+      - mending;1
+      - projectile_protection;5
+      - protection;5
+      - respiration;3
+      - unbreaking;5
+    item_flags:
+      - HIDE_ATTRIBUTES
+    material: NETHERITE_HELMET
+    trim:
+      material: redstone
+      pattern: raiser
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_w'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 5790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 5790'
+        - '[CONSOLE] givekit shlem-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  d:
+    name: '%bruhfunsettings_theme_primary%[$] ${LO2}Зелье силы'
+    lore:
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - " ${C_LG3}$ ${LW2}Цена: ${C_LG3}1,790 ТК"
+      - " ${LO2}⚕ ${LW2}Кол-во: ${LO2}3 шт."
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    color: '#D70202'
+    amount: 3
+    material: POTION
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_u'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1790'
+        - '[CONSOLE] ei give %player_name% potion_u 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    potion_contents:
+      strength: 6000 2
+    max_stack_size: 64
+    enchantment_glint_override: true
+  e:
+    name: '%bruhfunsettings_theme_primary%[$] ${LO2}Зелье исцеления'
+    lore:
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}790 ТК'
+      - ' ${LO2}⚕ ${LW2}Кол-во: ${LO2}3 шт.'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    color: "#EF58FF"
+    amount: 3
+    material: POTION
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_potions_z'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 790'
+        - '[CONSOLE] ei give %player_name% potion_z 3'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    potion_contents:
+      instant_health: 0 0
+    max_stack_size: 64
+    enchantment_glint_override: true
+  f:
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#F80000> Ботинки К</gradient><#ED0000>р<gradient:#E20000:#950000>ушителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - '%bruhfunsettings_theme_primary_or_930000%[★] %bruhfunsettings_theme_gradient_accent_930000_d80000_d20000_930000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}5,790 ТК'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    enchantments:
+      - blast_protection;5
+      - depth_strider;3
+      - feather_falling;4
+      - fire_protection;5
+      - mending;1
+      - projectile_protection;5
+      - protection;5
+      - soul_speed;3
+      - unbreaking;5
+    item_flags:
+      - HIDE_ATTRIBUTES
+    material: NETHERITE_BOOTS
+    trim:
+      material: redstone
+      pattern: raiser
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_f'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 5790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 5790'
+        - '[CONSOLE] givekit botinki-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  g:
+    name: '%bruhfunsettings_theme_primary_or_8d0000%&l&kxxx&r&l%bruhfunsettings_theme_accent_or_8d0000%&l %bruhfunsettings_theme_accent_or_990000%&lТ%bruhfunsettings_theme_accent_or_a50000%&lа%bruhfunsettings_theme_accent_or_b10000%&lл%bruhfunsettings_theme_accent_or_bd0000%&lи%bruhfunsettings_theme_accent_or_c90000%&lс%bruhfunsettings_theme_accent_or_d50000%&lм%bruhfunsettings_theme_accent_or_e10000%&lа%bruhfunsettings_theme_accent_or_ed0000%&lн%bruhfunsettings_theme_accent_or_f90000%&l К%bruhfunsettings_theme_accent_or_ed0000%&lр%bruhfunsettings_theme_accent_or_e10000%&lу%bruhfunsettings_theme_accent_or_d50000%&lш%bruhfunsettings_theme_accent_or_c90000%&lи%bruhfunsettings_theme_accent_or_bd0000%&lт%bruhfunsettings_theme_accent_or_b10000%&lе%bruhfunsettings_theme_accent_or_a50000%&lл%bruhfunsettings_theme_accent_or_990000%&lя%bruhfunsettings_theme_accent_or_8d0000%&l %bruhfunsettings_theme_accent_or_8d0000%&l&kxxx'
+    lore:
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Легендарный символ."
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Несокрушимая мощь,"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Ломающая преграды."
+      - ""
+      - "<gray>Когда во второстепенной руке:"
+      - <blue>+2 Твёрдость брони
+      - <blue>+2 Броня
+      - <blue>+4 Максимальное здоровье
+      - <blue>+3 Урон
+      - "%bruhfunsettings_theme_text_or_FF0000%&m                        "
+      - " ${C_LG3}$ ${LW2}Цена: ${C_LG3}18,900 ТК"
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "%bruhfunsettings_theme_text_or_FF0000%&m                        "
+    enchantments:
+      - unbreaking;1
+    item_flags:
+      - HIDE_ENCHANTS
+    material: TOTEM_OF_UNDYING
+    model_data:
+      floats: 6.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_talismans_l'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 18900'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 18900'
+        - '[CONSOLE] bruhfuntalismans give %player_name% krushitelya'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  h:
+    name: '%bruhfunsettings_theme_primary%[★] %bruhfunsettings_theme_accent_or_fc8e00%Сфера Хаоса'
+    lore:
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Хаос искажает реальность,"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Усиливая ваш натиск,"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Ценой жизненных сил."
+      - ""
+      - "<gray>Когда во второстепенной руке:"
+      - <blue>+7% Скорость
+      - <red>-4 Максимальное здоровье
+      - <blue>+13% Скорость атаки
+      - <blue>+1.5 Броня
+      - <blue>+2.5 Урон
+      - "%bruhfunsettings_theme_text_or_FF0000%&m                        "
+      - " ${C_LG3}$ ${LW2}Цена: ${C_LG3}6,790 ТК"
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "%bruhfunsettings_theme_text_or_FF0000%&m                        "
+    material: basehead-e3RleHR1cmVzOntTS0lOOnt1cmw6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTdhN2FlN2NkY2Y2MTZlOGI3YTQyMjFhNjIxYjI0MzU3NTNjNjBlZDZhMjU4ZWEwNjBkYWUzMDAyZmZlOWUyOCJ9fX0=
+    damage: 3
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_talismans_m'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 6790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 6790'
+        - '[CONSOLE] bruhfuntalismans give %player_name% haosa'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    max_stack_size: 1
+  i:
+    name: '%bruhfunsettings_theme_primary_or_ff0000%❖ ${LO2}Специальные PVP-наборы'
+    enchantments:
+      - unbreaking;1
+    item_flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    material: BLACK_SHULKER_BOX
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] kits:paid_pvp'
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+    enchantment_glint_override: true
+  j:
+    name: '%bruhfunsettings_theme_primary%[★] ${LO2}Набор %bruhfunsettings_theme_primary%Крушителя'
+    lore:
+      - " ${LO2}➥ Нажмите${LW2}, чтобы перейти"
+      - ""
+      - " ${LW2}Купить набор дешевле,"
+      - " ${LW2}чем покупать отдельно"
+    material: RED_SHULKER_BOX
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] kitdetail:krush'
+  k:
+    name: '%bruhfunsettings_theme_primary%[★] ${LO2}Набор %bruhfunsettings_theme_primary%Сатаны'
+    lore:
+      - " ${LO2}➥ Нажмите${LW2}, чтобы перейти"
+      - ""
+      - " ${LW2}Купить набор дешевле,"
+      - " ${LW2}чем покупать отдельно"
+    material: ORANGE_SHULKER_BOX
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] kitdetail:satana'
+  l:
+    name: '%bruhfunsettings_theme_primary%[$] ${LO2}Золотая морковь'
+    lore:
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}490 ТК'
+      - ' ${LO2}⚕ ${LW2}Кол-во: ${LO2}64 шт.'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    amount: 64
+    material: GOLDEN_CARROT
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_food_i'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 490'
+        - '[CONSOLE] give %player_name% golden_carrot 64'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  m:
+    name: '%bruhfunsettings_theme_primary%[$] ${LO2}Пузырёк опыта'
+    lore:
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}490 ТК'
+      - ' ${LO2}⚕ ${LW2}Кол-во: ${LO2}64 шт.'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    amount: 64
+    material: EXPERIENCE_BOTTLE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_food_f'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 490'
+        - '[CONSOLE] give %player_name% experience_bottle 64'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  n:
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#F90000> Нагрудник </gradient><#EF0000>К<gradient:#E50000:#950000>рушителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - '%bruhfunsettings_theme_primary_or_930000%[★] %bruhfunsettings_theme_gradient_accent_930000_d80000_d20000_930000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}5,790 ТК'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    enchantments:
+      - blast_protection;5
+      - fire_protection;5
+      - mending;1
+      - projectile_protection;5
+      - protection;5
+      - unbreaking;5
+    item_flags:
+      - HIDE_ATTRIBUTES
+    material: NETHERITE_CHESTPLATE
+    trim:
+      material: redstone
+      pattern: raiser
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_k'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 5790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 5790'
+        - '[CONSOLE] givekit nagrudnik-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  o:
+    name: '%bruhfunsettings_theme_primary_or_00e45d%[★] %bruhfunsettings_theme_gradient_accent_00e45d_00acc2_3c56e8_a100c2%Дезориентация</gradient>'
+    lore:
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Каст: %bruhfunsettings_theme_highlight_or_5555ff%Звуковая волна"
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Радиус: %bruhfunsettings_theme_highlight_or_5555ff%10 блоков"
+      - ""
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Эффекты для противников:"
+      - " %bruhfunsettings_theme_muted_or_8c8c8c%- <red>Иссушение III (00:10)"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_accent_or_ff5555%Замедление V (00:05)"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_accent_or_ff5555%Утомление V (00:05)"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_accent_or_ff5555%Слепота (00:03)"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_accent_or_ff5555%Тошнота (00:03)"
+      - ""
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Чем ближе цель, тем дольше"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%длительность эффектов"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - " ${C_LG3}$ ${LW2}Цена: ${C_LG3}1,490 ТК"
+      - " ${LO2}⚕ ${LW2}Кол-во: ${LO2}16 шт."
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    amount: 16
+    material: ENDER_EYE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_weapons_w'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] bruhfunweapons give EffectItems Diz %player_name% 16'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  p:
+    name: '%bruhfunsettings_theme_primary_or_55ffff%[★] %bruhfunsettings_theme_gradient_accent_55ffff_55ffd9_55ffa8_55ff82%Явная пыль</gradient>'
+    lore:
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Каст: %bruhfunsettings_theme_highlight_or_5555ff%Световая вспышка"
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Радиус: %bruhfunsettings_theme_highlight_or_5555ff%10 блоков"
+      - ""
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Эффекты для противников:"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_accent_or_ff5555%Свечение (00:30)"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_accent_or_ff5555%Слепота (00:01)"
+      - ""
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Чем ближе цель, тем дольше"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%длительность эффектов"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - " ${C_LG3}$ ${LW2}Цена: ${C_LG3}1,490 ТК"
+      - " ${LO2}⚕ ${LW2}Кол-во: ${LO2}16 шт."
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    amount: 16
+    material: SUGAR
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_weapons_x'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] bruhfunweapons give EffectItems Dust %player_name% 16'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  q:
+    name: '%bruhfunsettings_theme_primary%[$] ${LO2}Эндер-жемчуг'
+    lore:
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}490 ТК'
+      - ' ${LO2}⚕ ${LW2}Кол-во: ${LO2}16 шт.'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    amount: 16
+    material: ENDER_PEARL
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_food_d'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 490'
+        - '[CONSOLE] give %player_name% ender_pearl 16'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  r:
+    name: '%bruhfunsettings_theme_primary%[$] ${LO2}Плод хоруса'
+    lore:
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}490 ТК'
+      - ' ${LO2}⚕ ${LW2}Кол-во: ${LO2}32 шт.'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    amount: 32
+    material: CHORUS_FRUIT
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_food_e'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 490'
+        - '[CONSOLE] give %player_name% chorus_fruit 32'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  s:
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#EC0000> Поножи </gradient><#F90000>Кр<gradient:#EC0000:#950000>ушителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - '%bruhfunsettings_theme_primary_or_930000%[★] %bruhfunsettings_theme_gradient_accent_930000_d80000_d20000_930000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}5,790 ТК'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    enchantments:
+      - blast_protection;5
+      - fire_protection;5
+      - mending;1
+      - projectile_protection;5
+      - protection;5
+      - thorns;3
+      - unbreaking;5
+    item_flags:
+      - HIDE_ATTRIBUTES
+    material: NETHERITE_LEGGINGS
+    trim:
+      material: redstone
+      pattern: raiser
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_armor_q'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 5790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 5790'
+        - '[CONSOLE] givekit ponozhi-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  t:
+    name: '%bruhfunsettings_theme_primary_or_00ffc1%[★] %bruhfunsettings_theme_gradient_accent_00ffc1_00f4c2_01e8c2_01ddc3%Снежок заморозка</gradient>'
+    lore:
+      - '%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Каст: %bruhfunsettings_theme_highlight_or_5555ff%Ледяная сфера'
+      - '%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Радиус: %bruhfunsettings_theme_highlight_or_5555ff%7 блоков'
+      - ''
+      - '%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Эффекты для противников:'
+      - ' %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_accent_or_ff5555%Заморозка (00:01)'
+      - ' %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_accent_or_ff5555%Слабость (00:05)'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}1,490 ТК'
+      - ' ${LO2}⚕ ${LW2}Кол-во: ${LO2}16 шт.'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    amount: 16
+    material: SNOWBALL
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_weapons_g'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1490'
+        - '[CONSOLE] bruhfunweapons give EffectItems Snowball %player_name% 16'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  u:
+    name: '%bruhfunsettings_theme_primary_or_3d0072%[★] %bruhfunsettings_theme_gradient_accent_3d0072_5500a7_6600ca_7e00ff%Пласт</gradient>'
+    lore:
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Каст: %bruhfunsettings_theme_highlight_or_5555ff%Нерушимая стена"
+      - "%bruhfunsettings_theme_muted_or_555555%● %bruhfunsettings_theme_muted_or_aaaaaa%Длительность:"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_muted_or_aaaaaa%Вертикальный: %bruhfunsettings_theme_highlight_or_5555ff%20 секунд"
+      - " %bruhfunsettings_theme_muted_or_555555%- %bruhfunsettings_theme_muted_or_aaaaaa%Горизонтальный: %bruhfunsettings_theme_highlight_or_5555ff%60 секунд"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_primary_or_00ff00%790 ТК"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ⚕%bruhfunsettings_theme_text_or_ffffe6% Кол-во: %bruhfunsettings_theme_accent_or_ff6600%16 шт."
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    amount: 16
+    material: DRIED_KELP
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_weapons_m'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1580'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 790'
+        - '[CONSOLE] bruhfunweapons give SchematicItems Plast %player_name% 16'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  v:
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#F50000> Лук Кру</gradient><#E70000>ш<gradient:#DA0000:#950000>ителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - '%bruhfunsettings_theme_muted_or_aaaaaa%Снайпер II'
+      - '%bruhfunsettings_theme_muted_or_aaaaaa%Подрывник'
+      - '%bruhfunsettings_theme_primary_or_930000%[★] %bruhfunsettings_theme_gradient_accent_930000_d80000_d20000_930000%Оригинальный предмет</gradient>'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+      - ' ${C_LG3}$ ${LW2}Цена: ${C_LG3}4,790 ТК'
+      - ' ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК'
+      - '%bruhfunsettings_theme_text_or_FF0000%&m                        '
+    enchantments:
+      - flame;1
+      - infinity;1
+      - mending;1
+      - power;5
+      - unbreaking;5
+    material: BOW
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_weapons_j'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 4790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 4790'
+        - '[CONSOLE] givekit luk-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  w:
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#F50000> Меч Кру</gradient><#E70000>ш<gradient:#DA0000:#950000>ителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Опытный III"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Вампиризм II"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Окисление II"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Яд III"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Детекция III"
+      - "%bruhfunsettings_theme_primary_or_930000%[★] %bruhfunsettings_theme_gradient_accent_930000_d80000_d20000_930000%Оригинальный предмет</gradient>"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - " ${C_LG3}$ ${LW2}Цена: ${C_LG3}4,790 ТК"
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    enchantments:
+      - bane_of_arthropods;7
+      - fire_aspect;2
+      - looting;5
+      - mending;1
+      - sharpness;7
+      - smite;7
+      - sweeping_edge;3
+      - unbreaking;5
+    item_flags:
+      - HIDE_ATTRIBUTES
+    material: NETHERITE_SWORD
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_weapons_d'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 4790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 4790'
+        - '[CONSOLE] givekit mech-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  x:
+    name: <b><obf><#950000>xxx</obf><gradient:#950000:#FA0000> Трезубец К</gradient><#EF0000>р<gradient:#E40000:#950000>ушителя </gradient><obf><#950000>xxx</obf>
+    lore:
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Скаут III"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Опытный III"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Вампиризм II"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Ступор III"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Притяжение II"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Окисление II"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Возвращение"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Подрывник"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Яд III"
+      - "%bruhfunsettings_theme_muted_or_aaaaaa%Детекция III"
+      - "%bruhfunsettings_theme_primary_or_930000%[★] %bruhfunsettings_theme_gradient_accent_930000_d80000_d20000_930000%Оригинальный предмет</gradient>"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - " ${C_LG3}$ ${LW2}Цена: ${C_LG3}5,790 ТК"
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    enchantments:
+      - channeling;1
+      - fire_aspect;2
+      - impaling;5
+      - loyalty;3
+      - mending;1
+      - sharpness;7
+      - unbreaking;5
+    item_flags:
+      - HIDE_ATTRIBUTES
+    material: TRIDENT
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_weapons_v'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 5790'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 5790'
+        - '[CONSOLE] givekit trezubets-krushitelya %player_name%'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+  y:
+    name: '%bruhfunsettings_theme_primary%[$] ${LO2}Зачарованное золотое яблоко'
+    lore:
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - " ${C_LG3}$ ${LW2}Цена: ${C_LG3}1,390 ТК"
+      - " ${LO2}⚕ ${LW2}Кол-во: ${LO2}8 шт."
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    amount: 8
+    material: ENCHANTED_GOLDEN_APPLE
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] confirm:donshop_food_g'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${M_INV}'
+            - '[REFRESH]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1390'
+          deny_commands:
+            - '[SOUND] ENTITY_VILLAGER_NO'
+            - '[MESSAGE] ${ERR_TOK}'
+            - '[MESSAGE] ${ERR_TOK2}'
+            - '[REFRESH]'
+            - '[BREAK]'
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[CONSOLE] p take %player_name% 1390'
+        - '[CONSOLE] give %player_name% enchanted_golden_apple 8'
+        - '[MESSAGE] ${OK_MSG}'
+        - '[REFRESH]'
+    enchantment_glint_override: true
+  z:
+    name: "%bruhfunsettings_theme_primary%[$] ${LO2}Золотое яблоко"
+    lore:
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text_or_ffffe6% Цена: %bruhfunsettings_theme_primary_or_00ff00%890 ТК"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ⚕%bruhfunsettings_theme_text_or_ffffe6% Кол-во: %bruhfunsettings_theme_accent_or_ff6600%16 шт."
+      - " ${C_LG4}⛁ ${LW2}Баланс: ${C_LG4}%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+    amount: 16
+    material: GOLDEN_APPLE
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] confirm:donshop_food_h"
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: "%player_empty_slots% >= 1"
+          deny_commands:
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[MESSAGE] ${M_INV}"
+            - "[REFRESH]"
+            - "[BREAK]"
+        price:
+          type: math
+          expression: "%playerpoints_points% >= 890"
+          deny_commands:
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[MESSAGE] ${ERR_TOK}"
+            - "[MESSAGE] ${ERR_TOK2}"
+            - "[REFRESH]"
+            - "[BREAK]"
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[CONSOLE] p take %player_name% 890"
+        - "[CONSOLE] give %player_name% golden_apple 16"
+        - "[MESSAGE] ${OK_MSG}"
+        - "[REFRESH]"
+animation:
+  - tick: 0
+    opcodes:
+      - sound: UI_BUTTON_CLICK 1.0 1.0
+  - tick: 0
+    opcodes:
+      - set: b 0,1,7,8,9,17,18,26,27,35,36,44,45,46,52,53
+  - tick: 1
+    opcodes:
+      - set: c 37,38,39,40,41,42,43,47,48,49,50,51
+  - tick: 2
+    opcodes:
+      - set: c 19,20,21,22,23,24,25,28,29,30,31,32,33,34
+  - tick: 3
+    opcodes:
+      - set: c 2,3,4,5,6,10,11,12,13,14,15,16
+  - tick: 4
+    opcodes:
+      - set: d 37
+      - set: e 38
+      - set: f 40
+      - set: g 42
+      - set: h 43
+      - set: i 48
+      - set: j 49
+      - set: k 50
+  - tick: 5
+    opcodes:
+      - set: p 25
+      - set: q 28
+      - set: r 29
+      - set: s 31
+      - set: t 33
+      - set: u 34
+      - set: l 19
+      - set: m 20
+      - set: n 22
+      - set: o 24
+  - tick: 6
+    opcodes:
+      - set: cc 16
+      - set: bc 15
+      - set: ac 13
+      - set: v 3
+      - set: w 4
+      - set: x 5
+      - set: y 10
+      - set: z 11

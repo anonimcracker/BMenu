@@ -1,0 +1,190 @@
+id: main:mine_update_confirm
+provider: default
+type: CHEST
+size: 45
+title: ${TITLE}
+args:
+  ERR_TOK: "%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!"
+  K_BUY: "%bruhfunsettings_theme_primary_or_00ff00%"
+  K_CN: "%bruhfunsettings_theme_primary%"
+  K_PANE: "%bruhfunsettings_theme_confirm_name%"
+  K_SEP: "%bruhfunsettings_theme_primary_or_ff0000%"
+  K_GR: "%bruhfunsettings_theme_primary_or_00ff00%"
+  K_GR2: "%bruhfunsettings_theme_accent_or_009900%"
+  K_GR3: "%bruhfunsettings_theme_primary_or_00ff00%"
+  K_GR4: "%bruhfunsettings_theme_accent_or_009900%"
+  K_W: "%bruhfunsettings_theme_text_or_ffffe6%"
+  M_INV: "%bruhfunsettings_theme_primary%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!"
+  TITLE: "%bruhfunsettings_theme_modifier_title_primary%&l＄ %bruhfunsettings_theme_modifier_title_text%&lПодтверждение покупки"
+  PRICE: "790"
+  MINE_CMD: bruhfunmine:bruhfunmine update mine1
+  TIER: "1"
+  M_TOK3: "%bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка!%bruhfunsettings_theme_text_or_ffffff% У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!"
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: "%bruhfunsettings_style%==1"
+        commands:
+          - "[SET_PARAM] TITLE <b><#D51515>﹩<#D74444> Подтверждение покупки"
+          - "[SET_PARAM] M_INV <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!"
+          - "[SET_PARAM] ERR_TOK <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!"
+          - "[SET_PARAM] K_BUY &#009933"
+          - "[SET_PARAM] K_CN &#D51515"
+          - "[SET_PARAM] K_PANE <#D51515>%triton_brand.variant.67687f374b%"
+          - "[SET_PARAM] K_SEP &#D51515"
+          - "[SET_PARAM] K_GR &#D74444"
+          - "[SET_PARAM] K_GR2 &#D74444"
+          - "[SET_PARAM] K_GR3 &#D74444"
+          - "[SET_PARAM] K_GR4 &#D74444"
+          - "[SET_PARAM] K_W &#C3C3A9"
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  panel_black:
+    name: ${K_PANE}
+    material: BLACK_STAINED_GLASS_PANE
+  panel_cancel:
+    name: ${K_CN}[Отменить]
+    material: red_stained_glass_pane
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_VILLAGER_NO"
+        - "[OPEN] donshop:books_2"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отменить"
+  panel_buy:
+    name: ${K_BUY}[Купить]
+    material: LIME_STAINED_GLASS_PANE
+    on_click:
+      requirements:
+        balance:
+          type: math
+          expression: "%playerpoints_points% >= ${PRICE}"
+          deny_commands:
+            - "[MESSAGE] ${ERR_TOK}"
+            - "[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff55%%triton_site.domain%"
+            - "[SOUND] ENTITY_VILLAGER_NO"
+            - "[BACK]"
+            - "[BREAK]"
+      commands:
+        - "[CONSOLE] points take %player_name% ${PRICE}"
+        - "[CONSOLE] ${MINE_CMD}"
+        - "[SOUND] ENTITY_VILLAGER_YES"
+        - "[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] %bruhfunsettings_theme_text_or_ffffff%Шахта успешно обновлена!"
+        - "[CLOSE]"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы купить"
+  preview1:
+    name: "[%bruhfunsettings_theme_gradient_primary_accent_66ffff_99ff99%Обычная</gradient>]"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥%bruhfunsettings_theme_text_or_ffffe6% Нажмите, чтобы %bruhfunsettings_theme_accent_or_ffff00%обновить"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600% 🧪%bruhfunsettings_theme_highlight_or_ffff00% Содержимое:"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Камень:%bruhfunsettings_theme_highlight_or_ffff00% 40%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Гранит:%bruhfunsettings_theme_highlight_or_ffff00% 21%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Булыжник:%bruhfunsettings_theme_highlight_or_ffff00% 21%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Уголь:%bruhfunsettings_theme_highlight_or_ffff00% 4%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Лазурит:%bruhfunsettings_theme_highlight_or_ffff00% 4%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Редстоун:%bruhfunsettings_theme_highlight_or_ffff00% 4%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Железо:%bruhfunsettings_theme_highlight_or_ffff00% 3%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Золото:%bruhfunsettings_theme_highlight_or_ffff00% 2%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Алмазы:%bruhfunsettings_theme_highlight_or_ffff00% 1%"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%790 ТК"
+      - "%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - ""
+      - ${K_BUY}❰❰❰ [Зелёное стекло]%bruhfunsettings_theme_text_or_ffffe6% Купить
+      - "    ${K_CN}[Красное стекло]%bruhfunsettings_theme_text_or_ffffe6% Отменить ${K_CN}❱❱❱"
+    material: diamond
+    on_view:
+      requirements:
+        - check: ${TIER} == 1
+  preview2:
+    name: "[%bruhfunsettings_theme_gradient_primary_accent_9966ff_ff6699%Мифическая</gradient>]"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥%bruhfunsettings_theme_text_or_ffffe6% Нажмите, чтобы %bruhfunsettings_theme_accent_or_ffff00%обновить"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600% 🧪%bruhfunsettings_theme_highlight_or_ffff00% Содержимое:"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Камень:%bruhfunsettings_theme_highlight_or_ffff00% 36% %bruhfunsettings_theme_accent_or_ff6600%(-4%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Гранит:%bruhfunsettings_theme_highlight_or_ffff00% 20% %bruhfunsettings_theme_accent_or_ff6600%(-1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Булыжник:%bruhfunsettings_theme_highlight_or_ffff00% 20% %bruhfunsettings_theme_accent_or_ff6600%(-1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Уголь:%bruhfunsettings_theme_highlight_or_ffff00% 5% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Лазурит:%bruhfunsettings_theme_highlight_or_ffff00% 5% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Редстоун:%bruhfunsettings_theme_highlight_or_ffff00% 5% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Железо:%bruhfunsettings_theme_highlight_or_ffff00% 4% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Золото:%bruhfunsettings_theme_highlight_or_ffff00% 3% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Алмазы:%bruhfunsettings_theme_highlight_or_ffff00% 2% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%1,890 ТК"
+      - "%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - ""
+      - ${K_BUY}❰❰❰ [Зелёное стекло]%bruhfunsettings_theme_text_or_ffffe6% Купить
+      - "    ${K_CN}[Красное стекло]%bruhfunsettings_theme_text_or_ffffe6% Отменить ${K_CN}❱❱❱"
+    material: emerald
+    on_view:
+      requirements:
+        - check: ${TIER} == 2
+  preview3:
+    name: "[%bruhfunsettings_theme_gradient_primary_accent_ff6666_ffcc00%Легендарная</gradient>]"
+    lore:
+      - "%bruhfunsettings_theme_accent_or_ff6600%➥%bruhfunsettings_theme_text_or_ffffe6% Нажмите, чтобы %bruhfunsettings_theme_accent_or_ffff00%обновить"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600% 🧪%bruhfunsettings_theme_highlight_or_ffff00% Содержимое:"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Камень:%bruhfunsettings_theme_highlight_or_ffff00% 27% %bruhfunsettings_theme_accent_or_ff6600%(-9%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Гранит:%bruhfunsettings_theme_highlight_or_ffff00% 22% %bruhfunsettings_theme_text_or_00ff00%(+2%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Булыжник:%bruhfunsettings_theme_highlight_or_ffff00% 22% %bruhfunsettings_theme_text_or_00ff00%(+2%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Уголь:%bruhfunsettings_theme_highlight_or_ffff00% 6% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Лазурит:%bruhfunsettings_theme_highlight_or_ffff00% 6% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Редстоун:%bruhfunsettings_theme_highlight_or_ffff00% 6% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Железо:%bruhfunsettings_theme_highlight_or_ffff00% 4%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Золото:%bruhfunsettings_theme_highlight_or_ffff00% 3%"
+      - "%bruhfunsettings_theme_accent_or_ff6600%  ●%bruhfunsettings_theme_text_or_ffffe6% Алмазы:%bruhfunsettings_theme_highlight_or_ffff00% 3% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%  ●%bruhfunsettings_theme_text_or_ffffe6% Древние обломки:%bruhfunsettings_theme_highlight_or_ffff00% 1% %bruhfunsettings_theme_text_or_00ff00%(+1%)"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - "%bruhfunsettings_theme_primary% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_accent%3,190 ТК"
+      - "%bruhfunsettings_theme_primary% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_accent%%playerpoints_points% ТК"
+      - "<st>%bruhfunsettings_theme_primary_or_ff0000%                         "
+      - ""
+      - ${K_BUY}❰❰❰ [Зелёное стекло]%bruhfunsettings_theme_text_or_ffffe6% Купить
+      - "    ${K_CN}[Красное стекло]%bruhfunsettings_theme_text_or_ffffe6% Отменить ${K_CN}❱❱❱"
+    material: netherite_ingot
+    on_view:
+      requirements:
+        - check: ${TIER} == 3
+animation:
+  - tick: 0
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_black 36,37,39,40,41,43,44
+      - set: panel_buy 38
+      - set: panel_cancel 42
+  - tick: 1
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_black 27,31,35
+      - set: panel_buy 28,29,30
+      - set: panel_cancel 32,33,34
+  - tick: 2
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_buy 18,19,20,21
+      - set: panel_cancel 23,24,25,26
+      - set: preview1 22
+      - set: preview2 22
+      - set: preview3 22
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_black 9,13,17
+      - set: panel_buy 10,11,12
+      - set: panel_cancel 14,15,16
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 0.7 0.7
+      - set: panel_black 0,1,3,4,5,7,8
+      - set: panel_buy 2
+      - set: panel_cancel 6

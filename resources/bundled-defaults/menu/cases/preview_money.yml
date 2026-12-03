@@ -1,0 +1,221 @@
+id: case:preview_money
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main_money'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%В этом Кейсе выпадают'
+    - '%bruhfunsettings_theme_text%монеты игрового баланса'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    - '%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_text_or_00ff00%790 ТК'
+    - '%bruhfunsettings_theme_primary_or_009900% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_text_or_009900%%playerpoints_points% ТК'
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:confirm_money'
+    on_shift_left_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D51515>[✘] <#C3C3A9>Ошибка! У Вас нет места в <#D74444>Инвентаре<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] %bruhfunsettings_theme_text_or_ffffff%Ошибка! У Вас нет места в %bruhfunsettings_theme_highlight_or_ffff55%Инвентаре%bruhfunsettings_theme_text_or_ffffff%!'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+        price:
+          type: math
+          expression: '%playerpoints_points% >= 1490'
+          deny_commands:
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#D24747>[✘] Ошибка<#C3C3A9> У Вас не хватает <#D24747>Токенов<#C3C3A9>!'
+            else: '[MESSAGE] %bruhfunsettings_theme_danger_or_ff0000%[✘] Ошибка! %bruhfunsettings_theme_text_or_ffffff%У Вас не хватает %bruhfunsettings_theme_highlight_or_00ff00%Токенов%bruhfunsettings_theme_text_or_ffffff%!'
+          - if: '%bruhfunsettings_style%==1'
+            do: '[MESSAGE] <#C3C3A9>   Не беда, их можно купить на <#D24747>%triton_site.domain%!'
+            else: '[MESSAGE] %bruhfunsettings_theme_text_or_ffffff% Не беда, их можно купить на %bruhfunsettings_theme_highlight_or_ffff00%%triton_site.domain%'
+          - '[SOUND] ENTITY_VILLAGER_NO'
+          - '[REFRESH]'
+          - '[BREAK]'
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[CONSOLE] p take %player_name% 1490'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% money 1'
+      - '[MESSAGE] %bruhfunsettings_theme_primary_or_00ff00%[✔] Успешная покупка'
+      - '[SOUND] ENTITY_VILLAGER_YES'
+      - '[REFRESH]'
+  m1m:
+    slot: 0
+    name: <b>%bruhfunsettings_theme_primary_or_69ff1e%$1000000 монет
+    lore: []
+    material: emerald_block
+  m500k:
+    slot: 1
+    name: <b>%bruhfunsettings_theme_primary_or_ff1e79%$500000 монет
+    lore: []
+    material: gold_block
+  m250k:
+    slot: 2
+    name: <b>%bruhfunsettings_theme_primary_or_ff1e79%$250000 монет
+    lore: []
+    material: gold_block
+  m100k:
+    slot: 3
+    name: <b>%bruhfunsettings_theme_primary_or_ff1e79%$100000 монет
+    lore: []
+    material: gold_block
+  m90k:
+    slot: 4
+    name: '%bruhfunsettings_theme_primary_or_ff4900%$90000 монет'
+    lore: []
+    material: gold_ingot
+  m75k:
+    slot: 5
+    name: '%bruhfunsettings_theme_primary_or_ff4900%$75000 монет'
+    lore: []
+    material: gold_ingot
+  m50k:
+    slot: 6
+    name: '%bruhfunsettings_theme_primary_or_ff4900%$50000 монет'
+    lore: []
+    material: gold_ingot
+  m45k:
+    slot: 7
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$45000 монет'
+    lore: []
+    material: gold_nugget
+  m30k:
+    slot: 8
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$30000 монет'
+    lore: []
+    material: gold_nugget
+  m28k:
+    slot: 9
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$28000 монет'
+    lore: []
+    material: gold_nugget
+  m25k:
+    slot: 10
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$25000 монет'
+    lore: []
+    material: gold_nugget
+  m22k:
+    slot: 11
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$22000 монет'
+    lore: []
+    material: gold_nugget
+  m20k:
+    slot: 12
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$20000 монет'
+    lore: []
+    material: gold_nugget
+  m18k:
+    slot: 13
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$18000 монет'
+    lore: []
+    material: gold_nugget
+  m16k:
+    slot: 14
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$16000 монет'
+    lore: []
+    material: gold_nugget
+  m14k:
+    slot: 15
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$14000 монет'
+    lore: []
+    material: gold_nugget
+  m12k:
+    slot: 16
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$12000 монет'
+    lore: []
+    material: gold_nugget
+  m10k:
+    slot: 17
+    name: '%bruhfunsettings_theme_primary_or_ffd51e%$10000 монет'
+    lore: []
+    material: gold_nugget
+  m9_5k:
+    slot: 18
+    name: '%bruhfunsettings_theme_primary_or_1ec2ff%$9500 монет'
+    lore: []
+    material: iron_nugget
+  m9k:
+    slot: 19
+    name: '%bruhfunsettings_theme_primary_or_1ec2ff%$9000 монет'
+    lore: []
+    material: iron_nugget
+  m8_5k:
+    slot: 20
+    name: '%bruhfunsettings_theme_primary_or_1ec2ff%$8500 монет'
+    lore: []
+    material: iron_nugget
+  m8k:
+    slot: 21
+    name: '%bruhfunsettings_theme_primary_or_1ec2ff%$8000 монет'
+    lore: []
+    material: iron_nugget
+  m7_5k:
+    slot: 22
+    name: '%bruhfunsettings_theme_primary_or_1ec2ff%$7500 монет'
+    lore: []
+    material: iron_nugget
+  m7k:
+    slot: 23
+    name: '%bruhfunsettings_theme_primary_or_1ec2ff%$7000 монет'
+    lore: []
+    material: iron_nugget
+  m6_5k:
+    slot: 24
+    name: '%bruhfunsettings_theme_primary_or_1ec2ff%$6500 монет'
+    lore: []
+    material: iron_nugget
+  m6k:
+    slot: 25
+    name: '%bruhfunsettings_theme_primary_or_1ec2ff%$6000 монет'
+    lore: []
+    material: iron_nugget
+  m5k:
+    slot: 26
+    name: '%bruhfunsettings_theme_primary_or_1ec2ff%$5000 монет'
+    lore: []
+    material: iron_nugget

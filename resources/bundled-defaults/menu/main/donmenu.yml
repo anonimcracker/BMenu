@@ -1,0 +1,180 @@
+id: main:donmenu
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:donmenu>%bruhfunsettings_theme_title%0A<white>1C2z2D</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 9,10,11,18,19,20
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Получить опыт %bruhfunsettings_theme_muted_or_8c8c8c%(/exp)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Получайте каждый день"
+      - "%bruhfunsettings_theme_text_or_ffffe6%свою дозу опыта и"
+      - "%bruhfunsettings_theme_text_or_ffffe6%экспериментируйте с чарами!"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[PLAYER] exp"
+  b:
+    slot: 12,13,14,21,22,23
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Получить кит-набор %bruhfunsettings_theme_muted_or_8c8c8c%(/kit)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Для каждого игрока сервера"
+      - "%bruhfunsettings_theme_text_or_ffffe6%существует свой набор ресурсов"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Скорее заберите свой!"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[PLAYER] kits"
+  c:
+    slot: 15,16,17,24,25,26
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Зарплата %bruhfunsettings_theme_muted_or_8c8c8c%(/salary)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Поиграли час?"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Получите заслуженную награду!"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[PLAYER] salary"
+  d:
+    slot: 27,28,29
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[★]%bruhfunsettings_theme_primary_or_ff0000% Настройки %bruhfunsettings_theme_muted_or_8c8c8c%(/settings)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Сделайте игру комфортнее,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%настройте все так, как хочется"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] settings"
+  e:
+    slot: 30,31,32
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Дизайн %bruhfunsettings_theme_muted_or_8c8c8c%(/design)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Кастомизируйте оформление своего"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Префикса, Ника и выбирайте"
+      - "%bruhfunsettings_theme_text_or_ffffe6%характеризующий Вас Тег!"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[PLAYER] design"
+  f:
+    slot: 33,34,35
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[★]%bruhfunsettings_theme_primary_or_ff0000% Больше знаний"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Полезное пособие для донатера."
+      - "%bruhfunsettings_theme_text_or_ffffe6%Все команды, которые помогут"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Вам полностью насладиться игрой"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[OPEN] main:doncmd"
+  g:
+    slot: 36,37,38,45,46,47
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[★]%bruhfunsettings_theme_primary_or_ff0000% Зачаровать предмет %bruhfunsettings_theme_muted_or_8c8c8c%(/ench)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Выберите любое зачарование"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и наложите его на предмет,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%не используя опыт и лазурит!"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] ench"
+  h:
+    slot: 39,40,41,48,49,50
+    name: "%bruhfunsettings_theme_accent_or_ff6600%[★]%bruhfunsettings_theme_primary_or_ff0000% Донат-магазин %bruhfunsettings_theme_muted_or_8c8c8c%(/donshop)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Все любимые предметы игроков"
+      - "%bruhfunsettings_theme_text_or_ffffe6%находятся в этом магазине."
+      - "%bruhfunsettings_theme_text_or_ffffe6%Переходите, чтобы выбрать свои"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[PLAYER] donshop"
+  i:
+    slot: 42,43,44,51,52,53
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Получить кейс %bruhfunsettings_theme_muted_or_8c8c8c%(/case)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Оружие, ресурсы и инструменты -"
+      - "%bruhfunsettings_theme_text_or_ffffe6%всё это находится в кейсах,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%которые можно получать бесплатно!"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] case"

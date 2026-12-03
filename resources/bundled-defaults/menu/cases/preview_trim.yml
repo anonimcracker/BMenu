@@ -1,0 +1,139 @@
+id: case:preview_trim
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:case>%bruhfunsettings_theme_title%0U<white>1R2z2T</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_text%Назад'
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:main_trim'
+  info:
+    slot: 44
+    name: '%bruhfunsettings_theme_primary%[ℹ]%bruhfunsettings_theme_accent% Помощь'
+    lore:
+    - '%bruhfunsettings_theme_text%В этом Кейсе выпадают'
+    - '%bruhfunsettings_theme_text%отделки для брони'
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+  buy:
+    slot: 38,39,40,41,42
+    name: '%bruhfunsettings_theme_primary_or_00ff00%[Купить]'
+    lore:
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    - '%bruhfunsettings_theme_primary_or_00ff00% $%bruhfunsettings_theme_text% Цена: %bruhfunsettings_theme_text_or_00ff00%790 ТК'
+    - '%bruhfunsettings_theme_primary_or_009900% ⛁%bruhfunsettings_theme_text% Баланс: %bruhfunsettings_theme_text_or_009900%%playerpoints_points% ТК'
+    - '%bruhfunsettings_theme_primary%<st>                         '
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] case:confirm_trim'
+  snout:
+    slot: 0
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Рыло»</gradient>'
+    lore: []
+    material: snout_armor_trim_smithing_template
+  rib:
+    slot: 1
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Ребро»</gradient>'
+    lore: []
+    material: rib_armor_trim_smithing_template
+  coast:
+    slot: 2
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Берег»</gradient>'
+    lore: []
+    material: coast_armor_trim_smithing_template
+  sentry:
+    slot: 3
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Страж»</gradient>'
+    lore: []
+    material: sentry_armor_trim_smithing_template
+  vex:
+    slot: 4
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Вредина»</gradient>'
+    lore: []
+    material: vex_armor_trim_smithing_template
+  ward:
+    slot: 5
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Хранитель»</gradient>'
+    lore: []
+    material: ward_armor_trim_smithing_template
+  wild:
+    slot: 6
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Дебри»</gradient>'
+    lore: []
+    material: wild_armor_trim_smithing_template
+  bolt:
+    slot: 7
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Ось»</gradient>'
+    lore: []
+    material: bolt_armor_trim_smithing_template
+  wayfinder:
+    slot: 8
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Искатель»</gradient>'
+    lore: []
+    material: wayfinder_armor_trim_smithing_template
+  raiser:
+    slot: 9
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Собиратель»</gradient>'
+    lore: []
+    material: raiser_armor_trim_smithing_template
+  shaper:
+    slot: 10
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Скульптор»</gradient>'
+    lore: []
+    material: shaper_armor_trim_smithing_template
+  host:
+    slot: 11
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Вождь»</gradient>'
+    lore: []
+    material: host_armor_trim_smithing_template
+  spire:
+    slot: 12
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Шпиль»</gradient>'
+    lore: []
+    material: spire_armor_trim_smithing_template
+  flow:
+    slot: 13
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Поток»</gradient>'
+    lore: []
+    material: flow_armor_trim_smithing_template
+  tide:
+    slot: 14
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Прилив»</gradient>'
+    lore: []
+    material: tide_armor_trim_smithing_template
+  eye:
+    slot: 15
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Око»</gradient>'
+    lore: []
+    material: eye_armor_trim_smithing_template
+  dune:
+    slot: 16
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Шаблон: «Дюна»</gradient>'
+    lore: []
+    material: dune_armor_trim_smithing_template

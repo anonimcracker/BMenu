@@ -1,0 +1,97 @@
+id: main:mine
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:npc>%bruhfunsettings_theme_title%0N<white>1I2z2L</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 19
+    name: "%bruhfunsettings_theme_primary_or_00ff00%[Продать ресурсы]"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%Откроем%bruhfunsettings_theme_text_or_ffffe6% меню, в котором"
+      - "%bruhfunsettings_theme_text_or_ffffe6%можно продать ресурсы,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%найденные в авто-шахте"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[CONSOLE] buyer open %player_name% resources"
+  b:
+    slot: 21
+    name: "%bruhfunsettings_theme_primary_or_00ff00%[Купить кирку]"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%Откроем%bruhfunsettings_theme_text_or_ffffe6% меню, в котором"
+      - "%bruhfunsettings_theme_text_or_ffffe6%можно купить хорошую"
+      - "%bruhfunsettings_theme_text_or_ffffe6%кирку с зачарованиями"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[PLAYER] ds tools"
+  c:
+    slot: 23
+    name: "%bruhfunsettings_theme_primary_or_00ff00%[Обновить шахту]"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%Откроем%bruhfunsettings_theme_text_or_ffffe6% меню, в котором"
+      - "%bruhfunsettings_theme_text_or_ffffe6%можно обновить шахту"
+      - "%bruhfunsettings_theme_text_or_ffffe6%с ресурсами на Ваш выбор"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] main:mine_update"
+  d:
+    slot: 25
+    name: "%bruhfunsettings_theme_primary_or_00ff00%[Очистить мусор]"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_highlight_or_ffff00%Откроем%bruhfunsettings_theme_text_or_ffffe6% меню, в котором"
+      - "%bruhfunsettings_theme_text_or_ffffe6%можно сортировать инвентарь"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и удалять лишние предметы"
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] ENTITY_ARROW_SHOOT"
+        - "[OPEN] main:rubbish"

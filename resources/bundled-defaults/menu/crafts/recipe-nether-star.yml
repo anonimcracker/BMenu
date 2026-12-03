@@ -1,0 +1,60 @@
+id: crafts:Kraft-Zvezda-Nezera
+provider: default
+type: chest
+size: 45
+title: '<font:craft>%bruhfunsettings_theme_title%0A<white>1D2z2E</white></font>'
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  back:
+    slot: 36
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться..'
+    lore: []
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[BACK_OR_OPEN] crafts:Bloki-i-resursy'
+  totem:
+    slot: 21
+    lore: ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы открыть рецепт'
+    material: totem_of_undying
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Тотем бессмертия</gradient>'
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[OPEN] crafts:Kraft-Totem-bessmertiya'
+  ghast:
+    slot: 11,13,29,31
+    lore: []
+    material: ghast_tear
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Слеза гаста</gradient>'
+  skull:
+    slot: 12,20,22,30
+    lore: []
+    material: wither_skeleton_skull
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Череп визер-скелета</gradient>'
+  result:
+    slot: 25
+    lore:
+    - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы скрафтить'
+    - ''
+    - '%bruhfunsettings_theme_accent%❖%bruhfunsettings_theme_text% Требуется:'
+    - ' %bruhfuncraftutil_mark_Kraft-Zvezda-Nezera_1%%bruhfunsettings_theme_text% Слеза гаста%bruhfunsettings_theme_highlight_or_ffff00% x4'
+    - ' %bruhfuncraftutil_mark_Kraft-Zvezda-Nezera_2%%bruhfunsettings_theme_text% Череп визер-скелета%bruhfunsettings_theme_highlight_or_ffff00% x4'
+    - ' %bruhfuncraftutil_mark_Kraft-Zvezda-Nezera_3%%bruhfunsettings_theme_text% Тотем бессмертия%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    tick_speed: 20
+    on_tick: '[update]'
+    material: nether_star
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] bruhfuncraftutil Kraft-Zvezda-Nezera'

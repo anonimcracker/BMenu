@@ -1,0 +1,187 @@
+id: kits:paid
+provider: default
+type: CHEST
+size: 45
+title: <font:minecraft:donmenu><white>0B1K2z2O</font>
+items:
+  i0:
+    slot: 11
+    material: diamond_chestplate
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Сатаны"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    damage: 0
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:satana"
+  i1:
+    slot: 12
+    material: elytra
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Лутателя"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    damage: 0
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:lutatel"
+  i2:
+    slot: 13
+    material: comparator
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Инженера"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:engineer"
+  i3:
+    slot: 14
+    material: bookshelf
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Чародея"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:charodey"
+  i4:
+    slot: 15
+    material: tnt
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Подрывника"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:podrivnik"
+  i5:
+    slot: 20
+    material: netherite_chestplate
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Крушителя"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    damage: 0
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:krush"
+  i6:
+    slot: 21
+    material: netherite_hoe
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Фермера"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    damage: 0
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:fermer"
+  i7:
+    slot: 22
+    material: brewing_stand
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Алхимика"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:alhimik"
+  i8:
+    slot: 23
+    material: spawner
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Фармилки"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:farmilka"
+  i9:
+    slot: 24
+    material: crying_obsidian
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Обсидиана"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:obsidian"
+  i10:
+    slot: 30
+    material: diamond_pickaxe
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Шахтера"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    damage: 0
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:shahter"
+  i11:
+    slot: 31
+    material: netherite_sword
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%ПВП-наборы"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    damage: 0
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:paid_pvp"
+  i12:
+    slot: 32
+    material: beacon
+    name: "%bruhfunsettings_theme_primary_or_ff0000%❖%bruhfunsettings_theme_accent_or_ff6600% Набор: %bruhfunsettings_theme_primary_or_ff0000%Маяковского"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+    all_flags: true
+    enchantment_glint_override: false
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kitdetail:mayak"
+  i13:
+    slot: 40
+    material: paper
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    model_data:
+      floats: 23.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] kits:main"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"

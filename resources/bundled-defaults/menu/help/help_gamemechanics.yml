@@ -1,0 +1,266 @@
+id: main:help_gamemechanics
+provider: default
+type: CHEST
+size: 54
+title: <font:minecraft:help>%bruhfunsettings_theme_title%0A<white>3N4z2O</white></font>
+args:
+  C_O: "%bruhfunsettings_theme_accent%"
+  C_W: "%bruhfunsettings_theme_text%"
+  RP: red
+  OP: orange
+  RPN: "%bruhfunsettings_theme_outer_name%"
+  OPN: "%bruhfunsettings_theme_inner_name%"
+menu-events:
+  on_open:
+    commands:
+      - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+items:
+  a:
+    slot: 5
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚓]%bruhfunsettings_theme_accent_or_ff6600% Тайники и отмычки"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отправиться"
+      - "%bruhfunsettings_theme_text_or_ffffe6%к тайникам и Знахарю."
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000% Тайники%bruhfunsettings_theme_text_or_ffffe6% — мини-кейсы, из которых"
+      - "%bruhfunsettings_theme_text_or_ffffe6%рандомно падают сферы, оружие"
+      - "%bruhfunsettings_theme_text_or_ffffe6%инструменты, броня и ценные ресы,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%в зависимости от вида тайника."
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000% Отмычки%bruhfunsettings_theme_text_or_ffffe6% — ключи, с помощью"
+      - "%bruhfunsettings_theme_text_or_ffffe6%которых можно открыть тайники."
+      - "%bruhfunsettings_theme_text_or_ffffe6%Можно добыть на ивентах и"
+      - "%bruhfunsettings_theme_text_or_ffffe6%обменять у Знахаря за серебро."
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000% Серебро%bruhfunsettings_theme_text_or_ffffe6% — физическая валюта,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%за которую можно купить"
+      - "%bruhfunsettings_theme_text_or_ffffe6%отмычки у Знахаря. Можно добыть"
+      - "%bruhfunsettings_theme_text_or_ffffe6%на ивентах и обменять у Палача"
+      - "%bruhfunsettings_theme_text_or_ffffe6%за головы мобов."
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000% Палач%bruhfunsettings_theme_text_or_ffffe6% — НПС на спавне,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%обменивающий головы мобов"
+      - "%bruhfunsettings_theme_text_or_ffffe6%на серебро. Находится на /warp palach."
+    material: lodestone
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] ewarp stash"
+  b:
+    slot: 6
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⛏]%bruhfunsettings_theme_accent_or_ff6600% Авто-шахта"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отправиться"
+      - "%bruhfunsettings_theme_muted_or_8c8c8c%[К Авто-шахте]"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000% Авто-шахта%bruhfunsettings_theme_text_or_ffffe6% на %triton_brand.name% имеет"
+      - "%bruhfunsettings_theme_text_or_ffffe6%три уровня ценности лута:"
+      - "%bruhfunsettings_theme_text_or_ffffe6% [<gradient:#66FFFF:#99FF99>Обычная</gradient>%bruhfunsettings_theme_text_or_ffffe6%]"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Алмазы, золото, железо"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и много видов камня"
+      - "%bruhfunsettings_theme_text_or_ffffe6% [<gradient:#9966FF:#FF6699>Мифическая</gradient>%bruhfunsettings_theme_text_or_ffffe6%]"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Больше ценных ресурсов"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и меньше камня"
+      - "%bruhfunsettings_theme_text_or_ffffe6% [<gradient:#FF6666:#FFCC00>Легендарная</gradient>%bruhfunsettings_theme_text_or_ffffe6%]"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Древние обломки, куча"
+      - "%bruhfunsettings_theme_text_or_ffffe6%алмазов и чуть-чуть камня"
+    material: diamond_pickaxe
+    damage: 0
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] ewarp mine"
+  c:
+    slot: 7
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[$]%bruhfunsettings_theme_accent_or_ff6600% Мини-игры %bruhfunsettings_theme_muted_or_8c8c8c%(/games)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы посмотреть"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Вы всё правильно поняли."
+      - "%bruhfunsettings_theme_text_or_ffffe6%На сервере есть %bruhfunsettings_theme_primary_or_ff0000%Мини-игры%bruhfunsettings_theme_text_or_ffffe6%,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%где можно поставить монеты!"
+      - "%bruhfunsettings_theme_text_or_ffffe6%Главное — не заигрываться))"
+    material: sunflower
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] ewarp games"
+  d:
+    slot: 8
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[☢]%bruhfunsettings_theme_accent_or_ff6600% Ивенты %bruhfunsettings_theme_muted_or_8c8c8c%(/event)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы Изучить"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%Ивенты%bruhfunsettings_theme_text_or_ffffe6% — регулярные события,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%объявляемые в чате, во время"
+      - "%bruhfunsettings_theme_text_or_ffffe6%которых где-то в мире или на спавне"
+      - "%bruhfunsettings_theme_text_or_ffffe6%можно отыскать настоящие %bruhfunsettings_theme_highlight_or_ffff00%Сокровища%bruhfunsettings_theme_text_or_ffffe6%!"
+    material: end_crystal
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:events"
+  e:
+    slot: 14
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚙]%bruhfunsettings_theme_accent_or_ff6600% Важные места %bruhfunsettings_theme_muted_or_8c8c8c%(/warps)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_primary_or_ff0000%❱❱%bruhfunsettings_theme_text_or_ffffe6% Меню содержит:"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Авто-шахта"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% PvP-арена"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Чаровальня"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Палач"
+      - "%bruhfunsettings_theme_accent_or_ff6600% ●%bruhfunsettings_theme_text_or_ffffe6% Кейсы"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%  [И многое другое]"
+    material: compass
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] warps"
+  f:
+    slot: 15
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[🗡]%bruhfunsettings_theme_accent_or_ff6600% Спец. предметы"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы изучить"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%На сервере есть предметы,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%которые сильно влияют на пвп."
+      - "%bruhfunsettings_theme_text_or_ffffe6%С помощью них можно замедлять"
+      - "%bruhfunsettings_theme_text_or_ffffe6%врагов, вредить им, спасаться"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и хилить своих тиммейтов."
+    material: netherite_scrap
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] crafts"
+  g:
+    slot: 16
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚗]%bruhfunsettings_theme_accent_or_ff6600% Зелья и стрелы"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - "%bruhfunsettings_theme_muted_or_8c8c8c%[В донат-магазин]"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Создавайте на %bruhfunsettings_theme_primary_or_ff0000%Наковальне"
+      - "%bruhfunsettings_theme_text_or_ffffe6%уникальные комбинации"
+      - "%bruhfunsettings_theme_text_or_ffffe6%зелий и стрел, %bruhfunsettings_theme_highlight_or_ffff00%объединяя"
+      - "%bruhfunsettings_theme_text_or_ffffe6%их друг с другом."
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%А если лень, зайдите"
+      - "%bruhfunsettings_theme_text_or_ffffe6%в %bruhfunsettings_theme_primary_or_ff0000%Доншоп%bruhfunsettings_theme_text_or_ffffe6%, где можно"
+      - "%bruhfunsettings_theme_text_or_ffffe6%купить готовые варианты"
+      - "%bruhfunsettings_theme_text_or_ffffe6%топовых бафов и дебафов"
+    material: splash_potion
+    color: "#FF0000"
+    all_flags: true
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] donshop:pvp_potions"
+  h:
+    slot: 17
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[★]%bruhfunsettings_theme_accent_or_ff6600% Сферы и талисманы"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - "%bruhfunsettings_theme_muted_or_8c8c8c%[В донат-магазин]"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Используйте сферы и талисманы"
+      - "%bruhfunsettings_theme_text_or_ffffe6%при каждом сражении, ведь"
+      - "%bruhfunsettings_theme_text_or_ffffe6%они %bruhfunsettings_theme_primary_or_ff0000%улучшают%bruhfunsettings_theme_text_or_ffffe6% Ваши навыки"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и увеличивают шансы на победу."
+    material: basehead-ewogICJ0aW1lc3RhbXAiIDogMTc1MDM0Mzg2MTE4NywKICAicHJvZmlsZUlkIiA6ICJlZGUyYzdhMGFjNjM0MTNiYjA5ZDNmMGJlZTllYzhlYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJ0aGVEZXZKYWRlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzZlNGUyZjEwNDdmM2VjNmU5ZTQ1OTE4NDczOWUzM2I3YzFmYzYzYWQ4MjAyYmRhYjlmMDI0NTA4YWRkMjNlNWIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] donshop:pvp_talismans"
+  i:
+    slot: 23
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[🧪]%bruhfunsettings_theme_accent_or_ff6600% Создание опыта"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы перейти"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Бутылочки можно скрафтить."
+      - "%bruhfunsettings_theme_text_or_ffffe6%Крафт описан в %bruhfunsettings_theme_primary_or_ff0000%/crafts%bruhfunsettings_theme_text_or_ffffe6%."
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Ещё опыт можно помещать в"
+      - "%bruhfunsettings_theme_text_or_ffffe6%в бутылочки по %bruhfunsettings_theme_primary_or_ff0000%15%bruhfunsettings_theme_text_or_ffffe6%, %bruhfunsettings_theme_primary_or_ff0000%30%bruhfunsettings_theme_text_or_ffffe6%, %bruhfunsettings_theme_primary_or_ff0000%45%bruhfunsettings_theme_text_or_ffffe6% и %bruhfunsettings_theme_primary_or_ff0000%50"
+      - "%bruhfunsettings_theme_text_or_ffffe6%уровней, что упрощает их"
+      - "%bruhfunsettings_theme_text_or_ffffe6%хранение и продажу на аукционе."
+      - "%bruhfunsettings_theme_text_or_ffffe6%Для этого введите %bruhfunsettings_theme_primary_or_ff0000%/exp"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%С помощью меню /exp опыт"
+      - '%bruhfunsettings_theme_text_or_ffffe6%можно "Дюпать". Если'
+      - "%bruhfunsettings_theme_text_or_ffffe6%бафать на себя обычный"
+      - "%bruhfunsettings_theme_text_or_ffffe6%опыт и постоянно помещать"
+      - "%bruhfunsettings_theme_text_or_ffffe6%его в бутылочки по 15 ур.,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%то в сумме опыта будет %bruhfunsettings_theme_primary_or_ff0000%больше%bruhfunsettings_theme_text_or_ffffe6%."
+    material: experience_bottle
+    enchantment_glint_override: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[OPEN] main:exp_free"
+  j:
+    slot: 24
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[✶]%bruhfunsettings_theme_accent_or_ff6600% Ночные рейды %bruhfunsettings_theme_muted_or_8c8c8c%(/raids info)"
+    lore:
+      - " %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы открыть книгу"
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Ночью %bruhfunsettings_theme_highlight_or_ffff00%обсидиан%bruhfunsettings_theme_text_or_ffffe6% и другие крепкие"
+      - "%bruhfunsettings_theme_text_or_ffffe6%блоки в чужих регионах"
+      - "%bruhfunsettings_theme_text_or_ffffe6%взрывать %bruhfunsettings_theme_highlight_or_ffff00%сложнее%bruhfunsettings_theme_text_or_ffffe6%."
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%⌛%bruhfunsettings_theme_text_or_ffffe6% Прочность блоков %bruhfunsettings_theme_muted_or_8c8c8c%(МСК)%bruhfunsettings_theme_text_or_ffffe6%:"
+      - " %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% 23:00–01:00 — %bruhfunsettings_theme_highlight_or_ffff00%в 2 раза выше"
+      - " %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% 01:00–05:00 — %bruhfunsettings_theme_highlight_or_ffff00%в 4 раза выше"
+      - " %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% 05:00–07:00 — %bruhfunsettings_theme_highlight_or_ffff00%в 3 раза выше"
+      - " %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% 07:00–09:00 — %bruhfunsettings_theme_highlight_or_ffff00%в 2 раза выше"
+      - " %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% 09:00–23:00 — %bruhfunsettings_theme_highlight_or_ffff00%обычная"
+    material: tnt
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[CLOSE]"
+        - "[PLAYER] raids info"
+  k:
+    slot: 25
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⚘]%bruhfunsettings_theme_accent_or_ff6600% Ночное замедление"
+    lore:
+      - ""
+      - "%bruhfunsettings_theme_text_or_ffffe6%Ночью %bruhfunsettings_theme_highlight_or_ffff00%медленнее%bruhfunsettings_theme_text_or_ffffe6% растут культуры"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и спавнятся мобы из спавнеров."
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%⌛%bruhfunsettings_theme_text_or_ffffe6% Замедление %bruhfunsettings_theme_muted_or_8c8c8c%(МСК)%bruhfunsettings_theme_text_or_ffffe6%:"
+      - " %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% 23:00–01:00 — %bruhfunsettings_theme_highlight_or_ffff00%в 1,5 раза"
+      - " %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% 01:00–05:00 — %bruhfunsettings_theme_highlight_or_ffff00%в 3 раза"
+      - " %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% 05:00–07:00 — %bruhfunsettings_theme_highlight_or_ffff00%в 2 раза"
+      - " %bruhfunsettings_theme_accent_or_ff6600%●%bruhfunsettings_theme_text_or_ffffe6% 07:00–09:00 — %bruhfunsettings_theme_highlight_or_ffff00%в 1,5 раза"
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%☘%bruhfunsettings_theme_text_or_ffffe6% Культуры — то, что растёт"
+      - "%bruhfunsettings_theme_text_or_ffffe6%по одному блоку: пшеница, арбуз,"
+      - "%bruhfunsettings_theme_text_or_ffffe6%тыква, тростник, адский нарост."
+      - "%bruhfunsettings_theme_text_or_ffffe6%Костная мука работает как обычно."
+      - ""
+      - "%bruhfunsettings_theme_accent_or_ff6600%☠%bruhfunsettings_theme_text_or_ffffe6% Спавнер срабатывает так же"
+      - "%bruhfunsettings_theme_text_or_ffffe6%часто, но моб появляется"
+      - "%bruhfunsettings_theme_text_or_ffffe6%не всегда. С %bruhfunsettings_theme_highlight_or_ffff00%1:00%bruhfunsettings_theme_text_or_ffffe6% до %bruhfunsettings_theme_highlight_or_ffff00%5:00%bruhfunsettings_theme_text_or_ffffe6% из"
+      - "%bruhfunsettings_theme_highlight_or_ffff00%3%bruhfunsettings_theme_text_or_ffffe6% мобов в среднем появится %bruhfunsettings_theme_highlight_or_ffff00%1%bruhfunsettings_theme_text_or_ffffe6%."
+    material: wheat
+  l:
+    slot: 36
+    name: "%bruhfunsettings_theme_primary_or_ff0000%[⟲]%bruhfunsettings_theme_accent_or_ff6600% Вернуться..."
+    lore: []
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - "[SOUND] UI_BUTTON_CLICK 1.0 1.0"
+        - "[PLAYER] help"

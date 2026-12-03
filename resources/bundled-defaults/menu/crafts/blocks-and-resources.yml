@@ -1,0 +1,213 @@
+id: crafts:Bloki-i-resursy
+provider: default
+type: CHEST
+size: 45
+title: '%bruhfunsettings_theme_primary_or_ff0000%&l★ ${LO2}&lБлоки и ресурсы'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+args:
+  LO2: '%bruhfunsettings_theme_accent_or_ff6600%'
+  LW2: '%bruhfunsettings_theme_text_or_ffffe6%'
+  RP: red
+  OP: orange
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+items:
+  b:
+    name: ${RPN}
+    material: '%bruhfunsettings_theme_outer_material%'
+  c:
+    name: ${OPN}
+    material: '%bruhfunsettings_theme_inner_material%'
+  d:
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    all_flags: true
+    material: tipped_arrow
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kastomnye-krafty'
+    color: "#FF0000"
+  e:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Пузырёк опыта x5'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Puzyrk-opyta%'
+      - ' %bruhfuncraftutil_mark_Kraft-Puzyrk-opyta_1%%bruhfunsettings_theme_text% Кусочек золота%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Puzyrk-opyta_2%%bruhfunsettings_theme_text% Алмаз%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    amount: 5
+    material: EXPERIENCE_BOTTLE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Puzyrk-opyta'
+  f:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Звезда Незера'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Zvezda-Nezera%'
+      - ' %bruhfuncraftutil_mark_Kraft-Zvezda-Nezera_1%%bruhfunsettings_theme_text% Слеза гаста%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Zvezda-Nezera_2%%bruhfunsettings_theme_text% Череп визер-скелета%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Zvezda-Nezera_3%%bruhfunsettings_theme_text% Тотем бессмертия%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: NETHER_STAR
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Zvezda-Nezera'
+  g:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Мешок'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Meshochek%'
+      - ' %bruhfuncraftutil_mark_Kraft-Meshochek_1%%bruhfunsettings_theme_text% Сундук%bruhfunsettings_theme_highlight_or_ffff00% x1'
+      - ' %bruhfuncraftutil_mark_Kraft-Meshochek_2%%bruhfunsettings_theme_text% Кожа%bruhfunsettings_theme_highlight_or_ffff00% x8'
+    material: BUNDLE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Meshochek'
+  h:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Губка'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Gubka%'
+      - ' %bruhfuncraftutil_mark_Kraft-Gubka_1%%bruhfunsettings_theme_text% Золотой блок%bruhfunsettings_theme_highlight_or_ffff00% x5'
+      - ' %bruhfuncraftutil_mark_Kraft-Gubka_2%%bruhfunsettings_theme_text% Жёлтая шерсть%bruhfunsettings_theme_highlight_or_ffff00% x4'
+    material: SPONGE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Gubka'
+  i:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Эндерняк'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Endernyak%'
+      - ' %bruhfuncraftutil_mark_Kraft-Endernyak_1%%bruhfunsettings_theme_text% Песок%bruhfunsettings_theme_highlight_or_ffff00% x8'
+      - ' %bruhfuncraftutil_mark_Kraft-Endernyak_2%%bruhfunsettings_theme_text% Камень%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: END_STONE
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Endernyak'
+  j:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Цветок хоруса'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Tsvetok-horusa%'
+      - ' %bruhfuncraftutil_mark_Kraft-Tsvetok-horusa_1%%bruhfunsettings_theme_text% Мак%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Tsvetok-horusa_2%%bruhfunsettings_theme_text% Одуванчик%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Tsvetok-horusa_3%%bruhfunsettings_theme_text% Яблоко%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: CHORUS_FLOWER
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Tsvetok-horusa'
+  k:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Шалкеровый ящик'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Shalkerovyy-yashchik%'
+      - ' %bruhfuncraftutil_mark_Kraft-Shalkerovyy-yashchik_1%%bruhfunsettings_theme_text% Панцирь шалкера%bruhfunsettings_theme_highlight_or_ffff00% x8'
+      - ' %bruhfuncraftutil_mark_Kraft-Shalkerovyy-yashchik_2%%bruhfunsettings_theme_text% Сундук%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: SHULKER_BOX
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Shalkerovyy-yashchik'
+  l:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Плачущий обсидиан'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Plachushchiy-obsidian%'
+      - ' %bruhfuncraftutil_mark_Kraft-Plachushchiy-obsidian_1%%bruhfunsettings_theme_text% Огненный порошок%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Plachushchiy-obsidian_2%%bruhfunsettings_theme_text% Обсидиан%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: CRYING_OBSIDIAN
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Plachushchiy-obsidian'
+  m:
+    name: '%bruhfunsettings_theme_primary_or_FF0000%[⚒] ${LO2}Рамка портала Энда'
+    lore:
+      - ' ${LO2}➥ Нажмите${LW2}, чтобы открыть рецепт'
+      - ''
+      - '${LO2}❖${LW2} Крафт: %bruhfuncraftutil_status_Kraft-Ramka-portala-Enda%'
+      - ' %bruhfuncraftutil_mark_Kraft-Ramka-portala-Enda_1%%bruhfunsettings_theme_text% Эндерняк%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Ramka-portala-Enda_2%%bruhfunsettings_theme_text% Незеритовый слиток%bruhfunsettings_theme_highlight_or_ffff00% x4'
+      - ' %bruhfuncraftutil_mark_Kraft-Ramka-portala-Enda_3%%bruhfunsettings_theme_text% Звезда Незера%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    material: END_PORTAL_FRAME
+    tick_speed: 20
+    on_tick: '[update]'
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[OPEN] crafts:Kraft-Ramka-portala-Enda'
+animation:
+  - tick: 0
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: b 0,1,7,8,9,17,18,26,27,35,36,37,43,44
+      - set: c 19,20,21,22,23,24,25,28,29,30,31,32,33,34,38,39,40,41,42
+  - tick: 3
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 10,11,12,13,14,15,16
+  - tick: 4
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: c 2,3,4,5,6
+  - tick: 5
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+  - tick: 6
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - remove: 30,32
+      - set: m 31
+  - tick: 7
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: h 20
+      - set: i 21
+      - set: j 22
+      - set: k 23
+      - set: l 24
+  - tick: 8
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: e 12
+      - set: f 13
+      - set: g 14
+  - tick: 10
+    opcodes:
+      - sound: minecraft:block.glass.place 1.0 1.0
+      - set: d 4

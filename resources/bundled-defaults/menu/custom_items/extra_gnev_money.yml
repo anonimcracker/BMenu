@@ -1,0 +1,101 @@
+id: confirm:extra_gnev_money
+provider: default
+type: CHEST
+size: 27
+title: '<font:minecraft:ts>%bruhfunsettings_theme_title%0B<white>1E2z2L</white></font>'
+args:
+  K_PANE: '%bruhfunsettings_theme_confirm_name%'
+  ERR_MON: '%bruhfunsettings_theme_primary%[✘] Ошибка! %bruhfunsettings_theme_text%Недостаточно средств:%bruhfunsettings_theme_highlight_or_ffff00% Монеты%bruhfunsettings_theme_text%!'
+  K_BUY: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_CN: '%bruhfunsettings_theme_primary%'
+  K_GR3: '%bruhfunsettings_theme_primary_or_00ff00%'
+  K_GR4: '%bruhfunsettings_theme_accent_or_009900%'
+  K_W2: '%bruhfunsettings_theme_text%'
+  K_Y: '%bruhfunsettings_theme_highlight_or_ffff00%'
+  K_O: '%bruhfunsettings_theme_accent%'
+  TITLE: ${K_GR4}&lпф &
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+          - '[SET_PARAM] K_PANE <#D51515>%triton_brand.variant.67687f374b%'
+          - '[SET_PARAM] TITLE <b><#D51515>пф<#D74444> Подтверждение покупки'
+          - '[SET_PARAM] ERR_MON <#D51515>[✘] Ошибка!<#C3C3A9> Недостаточно средств:<#D51515> Монеты<#C3C3A9>!'
+          - '[SET_PARAM] K_BUY &#009933'
+          - '[SET_PARAM] K_CN &#D51515'
+          - '[SET_PARAM] K_GR3 &#D74444'
+          - '[SET_PARAM] K_GR4 &#D74444'
+          - '[SET_PARAM] K_W2 &#C3C3A9'
+          - '[SET_PARAM] K_Y &#D74444'
+          - '[SET_PARAM] K_O &#D74444'
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  buy:
+    slot: 0,1,2,9,10,11,18,19,20
+    name: ${K_BUY}[Купить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+        inv:
+          type: math
+          expression: '%player_empty_slots% >= 1'
+          deny_commands:
+            - '[MESSAGE] %bruhfunsettings_theme_primary%[✘] Ошибка! ${K_W2}У Вас нет места в ${K_Y}Инвентаре${K_W2}!'
+            - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+            - '[BACK]'
+            - '[BREAK]'
+        price:
+          type: math
+          expression: '%vault_eco_balance_fixed% >= 20000000'
+          deny_commands:
+            - '[MESSAGE] ${ERR_MON}'
+            - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+            - '[BACK]'
+            - '[BREAK]'
+      commands:
+        - '[TAKEMONEY] 20000000'
+        - '[CONSOLE] ei give %player_name% extra-zelie-gneva 1'
+        - '[MESSAGE] ${K_GR4}[✔] ${K_GR3}Успешная покупка!'
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[BACK]'
+  cancel:
+    slot: 6,7,8,15,16,17,24,25,26
+    name: ${K_CN}[Отменить]
+    material: paper
+    model_data:
+      floats: 1.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[BACK]'
+  preview:
+    slot: 13
+    name: '%bruhfunsettings_theme_primary_or_8b0000%&l[★] %bruhfunsettings_theme_accent_or_8b0000%&lЗ%bruhfunsettings_theme_accent_or_a20e00%&lе%bruhfunsettings_theme_accent_or_b91c00%&lл%bruhfunsettings_theme_accent_or_d52f00%&lь%bruhfunsettings_theme_accent_or_ff4500%&lе %bruhfunsettings_theme_accent_or_ff5300%&lГ%bruhfunsettings_theme_accent_or_ff6100%&lн%bruhfunsettings_theme_accent_or_ff7600%&lе%bruhfunsettings_theme_accent_or_ff8c00%&lва'
+    material: SPLASH_POTION
+    color: '#993333'
+    enchantments:
+      - unbreaking;1
+    item_flags:
+      - HIDE_ENCHANTS
+      - HIDE_ADDITIONAL_TOOLTIP
+    lore:
+      - '%bruhfunsettings_theme_highlight_or_5555ff%Сила V (0:30)'
+      - '%bruhfunsettings_theme_accent_or_ff5555%Замедление IV (0:30)'
+      - '%bruhfunsettings_theme_primary%&m                         '
+      - '${K_Y}$ ${K_W2}Цена: ${K_Y}$20,000,000'
+      - '${K_O}⛁ ${K_W2}Баланс: ${K_O}$%vault_eco_balance_fixed%'
+      - '%bruhfunsettings_theme_primary%&m                         '

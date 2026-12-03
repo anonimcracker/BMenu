@@ -1,0 +1,52 @@
+id: else:pvp
+provider: default
+type: chest
+size: 36
+title: '<font:minecraft:pvp>%bruhfunsettings_theme_title%0A<white>1C2z2D</white></font>'
+menu-events:
+  on_open:
+    commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  arena:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚔]%bruhfunsettings_theme_accent_or_ff6600% PvP Арена'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отправиться'
+      - ''
+      - '%bruhfunsettings_theme_text_or_ffffe6%Обычная арена для сражений,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%находящаяся на спавне'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp pvp'
+  death:
+    material: paper
+    name: '%bruhfunsettings_theme_primary_or_ff0000%[⚔]%bruhfunsettings_theme_accent_or_ff6600% PvP Арена Смерти'
+    lore:
+      - ' %bruhfunsettings_theme_accent_or_ff6600%➥ Нажмите%bruhfunsettings_theme_text_or_ffffe6%, чтобы отправиться'
+      - ''
+      - '%bruhfunsettings_theme_accent_or_ff6600%Арена Смерти%bruhfunsettings_theme_text_or_ffffe6%, это место,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%в котором Вы можете сражаться'
+      - '%bruhfunsettings_theme_text_or_ffffe6%с другими игроками не боясь,'
+      - '%bruhfunsettings_theme_text_or_ffffe6%что Ваш противник сбежит или'
+      - '%bruhfunsettings_theme_text_or_ffffe6%вещи подлутают инвизники.'
+    item_flags: [HIDE_ENCHANTS, HIDE_ATTRIBUTES]
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      commands:
+        - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+        - '[PLAYER] warp deatharena'
+animation:
+  - tick: 1
+    opcodes:
+      - set: death 32
+      - set: death 33
+      - set: death 34
+      - set: death 35
+      - set: arena 27
+      - set: arena 28
+      - set: arena 29
+      - set: arena 30

@@ -1,0 +1,1233 @@
+id: main:free_rewards
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:free>%bruhfunsettings_theme_title%0B<white>1E2z2F</white></font>
+args:
+  P: '%bruhfunsettings_theme_primary%'
+  C_O: '%bruhfunsettings_theme_accent%'
+  C_W: '%bruhfunsettings_theme_text%'
+  H: '%bruhfunsettings_theme_highlight%'
+  G: '%bruhfunsettings_theme_success%'
+  R: '%bruhfunsettings_theme_danger%'
+  M: '%bruhfunsettings_theme_muted%'
+  RPN: '%bruhfunsettings_theme_outer_name%'
+  OPN: '%bruhfunsettings_theme_inner_name%'
+  reward_claimed_1: '0'
+  reward_claimed_2: '0'
+  reward_claimed_3: '0'
+  reward_claimed_4: '0'
+  reward_claimed_5: '0'
+  reward_claimed_6: '0'
+  reward_claimed_7: '0'
+  reward_claimed_8: '0'
+  reward_claimed_9: '0'
+  reward_claimed_10: '0'
+  reward_claimed_11: '0'
+  reward_claimed_12: '0'
+menu-events:
+  on_open:
+    requirements:
+      style:
+        type: math
+        expression: '%bruhfunsettings_style%==1'
+        commands:
+        - '[SET_PARAM] P <#D51515>'
+        - '[SET_PARAM] C_O <#D74444>'
+        - '[SET_PARAM] C_W <#C3C3A9>'
+        - '[SET_PARAM] H <#D74444>'
+        - '[SET_PARAM] G <#C3C3A9>'
+        - '[SET_PARAM] R <#D51515>'
+        - '[SET_PARAM] M <#8C8C8C>'
+        - '[SET_PARAM] RPN <#D51515>%triton_brand.variant.67687f374b%'
+        - '[SET_PARAM] OPN <#C3C3A9>%triton_brand.variant.2fb7d73e37%'
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  help:
+    name: ${C_O}[?] ${H}Помощь
+    lore:
+    - ' ${C_W}Это меню: Награды за время!'
+    - ' ${C_W}За отыгранное время на сервере'
+    - ' ${C_W}вы получаете бесплатные награды.'
+    - ''
+    - '${C_O}❱❱ ${C_W}Получаемые награды:'
+    - ${H} ● ${C_W}Монеты и токены
+    - ${H} ● ${C_W}Кейсы и киты
+    - ${H} ● ${C_W}Сферы и привилегии
+    - ${G}  [И многое другое]
+    material: paper
+    model_data:
+      floats: 27.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+  back:
+    name: ${C_W}Назад
+    lore: []
+    material: paper
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[SOUND] ENTITY_ARROW_SHOOT'
+      - '[OPEN] main:free'
+  stat:
+    name: ${C_O}[ⓘ] ${H}Статистика
+    lore:
+    - '${R}● ${C_W}Наиграно времени: ${G}%statistic_hours_played% ч.'
+    material: paper
+    model_data:
+      floats: 9100004.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[SOUND] ENTITY_ARROW_SHOOT'
+  lvl-1:
+    name: '${R}[Уровень #1]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x10000 ${C_W}Монет'
+    - ' &7- ${H}x1500 ${C_W}Токенов'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}30м.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-1_1:
+    name: '${H}[Уровень #1]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x10000 ${C_W}Монет'
+    - ' &7- ${H}x1500 ${C_W}Токенов'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}30м.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 30'
+      - check: '%luckperms_has_permission_rewards.lvl-1% != yes'
+      - check: ${reward_claimed_1} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_1 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-1'
+      - '[CONSOLE] eco give %player_name% 10000'
+      - '[CONSOLE] p give %player_name% 1500'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 30'
+      - check: '%luckperms_has_permission_rewards.lvl-1% != yes'
+      - check: ${reward_claimed_1} == 0
+  lvl-1_2:
+    name: '${G}[Уровень #1]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}30м.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-1% == yes'
+      - ${reward_claimed_1} == 1
+  lvl-2:
+    name: '${R}[Уровень #2]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x3000 ${C_W}Токенов'
+    - ' &7- ${H}x4 ${C_W}Кейс с Ресурсами'
+    - ' &7- ${H}x2 ${C_W}Кейс с Монетами'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}1ч.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-2_1:
+    name: '${H}[Уровень #2]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x3000 ${C_W}Токенов'
+    - ' &7- ${H}x4 ${C_W}Кейс с Ресурсами'
+    - ' &7- ${H}x2 ${C_W}Кейс с Монетами'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}1ч.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 60'
+      - check: '%luckperms_has_permission_rewards.lvl-2% != yes'
+      - check: ${reward_claimed_2} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_2 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-2'
+      - '[CONSOLE] p give %player_name% 3000'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% resurses 4'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% money 2'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 60'
+      - check: '%luckperms_has_permission_rewards.lvl-2% != yes'
+      - check: ${reward_claimed_2} == 0
+  lvl-2_2:
+    name: '${G}[Уровень #2]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}1ч.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-2% == yes'
+      - ${reward_claimed_2} == 1
+  lvl-3:
+    name: '${R}[Уровень #3]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x40000 ${C_W}Монет'
+    - ' &7- ${H}x2 ${C_W}Кейс с Донатом'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}1ч. 30м.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-3_1:
+    name: '${H}[Уровень #3]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x40000 ${C_W}Монет'
+    - ' &7- ${H}x2 ${C_W}Кейс с Донатом'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}1ч. 30м.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 90'
+      - check: '%luckperms_has_permission_rewards.lvl-3% != yes'
+      - check: ${reward_claimed_3} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_3 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-3'
+      - '[CONSOLE] eco give %player_name% 40000'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% donate 2'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 90'
+      - check: '%luckperms_has_permission_rewards.lvl-3% != yes'
+      - check: ${reward_claimed_3} == 0
+  lvl-3_2:
+    name: '${G}[Уровень #3]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}1ч. 30м.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-3% == yes'
+      - ${reward_claimed_3} == 1
+  lvl-4:
+    name: '${R}[Уровень #4]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x7500 ${C_W}Токенов'
+    - ' &7- ${H}x6 ${C_W}Кейс с Ресурсами'
+    - ' &7- ${H}x2 ${C_W}Кейс с Чар. Книгами'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}3ч.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-4_1:
+    name: '${H}[Уровень #4]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x7500 ${C_W}Токенов'
+    - ' &7- ${H}x6 ${C_W}Кейс с Ресурсами'
+    - ' &7- ${H}x2 ${C_W}Кейс с Чар. Книгами'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}3ч.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 180'
+      - check: '%luckperms_has_permission_rewards.lvl-4% != yes'
+      - check: ${reward_claimed_4} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_4 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-4'
+      - '[CONSOLE] p give %player_name% 7500'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% resurses 6'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% books 2'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 180'
+      - check: '%luckperms_has_permission_rewards.lvl-4% != yes'
+      - check: ${reward_claimed_4} == 0
+  lvl-4_2:
+    name: '${G}[Уровень #4]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}3ч.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-4% == yes'
+      - ${reward_claimed_4} == 1
+  lvl-5:
+    name: '${R}[Уровень #5]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x16500 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Кирка Сатаны'
+    - ' &7- ${H}x2 ${C_W}Кейс с Талисманами'
+    - ' &7- ${H}x4 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}6ч. 45м.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-5_1:
+    name: '${H}[Уровень #5]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x16500 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Кирка Сатаны'
+    - ' &7- ${H}x2 ${C_W}Кейс с Талисманами'
+    - ' &7- ${H}x4 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}6ч. 45м.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 405'
+      - check: '%luckperms_has_permission_rewards.lvl-5% != yes'
+      - check: ${reward_claimed_5} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_5 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-5'
+      - '[CONSOLE] p give %player_name% 16500'
+      - '[CONSOLE] givekit kirka-satany %player_name%'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% talismans 2'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% skins 4'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 405'
+      - check: '%luckperms_has_permission_rewards.lvl-5% != yes'
+      - check: ${reward_claimed_5} == 0
+  lvl-5_2:
+    name: '${G}[Уровень #5]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}6ч. 45м.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-5% == yes'
+      - ${reward_claimed_5} == 1
+  lvl-6:
+    name: '${R}[Уровень #6]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x19620 ${C_W}Токенов'
+    - ' &7- ${H}x4 ${C_W}Кейс с Талисманами'
+    - ' &7- ${H}x6 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}8ч.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-6_1:
+    name: '${H}[Уровень #6]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x19620 ${C_W}Токенов'
+    - ' &7- ${H}x4 ${C_W}Кейс с Талисманами'
+    - ' &7- ${H}x6 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}8ч.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 480'
+      - check: '%luckperms_has_permission_rewards.lvl-6% != yes'
+      - check: ${reward_claimed_6} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_6 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-6'
+      - '[CONSOLE] p give %player_name% 19620'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% talismans 4'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% skins 6'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 480'
+      - check: '%luckperms_has_permission_rewards.lvl-6% != yes'
+      - check: ${reward_claimed_6} == 0
+  lvl-6_2:
+    name: '${G}[Уровень #6]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}8ч.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-6% == yes'
+      - ${reward_claimed_6} == 1
+  lvl-7:
+    name: '${R}[Уровень #7]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x33000 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Сфера Ареса'
+    - ' &7- ${H}x1 ${C_W}Кирка <Крушителя>'
+    - ' &7- ${H}x6 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}12ч.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-7_1:
+    name: '${H}[Уровень #7]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x33000 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Сфера Ареса'
+    - ' &7- ${H}x1 ${C_W}Кирка <Крушителя>'
+    - ' &7- ${H}x6 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}12ч.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 720'
+      - check: '%luckperms_has_permission_rewards.lvl-7% != yes'
+      - check: ${reward_claimed_7} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_7 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-7'
+      - '[CONSOLE] p give %player_name% 33000'
+      - '[CONSOLE] bruhfuntalismans give %player_name% aresa'
+      - '[CONSOLE] givekit kirka-krushitelya %player_name%'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% skins 6'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 720'
+      - check: '%luckperms_has_permission_rewards.lvl-7% != yes'
+      - check: ${reward_claimed_7} == 0
+  lvl-7_2:
+    name: '${G}[Уровень #7]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}12ч.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-7% == yes'
+      - ${reward_claimed_7} == 1
+  lvl-8:
+    name: '${R}[Уровень #8]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x300000 ${C_W}Монет'
+    - ' &7- ${H}x72000 ${C_W}Токенов'
+    - ' &7- ${H}x6 ${C_W}Кейс с Талисманами'
+    - ' &7- ${H}x10 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}24ч.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-8_1:
+    name: '${H}[Уровень #8]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x300000 ${C_W}Монет'
+    - ' &7- ${H}x72000 ${C_W}Токенов'
+    - ' &7- ${H}x6 ${C_W}Кейс с Талисманами'
+    - ' &7- ${H}x10 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}24ч.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 1440'
+      - check: '%luckperms_has_permission_rewards.lvl-8% != yes'
+      - check: ${reward_claimed_8} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_8 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-8'
+      - '[CONSOLE] eco give %player_name% 300000'
+      - '[CONSOLE] p give %player_name% 72000'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% talismans 6'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% skins 10'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 1440'
+      - check: '%luckperms_has_permission_rewards.lvl-8% != yes'
+      - check: ${reward_claimed_8} == 0
+  lvl-8_2:
+    name: '${G}[Уровень #8]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}24ч.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-8% == yes'
+      - ${reward_claimed_8} == 1
+  lvl-9:
+    name: '${R}[Уровень #9]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x600000 ${C_W}Монет'
+    - ' &7- ${H}x150000 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Кирка <Крушителя>'
+    - ' &7- ${H}x3 ${C_W}Яйцо призыва крипера'
+    - ' &7- ${H}x1 ${C_W}Привилегия <Глава> &8(6д.)'
+    - ' &7- ${H}x10 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}3д.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-9_1:
+    name: '${H}[Уровень #9]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x600000 ${C_W}Монет'
+    - ' &7- ${H}x150000 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Кирка <Крушителя>'
+    - ' &7- ${H}x3 ${C_W}Яйцо призыва крипера'
+    - ' &7- ${H}x1 ${C_W}Привилегия <Глава> &8(6д.)'
+    - ' &7- ${H}x10 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}3д.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 4320'
+      - check: '%luckperms_has_permission_rewards.lvl-9% != yes'
+      - check: ${reward_claimed_9} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_9 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-9'
+      - '[CONSOLE] eco give %player_name% 600000'
+      - '[CONSOLE] p give %player_name% 150000'
+      - '[CONSOLE] givekit kirka-krushitelya %player_name%'
+      - '[CONSOLE] give %player_name% creeper_spawn_egg 3'
+      - '[CONSOLE] lp user %player_name% parent addtemp glava 6d'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% skins 10'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 4320'
+      - check: '%luckperms_has_permission_rewards.lvl-9% != yes'
+      - check: ${reward_claimed_9} == 0
+  lvl-9_2:
+    name: '${G}[Уровень #9]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}3д.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-9% == yes'
+      - ${reward_claimed_9} == 1
+  lvl-10:
+    name: '${R}[Уровень #10]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x2000000 ${C_W}Монет'
+    - ' &7- ${H}x210000 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Кит <Сатана>'
+    - ' &7- ${H}x1 ${C_W}Зелье Ассасина'
+    - ' &7- ${H}x64 ${C_W}Пузырёк Опыта'
+    - ' &7- ${H}x3 ${C_W}Зачарованное золотое яблоко'
+    - ' &7- ${H}x1 ${C_W}Привилегия <Элита> &8(14д.)'
+    - ' &7- ${H}x20 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}7д.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-10_1:
+    name: '${H}[Уровень #10]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x2000000 ${C_W}Монет'
+    - ' &7- ${H}x210000 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Кит <Сатана>'
+    - ' &7- ${H}x1 ${C_W}Зелье Ассасина'
+    - ' &7- ${H}x64 ${C_W}Пузырёк Опыта'
+    - ' &7- ${H}x3 ${C_W}Зачарованное золотое яблоко'
+    - ' &7- ${H}x1 ${C_W}Привилегия <Элита> &8(14д.)'
+    - ' &7- ${H}x20 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}7д.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 10080'
+      - check: '%luckperms_has_permission_rewards.lvl-10% != yes'
+      - check: ${reward_claimed_10} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_10 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-10'
+      - '[CONSOLE] eco give %player_name% 2000000'
+      - '[CONSOLE] p give %player_name% 210000'
+      - '[CONSOLE] givekit Сатана %player_name%'
+      - '[CONSOLE] ei give %player_name% zelie-assasina 1'
+      - '[CONSOLE] give %player_name% experience_bottle 64'
+      - '[CONSOLE] give %player_name% enchanted_golden_apple 3'
+      - '[CONSOLE] lp user %player_name% parent addtemp elite 14d'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% skins 20'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 10080'
+      - check: '%luckperms_has_permission_rewards.lvl-10% != yes'
+      - check: ${reward_claimed_10} == 0
+  lvl-10_2:
+    name: '${G}[Уровень #10]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}7д.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-10% == yes'
+      - ${reward_claimed_10} == 1
+  lvl-11:
+    name: '${R}[Уровень #11]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x6000000 ${C_W}Монет'
+    - ' &7- ${H}x300000 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Кит <Крушителя>'
+    - ' &7- ${H}x3 ${C_W}Пустой спавнер'
+    - ' &7- ${H}x256 ${C_W}Пузырёк Опыта'
+    - ' &7- ${H}x5 ${C_W}Зачарованное золотое яблоко'
+    - ' &7- ${H}x1 ${C_W}Привилегия <Принц> &8(20д.)'
+    - ' &7- ${H}x40 ${C_W}Кейс со Скинами'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}16д.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-11_1:
+    name: '${H}[Уровень #11]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x6000000 ${C_W}Монет'
+    - ' &7- ${H}x300000 ${C_W}Токенов'
+    - ' &7- ${H}x1 ${C_W}Кит <Крушителя>'
+    - ' &7- ${H}x3 ${C_W}Пустой спавнер'
+    - ' &7- ${H}x256 ${C_W}Пузырёк Опыта'
+    - ' &7- ${H}x5 ${C_W}Зачарованное золотое яблоко'
+    - ' &7- ${H}x1 ${C_W}Привилегия <Принц> &8(20д.)'
+    - ' &7- ${H}x40 ${C_W}Кейс со Скинами'
+    - ${R}Внимание!
+    - ${C_W}Вам не хватит места в инвентаре, поэтому
+    - ${C_W}забирайте награду в нелюдном месте!
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}16д.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 23040'
+      - check: '%luckperms_has_permission_rewards.lvl-11% != yes'
+      - check: ${reward_claimed_11} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_11 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-11'
+      - '[CONSOLE] eco give %player_name% 6000000'
+      - '[CONSOLE] p give %player_name% 300000'
+      - '[CONSOLE] givekit КрушительСШипами %player_name%'
+      - '[CONSOLE] spawnersmob give %player_name% spawner 3'
+      - '[CONSOLE] give %player_name% experience_bottle 256'
+      - '[CONSOLE] give %player_name% enchanted_golden_apple 5'
+      - '[CONSOLE] lp user %player_name% parent addtemp princ 20d'
+      - '[CONSOLE] bruhfuncase giveCase %player_name% skins 40'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 23040'
+      - check: '%luckperms_has_permission_rewards.lvl-11% != yes'
+      - check: ${reward_claimed_11} == 0
+  lvl-11_2:
+    name: '${G}[Уровень #11]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}16д.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-11% == yes'
+      - ${reward_claimed_11} == 1
+  lvl-12:
+    name: '${R}[Уровень #12]'
+    lore:
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x10000000 ${C_W}Монет'
+    - ' &7- ${H}x600000 ${C_W}Токенов'
+    - '${R}&m                         '
+    - '${R} ✘${C_W} Необходимо наиграть: ${G}20д.'
+    - '${H} ✶${C_W} Статус: ${R}[Недоступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100001.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Вы не наиграли достаточное кол-во ${H}Времени${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+  lvl-12_1:
+    name: '${H}[Уровень #12]'
+    lore:
+    - ${C_O}➥ Нажмите${C_W}, чтобы получить!
+    - '${C_O}$ Награды:'
+    - ' &7- ${H}x10000000 ${C_W}Монет'
+    - ' &7- ${H}x600000 ${C_W}Токенов'
+    - '${R}&m                         '
+    - '${G} ✔${C_W} Необходимо наиграть: ${G}20д.'
+    - '${H} ✶${C_W} Статус: ${H}[Доступно]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100002.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      requirements:
+      - check: '%statistic_minutes_played% >= 28800'
+      - check: '%luckperms_has_permission_rewards.lvl-12% != yes'
+      - check: ${reward_claimed_12} == 0
+      commands:
+      - '[SET_PARAM] reward_claimed_12 1'
+      - '[CONSOLE] lp user %player_name% permission set rewards.lvl-12'
+      - '[CONSOLE] eco give %player_name% 10000000'
+      - '[CONSOLE] p give %player_name% 600000'
+      - '[SOUND] ENTITY_PLAYER_LEVELUP 1 0.1'
+      - '[MESSAGE] ${G}[✔] Награда успешно получена!'
+      - '[REFRESH]'
+      deny_commands:
+      - '[REFRESH]'
+    view_requirement:
+      requirements:
+      - check: '%statistic_minutes_played% >= 28800'
+      - check: '%luckperms_has_permission_rewards.lvl-12% != yes'
+      - check: ${reward_claimed_12} == 0
+  lvl-12_2:
+    name: '${G}[Уровень #12]'
+    lore:
+    - ${C_O}➥ Награда${C_W}, была получена!
+    - '${R}&m                         '
+    - '${H} ●${C_W} Необходимо наиграть: ${G}20д.'
+    - '${H} ✶${C_W} Статус: ${G}[Получено]'
+    - ${G} ⛁${C_W} Вы наиграли:${C_O} %statistic_hours_played% ч.
+    - '${R}&m                         '
+    material: paper
+    model_data:
+      floats: 9100003.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    on_click:
+      commands:
+      - '[MESSAGE] ${R}[✘] Ошибка!${C_W} Награда уже ${H}Получена${C_W}!'
+      - '[SOUND] ENTITY_VILLAGER_NO'
+    view_requirement:
+      if-one:
+      - '%luckperms_has_permission_rewards.lvl-12% == yes'
+      - ${reward_claimed_12} == 1
+animation:
+- tick: 0
+  opcodes:
+  - set: help 3
+  - set: back 4
+  - set: stat 5
+  - set: lvl-1 11
+  - set: lvl-1_1 11
+  - set: lvl-1_2 11
+  - set: lvl-2 12
+  - set: lvl-2_1 12
+  - set: lvl-2_2 12
+  - set: lvl-3 13
+  - set: lvl-3_1 13
+  - set: lvl-3_2 13
+  - set: lvl-4 14
+  - set: lvl-4_1 14
+  - set: lvl-4_2 14
+  - set: lvl-5 15
+  - set: lvl-5_1 15
+  - set: lvl-5_2 15
+  - set: lvl-6 20
+  - set: lvl-6_1 20
+  - set: lvl-6_2 20
+  - set: lvl-7 21
+  - set: lvl-7_1 21
+  - set: lvl-7_2 21
+  - set: lvl-8 22
+  - set: lvl-8_1 22
+  - set: lvl-8_2 22
+  - set: lvl-9 23
+  - set: lvl-9_1 23
+  - set: lvl-9_2 23
+  - set: lvl-10 24
+  - set: lvl-10_1 24
+  - set: lvl-10_2 24
+  - set: lvl-11 30
+  - set: lvl-11_1 30
+  - set: lvl-11_2 30
+  - set: lvl-12 32
+  - set: lvl-12_1 32
+  - set: lvl-12_2 32

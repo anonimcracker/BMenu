@@ -1,0 +1,57 @@
+id: crafts:Kraft-Dinamit
+provider: default
+type: chest
+size: 45
+title: <font:minecraft:craft>%bruhfunsettings_theme_title%0A<white>1D2z2E</white></font>
+menu-events:
+  on_open:
+    commands:
+    - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+items:
+  a:
+    slot: 11,13,29,31
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Огненный порошок</gradient>'
+    lore: []
+    material: blaze_powder
+  b:
+    slot: 12,20,22,30
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Песок</gradient>'
+    lore: []
+    material: sand
+  c:
+    slot: 21
+    name: '%bruhfunsettings_theme_accent%● %bruhfunsettings_theme_gradient_primary_accent_ff6d36_ffaa17%Порох</gradient>'
+    lore: []
+    material: gunpowder
+  d:
+    slot: 25
+    name: '%bruhfunsettings_theme_primary%[⚒]%bruhfunsettings_theme_accent% Динамит'
+    lore:
+    - ' %bruhfunsettings_theme_accent%➥ Нажмите%bruhfunsettings_theme_text%, чтобы скрафтить'
+    - ''
+    - '%bruhfunsettings_theme_accent%❖%bruhfunsettings_theme_text% Требуется:'
+    - ' %bruhfuncraftutil_mark_Kraft-Dinamit_1%%bruhfunsettings_theme_text% Огненный порошок%bruhfunsettings_theme_highlight_or_ffff00% x4'
+    - ' %bruhfuncraftutil_mark_Kraft-Dinamit_2%%bruhfunsettings_theme_text% Песок%bruhfunsettings_theme_highlight_or_ffff00% x4'
+    - ' %bruhfuncraftutil_mark_Kraft-Dinamit_3%%bruhfunsettings_theme_text% Порох%bruhfunsettings_theme_highlight_or_ffff00% x1'
+    tick_speed: 20
+    on_tick: '[update]'
+    material: tnt
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[PLAYER] bruhfuncraftutil Kraft-Dinamit'
+  e:
+    slot: 36
+    name: '%bruhfunsettings_theme_primary%[⟲]%bruhfunsettings_theme_accent% Вернуться...'
+    lore: []
+    model_data:
+      floats: 26.0
+      flags: []
+      colors: []
+      strings: []
+    all_flags: true
+    material: paper
+    on_left_click:
+      commands:
+      - '[SOUND] UI_BUTTON_CLICK 1.0 1.0'
+      - '[BACK_OR_OPEN] crafts:Vse-dlya-PvP'

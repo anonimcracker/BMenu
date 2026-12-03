@@ -1,0 +1,56 @@
+id: bruhfunauction:suspicious_price
+provider: bruhfunauction:confirm
+type: chest
+size: 27
+title: "<font:minecraft:auction>%bruhfunsettings_theme_title%0u<white>1t2z4<font:minecraft:title><red>   Подозрительная цена!</font></font>"
+
+args:
+  on_accept_command: '[console] say bruhfunauction:suspicious_price no command!'
+
+show_item:
+  slot: 13
+  lore:
+    - '{item_lore}'
+    - "%bruhfunsettings_theme_primary_or_ff0000%$%bruhfunsettings_theme_text_or_ffffe6% Ценa:%bruhfunsettings_theme_highlight_or_ffff00% $%bruhfunsettings_theme_highlight_or_ffff00%{price}"
+    - "%bruhfunsettings_theme_primary_or_ff0000%⭐%bruhfunsettings_theme_text_or_ffffe6% Продавец: %bruhfunsettings_theme_accent_or_ff6600%{seller_name}"
+    - ""
+  on_click:
+    - accept: ''
+
+items:
+  confirm:
+    name: "%bruhfunsettings_theme_success_or_00ff00%[Кyпить]"
+    all_flags: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - accept: ''
+  deny:
+    name: "%bruhfunsettings_theme_danger_or_ff0066%[Вернуться]"
+    lore:
+      - "%bruhfunsettings_theme_text_or_ffffe6%Отказаться от покупки"
+      - "%bruhfunsettings_theme_text_or_ffffe6%и вернуться в меню"
+    all_flags: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - back_or_close: ''
+
+animation:
+  - tick: 0
+    opcodes:
+      - set: confirm 18,19,20
+      - set: deny 24,25,26
+      - sound: block.glass.place 0.7 0.7
+  - tick: 1
+    opcodes:
+      - set: confirm 9,10,11
+      - set: deny 15,16,17
+      - sound: block.glass.place 0.7 0.7
+  - tick: 2
+    opcodes:
+      - set: confirm 0,1,2
+      - set: deny 6,7,8
+      - sound: block.glass.place 0.7 0.7
