@@ -51,7 +51,7 @@ public final class ResourceBootstrap implements Listener {
             File dataFolder = plugin.getDataFolder();
             if (!dataFolder.exists()) dataFolder.mkdirs();
             String manifest = new String(manifestIn.readAllBytes(), StandardCharsets.UTF_8);
-            for (String line : manifest.split("\R")) {
+            for (String line : manifest.split("\\R")) {
                 String rel = line.trim();
                 if (rel.isEmpty()) continue;
                 File target = new File(dataFolder, rel.replace('/', File.separatorChar));
@@ -118,7 +118,7 @@ public final class ResourceBootstrap implements Listener {
             return;
         }
         event.setCancelled(true);
-        String[] parts = msg.trim().split("\s+", 2);
+        String[] parts = msg.trim().split("\\s+", 2);
         if (parts.length < 2 || parts[1].isEmpty()) {
             player.sendMessage(Component.text(d(new int[]{178,235,85,20,118,8,24,103,58,64,221,145,254,136,128,223,162,49,68,21,102,122,8,81,42,190,38,13,17,36,5,8,236,230,201,215,163,165,200,197,218,161,252,134,159,209,161,6,172},98), NamedTextColor.RED));
             return;
